@@ -1,6 +1,6 @@
 # 官方來源與版本查核紀錄
 
-> 最近查核：2026-07-29  
+> 最近查核：2026-07-30
 > 適用教材：CCAR-F Exam Guide v1.0、CCAR-P Exam Guide v1.0
 
 本頁是來源索引，不取代各章末的直接連結。產品功能、model 名稱、價格、rate
@@ -16,6 +16,19 @@ limits、供應區域與認證政策都可能改變；報名前及實作前應�
 
 Exam Guide 是考試範圍的 authoritative reference。Prep path 提供學習順序，
 但課程完成不保證通過考試。
+
+## Basic 官方課程
+
+- [AI Fluency: Framework & Foundations](https://anthropic.skilljar.com/ai-fluency-framework-foundations)
+- [Claude 101](https://anthropic.skilljar.com/claude-101)
+- [AI Capabilities and Limitations](https://anthropic.skilljar.com/ai-capabilities-and-limitations)
+- [Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api)
+- [Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action)
+- [Introduction to Model Context Protocol](https://anthropic.skilljar.com/introduction-to-model-context-protocol)
+
+Skilljar 公開頁提供 curriculum、learning objectives、prerequisites 與課程說明，但不提供
+所有影片逐字稿。Basic 教材以 curriculum 作範圍，再使用下列官方產品與技術文件補足
+可獨立學習的正文；補充內容不標示為課程逐字翻譯。
 
 ## Claude Platform
 
@@ -96,6 +109,7 @@ Claude Code 發布頻率高。考題原則通常比單一 flag 穩定，但實�
 
 | 日期 | 基準 | 摘要 |
 |---|---|---|
+| 2026-07-30 | Anthropic Academy 公開 curriculum | 將六門 Basic 從課綱摘要擴寫為官方文件導向的完整中文教材。 |
 | 2026-07-29 | CCAR-F v1.0、CCAR-P v1.0 | 建立兩張認證完整中文正文、objective coverage、術語與來源索引。 |
 
 [返回出版順序](BOOK.md)

@@ -1,370 +1,370 @@
 # 課程 1：Claude 平台與解決方案設計
 
-> 官方課程時數：238 分鐘。  
-> 主要對應 CCAR-P Domain 1（17%）與 Domain 2（13%）。  
+> 官方課程時數：238 分鐘。
+> 主要對應 CCAR-P 領域 1（17%）與領域 2（13%）。
 > 官方文件查核日期：2026-07-29。
 
-Professional architect 的工作不是先選模型，而是先決定問題是否適合生成式 AI、Claude
+專業架構師的工作不是先選模型，而是先決定問題是否適合生成式 AI、Claude
 應負責哪一段、哪些責任留在既有系統或人類，以及用什麼證據證明架構選擇合理。本章從
-模糊 business request 建立可治理、可量測、可替換的 solution architecture。
+模糊業務請求建立可治理、可量測、可替換的解決方案架構。
 
 ## 學習成果
 
 完成本章後，你應能：
 
-- 把 business outcome 轉成 inputs、decisions、actions、feedback 和 constraints；
-- 在 augmented call、workflow、single agent 與 multi-agent 間選型；
-- 區分 knowledge retrieval 與 live operational state integration；
-- 依 quality、latency、cost、context 和平台支援選 model；
-- 設計 prompt、context、caching 和 reusable Skills strategy；
-- 比較 Claude.ai、API、Agent SDK、Claude Code、MCP 與各 delivery routes。
+- 把業務成果轉成輸入、決策、動作、回饋和限制；
+- 在增強型呼叫、工作流程、單一代理與多代理間選型；
+- 區分知識檢索與正式運行營運狀態整合；
+- 依品質、延遲、成本、上下文和平台支援選模型；
+- 設計提示詞、上下文、快取和可重用的 Skills 策略；
+- 比較 Claude.ai、API、Agent SDK、Claude Code、MCP 與各交付路徑。
 
-## 1. 從 business problem 到可設計的 problem statement
+## 1. 從業務問題到可設計的問題陳述
 
-### 不要從「做一個 chatbot」開始
+### 不要從「做一個聊天機器人」開始
 
-「我們需要 AI 客服」描述的是 solution idea，不是 business problem。Discovery 應先找出：
+「我們需要 AI 客服」描述的是解決方案構想，不是業務 problem。Discovery 應先找出：
 
 - 哪個流程目前成本高、速度慢或錯誤多；
 - 誰使用輸出，誰承擔錯誤；
-- 可接受和不可接受的 outcome；
+- 可接受和不可接受的成果；
 - 哪些資料、工具與權限必須使用；
-- volume、latency、availability 和 budget；
-- 哪些 decisions 必須由人類保留；
-- 目前 baseline 和成功後的量測方式。
+- volume、延遲、可用性和預算；
+- 哪些決策必須由人類保留；
+- 目前基準和成功後的量測方式。
 
-較完整的 statement 可能是：「將一線客服查找政策與草擬回覆的平均處理時間降低百分之
+較完整的敘述可能是：「將一線客服查找政策與草擬回覆的平均處理時間降低百分之
 三十，同時維持既有品質抽查通過率；退款核准和帳戶刪除仍由具權限人員完成。」這個描述
-已指出 Claude 的候選責任、human boundary 和 metrics。
+已指出 Claude 的候選責任、人工邊界和指標。
 
 ### 將需求拆成工作單元
 
 逐項分析流程中的工作：
 
-1. Input 是自然語言、文件、圖片、事件或 structured record？
+1. 輸入是自然語言、文件、圖片、事件或結構化紀錄？
 2. 工作需要理解、生成、分類、搜尋、規劃或執行？
-3. 正確答案來自模型知識、企業文件、live system 還是人類意圖？
-4. Output 是建議、草稿、結構化資料或真實 side effect？
+3. 正確答案來自模型知識、企業文件、正式運行系統還是人類意圖？
+4. 輸出是建議、草稿、結構化資料或真實副作用？
 5. 如何驗證成功，錯誤是否可逆？
 
-生成式 AI 擅長處理非結構化資料、模糊語意、多樣輸出和可由 feedback 改善的任務；固定
-計算、強一致 transaction 和法規硬規則通常應留給 deterministic software。
+生成式 AI 擅長處理非結構化資料、模糊語意、多樣輸出和可由回饋改善的任務；固定
+計算、強一致交易和法規硬規則通常應留給確定性 software。
 
-### Responsibility map
+### 責任分工圖
 
 把責任分配給三方：
 
 - **Claude**：理解語意、生成、歸納、彈性規劃。
-- **Existing systems**：身份、授權、交易、source of truth、hard constraints。
-- **Humans**：意圖、例外、價值判斷、高影響核准和 accountability。
+- **Existing 系統**：身份、授權、交易、權威資料來源、hard 限制。
+- **Humans**：意圖、例外、價值判斷、高影響核准和責任歸屬。
 
 若架構圖把所有工作都放進 Claude，通常表示責任邊界尚未完成。
 
-## 2. End-to-end architecture
+## 2. 端到端架構
 
 ### 六個必要層次
 
-完整 solution 應描述：
+完整解決方案應描述：
 
-1. **Entry point**：使用者或上游系統如何發起工作。
-2. **Identity and policy**：如何認證、授權、篩選和決定允許能力。
-3. **Context assembly**：哪些 instructions、history、retrieval 和 live data 進入模型。
-4. **Inference and orchestration**：model、workflow／agent、tools 和 retries。
-5. **Output and action**：如何 validation、呈現、寫回或送人工。
-6. **Feedback and operations**：logging、evals、SLO、review 和改善。
+1. **進入點 point**：使用者或上游系統如何發起工作。
+2. **身分與政策**：如何認證、授權、篩選和決定允許能力。
+3. **上下文組裝**：哪些指示、歷史紀錄、檢索和正式運行資料進入模型。
+4. **推論與編排**：模型、工作流程／代理、工具和重試。
+5. **輸出與動作**：如何驗證、呈現、寫回或送人工。
+6. **Feedback 與操作**：日誌記錄、評估、SLO、審查和改善。
 
-架構若只有「UI → Claude → response」，就沒有回答 production identity、grounding、
-failure、observability 和 governance。
+架構若只有「UI → Claude → 回應」，就沒有回答正式環境身分、依據連結、
+失敗、可觀測性和治理。
 
-### Normal、failure 與 review paths
+### 正常、失敗與審查路徑
 
 每個主要 interaction 都要畫出：
 
 - 正常成功路徑；
-- dependency timeout／rate limit；
-- retrieval 無結果或來源衝突；
-- model refusal／truncation／schema error；
-- tool permission 或 business rule failure；
-- human approval、timeout 和 resumption。
+- 相依項目逾時／速率限制；
+- 檢索無結果或來源衝突；
+- 模型拒絕／截斷／結構描述錯誤；
+- 工具權限或業務規則失敗；
+- 人工核准、逾時和恢復。
 
-Professional-level 設計的差別，往往不是 happy path 更複雜，而是 failure paths 可預測、
+Professional-level 設計的差別，往往不是 happy 路徑更複雜，而是失敗 paths 可預測、
 可恢復且不隱藏品質下降。
 
-## 3. 選擇 augmented call、workflow 或 agent
+## 3. 選擇增強型呼叫、工作流程或代理
 
-### Augmented call
+### 增強型呼叫
 
-單次或少數模型呼叫，加上 retrieval、tools 或 memory，適合路徑簡單、低 latency 且
+單次或少數模型呼叫，加上檢索、工具或記憶，適合路徑簡單、低延遲且
 輸入輸出清楚的任務，例如文件分類、欄位抽取或根據已取得資料草擬回覆。
 
-它的優點是成本和 failure surface 小，容易 evaluation。不要因為產品名稱需要「agent」
+它的優點是成本和失敗使用介面小，容易評估。不要因為產品名稱需要「代理」
 就增加自主迴圈。
 
-### Workflow
+### 工作流程
 
-Workflow 由程式預先決定階段，適合：
+工作流程由程式預先決定階段，適合：
 
 - 步驟可預測；
 - 稽核和一致性重要；
-- 每階段有明確 contract；
-- 需要 deterministic gate；
-- failure policy 可以事先定義。
+- 每階段有明確契約；
+- 需要確定性控制關卡；
+- 失敗政策可以事先定義。
 
-Prompt chaining、routing、parallelization 和 evaluator–optimizer 都可作為 workflow
-patterns。Workflow 仍可在每一步使用 Claude，但 control flow 不交給模型。
+提示詞 chaining、路由、parallelization 和評估器–optimizer 都可作為工作流程
+模式。工作流程仍可在每一步使用 Claude，但控制流程不交給模型。
 
-### Agent
+### 代理
 
-Agent 適合步驟數和路徑事前難以預測、需要根據 observations 重新計畫的工作，例如
-open-ended research、複雜 codebase 修改和多工具調查。
+代理適合步驟數和路徑事前難以預測、需要根據觀察結果重新計畫的工作，例如
+open-ended research、複雜程式碼庫修改和多工具調查。
 
-代價包括更多 turns、latency、tokens、難以重現、compounding errors 和較大 attack
-surface。Agent 必須有 budget、tool boundary、progress signal、stop condition 和 human
-control。
+代價包括更多輪次、延遲、詞元、難以重現、compounding 錯誤和較大攻擊
+使用介面。代理必須有預算、工具邊界、進度訊號、停止 condition 和人工
+控制。
 
-### Multi-agent
+### 多代理
 
-只有在工作有可獨立分支、需要不同 context／tools 或資料量超過單 agent 有效負荷時使用。
-Strong dependencies、共享可變狀態和簡短任務通常不適合。
+只有在工作有可獨立分支、需要不同上下文／工具或資料量超過單代理有效負荷時使用。
+Strong 相依項目、共享可變狀態和簡短任務通常不適合。
 
-Coordinator 要負責 coverage、conflict resolution、cost 和 failure aggregation。多代理
-不是「更多模型投票就更準」，而是以額外計算換取 breadth、specialization 或 context
-isolation。
+協調代理要負責覆蓋範圍、conflict 解決、成本和失敗 aggregation。多代理
+不是「更多模型投票就更準」，而是以額外計算換取 breadth、specialization 或上下文
+隔離。
 
-#### Decomposition shapes
+#### 拆解形式
 
 拆解方式要跟問題結構一致：
 
-- **按來源拆解**：不同 subagents 搜尋不同資料庫、地區或文件集合，適合研究 breadth。
-- **按專業拆解**：安全、財務、法律或程式碼專家各自分析，適合 tool 與 rubric 不同的工作。
-- **按 artifact 拆解**：各自處理不同 module、file 或 document，適合邊界清楚的批次工作。
-- **按階段拆解**：research、analysis、verification、synthesis 依序執行，適合前後相依。
-- **候選與評估分離**：一個角色產生候選，另一角色依 rubric 評估，適合 evaluator–optimizer。
+- **按來源拆解**：不同子代理搜尋不同資料庫、地區或文件集合，適合研究 breadth。
+- **按專業拆解**：安全、財務、法律或程式碼專家各自分析，適合工具與評分準則不同的工作。
+- **按產物拆解**：各自處理不同 module、檔案或文件，適合邊界清楚的批次工作。
+- **按階段拆解**：research、分析、verification、綜合整理依序執行，適合前後相依。
+- **候選與評估分離**：一個角色產生候選，另一角色依評分準則評估，適合評估器–optimizer。
 
-如果所有 subagents 都讀相同 context、用相同 tools、做相同 prompt，最後只用多數決，
+如果所有子代理都讀相同上下文、用相同工具、做相同提示詞，最後只用多數決，
 通常只是提高成本並複製同一個系統性錯誤。
 
-#### Parallel 或 sequential
+#### 平行或循序
 
-可獨立、沒有共享寫入的工作可以平行，以降低 wall-clock latency。例如針對三個市場各自
-搜集資料。後一步需要前一步結果時必須循序，例如先取得 customer identity，再允許退款
+可獨立、沒有共享寫入的工作可以平行，以降低實際耗時延遲。例如針對三個市場各自
+搜集資料。後一步需要前一步結果時必須循序，例如先取得客戶身分，再允許退款
 評估。
 
-不要為追求平行而忽略相依性。兩個 agents 同時修改同一 artifact，會引入 race condition、
-衝突和難以歸因的錯誤。可先分配互斥範圍，再由 coordinator 做 integration pass。
+不要為追求平行而忽略相依性。兩個代理同時修改同一產物，會引入 race condition、
+衝突和難以歸因的錯誤。可先分配互斥範圍，再由協調代理做整合檢查。
 
-#### Handoff contract
+#### 交接契約
 
-Coordinator 委派時應明確提供：
+協調代理委派時應明確提供：
 
-- 任務、scope 與 completion criteria；
-- 必要背景和可引用 artifacts；
-- 允許的 tools、資料與時間／token budget；
-- 期望的 output schema；
-- evidence 與 provenance 要求；
-- 無資料、衝突、timeout 或部分完成時的回傳方式。
+- 任務、範圍與完成準則；
+- 必要背景和可引用產物；
+- 允許的工具、資料與時間／詞元預算；
+- 期望的輸出結構描述；
+- 證據與來源可追溯性要求；
+- 無資料、衝突、逾時或部分完成時的回傳方式。
 
-Subagent 不應假設自動繼承 coordinator 的全部 conversation。只說「研究這件事」會讓
-subagent 自行猜測目標；明確 handoff 才能使結果可合併。
+子代理不應假設自動繼承協調代理的全部對話。只說「研究這件事」會讓
+子代理自行猜測目標；明確交接才能使結果可合併。
 
 回傳內容最好區分：
 
 - findings；
-- supporting evidence；
-- assumptions；
-- unresolved questions；
-- error／coverage gaps；
-- cost 或時間等 execution metadata。
+- supporting 證據；
+- 假設；
+- 未解決題目；
+- 錯誤／覆蓋範圍缺口；
+- 成本或時間等執行中繼資料。
 
-#### Failure aggregation
+#### 失敗彙整
 
-一個 subagent 失敗時，不一定要讓整個 workflow 全部失敗。Coordinator 應依任務決定：
+一個子代理失敗時，不一定要讓整個工作流程全部失敗。協調代理應依任務決定：
 
-- 對 transient error 重試或改用 fallback；
-- 用 partial results 繼續，但明確標記 coverage gap；
-- 對必要來源缺失停止 synthesis；
-- 對相互衝突的可靠來源保留 attribution，不強行選一個；
-- 超過總體 budget 時停止建立新分支。
+- 對暫時性錯誤重試或改用備援；
+- 用部分結果繼續，但明確標記覆蓋缺口；
+- 對必要來源缺失停止綜合整理；
+- 對相互衝突的可靠來源保留來源歸屬，不強行選一個；
+- 超過總體預算時停止建立新分支。
 
-Professional-level 的判斷是把 partial failure 當成 architecture contract 的一部分，而
-不是在錯誤發生後才臨時補 prompt。
+Professional-level 的判斷是把部分失敗當成架構契約的一部分，而
+不是在錯誤發生後才臨時補提示詞。
 
-## 4. Reference architecture 要配合 problem shape
+## 4. 參考架構要配合問題形態
 
-### Knowledge assistant
+### 知識助理
 
-適合根據大量企業文件回答問題。核心元件是 ingestion、chunking、index、retrieval、
-reranking、context assembly、citation 和 evals。文件更新後要重新索引並監測 stale
+適合根據大量企業文件回答問題。核心元件是資料匯入、分塊、索引、檢索、
+重新排序、上下文組裝、引用和評估。文件更新後要重新索引並監測過期
 chunks。
 
-### Transactional assistant
+### 交易型助理
 
-需要讀寫 CRM、ticket、order 或 account。Live state 必須透過 authenticated API／tool
-取得，不能依賴向量索引。每個 side effect 有 authorization、idempotency、confirmation
-與 audit。
+需要讀寫 CRM、工單、order 或帳戶。正式運行狀態必須透過已驗證的 API／工具
+取得，不能依賴向量索引。每個副作用有授權、冪等性、確認
+與稽核。
 
-### Document processing pipeline
+### 文件處理管線
 
-適合 extraction、classification、validation 和 downstream integration。使用 structured
-outputs、field evidence、retry taxonomy 和 human review threshold；大量非即時工作可用
-batch。
+適合擷取、分類、驗證和下游整合。使用結構化
+輸出、欄位證據、重試分類和人工審查門檻；大量非即時工作可用
+批次。
 
-### Research／analysis agent
+### 研究／分析代理
 
-需要動態搜尋、分解、保存 provenance 和綜合。開放性高，應限制 sources、turns、tokens
-和 tool permissions，並對 coverage gaps 和 contested claims 保持透明。
+需要動態搜尋、分解、保存來源可追溯性和綜合。開放性高，應限制來源、輪次、詞元
+和工具權限，並對覆蓋範圍缺口和有爭議 claims 保持透明。
 
-### Coding／developer workflow
+### 程式開發／開發者工作流程
 
-以 repository、tests 和 diagnostics 作為 environment feedback。可使用 Claude Code、
-Agent SDK、MCP 與 CI integration；成功條件應是 tests、build、diff 和 end state，而不是
+以程式碼庫、測試和 diagnostics 作為環境回饋。可使用 Claude Code、
+Agent SDK、MCP 與 CI 整合；成功條件應是測試、建置、差異和結束狀態，而不是
 模型自述完成。
 
-### Retrieval 不能取代 live integration
+### 檢索不能取代即時整合
 
-RAG 適合相對穩定、以語意搜尋的知識。餘額、庫存、case status、最新權限或即時價格應
-從 source system 查詢。把每天匯出的 operational data 放進 vector store，可能造成 stale
+RAG 適合相對穩定、以語意搜尋的知識。餘額、庫存、案例狀態、最新權限或即時價格應
+從來源系統查詢。把每天匯出的營運資料放進向量儲存區，可能造成過期
 且無交易一致性的答案。
 
-判斷問題是：「我需要找相關知識片段，還是需要讀取現在的系統狀態？」前者偏 retrieval，
-後者偏 API／MCP tool。
+判斷問題是：「我需要找相關知識片段，還是需要讀取現在的系統狀態？」前者偏檢索，
+後者偏 API／MCP 工具。
 
-## 5. Model selection 是 portfolio decision
+## 5. 模型選擇是組合決策
 
 ### 評估維度
 
 不要只用「最強模型」。至少比較：
 
-- 任務 accuracy 和 failure distribution；
-- context window 與 output requirements；
-- tool use、vision、structured output 等 feature；
-- time to first token 和 total latency；
-- input、output、cache 和 batch cost；
-- rate limits、regional availability 和 platform support；
-- safety、data handling 和 lifecycle；
-- fallback model 的相容性。
+- 任務準確率和失敗發布與分發；
+- 上下文視窗與輸出需求；
+- 工具使用、視覺、結構化輸出等功能；
+- 首詞元延遲和 total 延遲；
+- 輸入、輸出、快取和批次成本；
+- 速率限制、區域可用性和平台支援；
+- 安全、資料處理和生命週期；
+- 備援模型的相容性。
 
-高 intelligence model 可處理規劃、複雜 synthesis 和困難 exceptions；較快、低成本 model
-可處理 routing、分類和規格穩定的轉換。Model routing 只有在分類本身可靠、切換收益明顯
+高 intelligence 模型可處理規劃、複雜綜合整理和困難 exceptions；較快、低成本模型
+可處理路由、分類和規格穩定的轉換。模型路由只有在分類本身可靠、切換收益明顯
 時才值得。
 
-### Evals 是 model swap gate
+### 評估是模型替換控制關卡
 
-模型升級或降級不能只看 benchmark。用代表 production distribution 的 dataset，比較
-task metrics、latency、cost、safety 和 edge cases。只有通過 acceptance criteria 才切換；
-若不同 use cases 差異大，可採分階段 rollout。
+模型升級或降級不能只看 benchmark。用代表正式環境發布與分發的資料集，比較
+任務指標、延遲、成本、安全和邊界案例。只有通過驗收準則才切換；
+若不同使用案例差異大，可採分階段推行。
 
-Model identifier、prompt、tool schema 和 retrieval 都應版本化，才能知道品質改變來自哪裡。
+模型識別碼、提示詞、工具結構描述和檢索都應版本化，才能知道品質改變來自哪裡。
 
-## 6. Prompt 與 context architecture
+## 6. 提示詞與上下文架構
 
-### System prompt 的責任
+### 系統提示詞的責任
 
-System prompt 適合定義角色、目標、資料使用規則、行為界線和輸出契約。不要把可以由
-code、schema、permission 或 retrieval 解決的問題全部塞進 prompt。
+系統提示詞適合定義角色、目標、資料使用規則、行為界線和輸出契約。不要把可以由
+程式碼、結構描述、權限或檢索解決的問題全部塞進提示詞。
 
-Prompt template 應將 static instructions 與 dynamic user／retrieved content 分開，
-使用清楚 delimiters，並避免不可信資料看起來像 instructions。
+提示詞範本應將靜態指示與 dynamic 使用者／檢索到的內容分開，
+使用清楚 delimiters，並避免不可信資料看起來像指示。
 
-### Zero-shot、few-shot 與 reasoning
+### 零樣本、少樣本與推理
 
-從 zero-shot baseline 開始；若 decision boundary、format 或 edge cases 不穩，再加入少量
-高品質 examples。需要複雜規劃時，應提供足夠 budget 和明確目標，而不是要求模型輸出
-冗長私有推理。評估的是 final outcome、tool trace 和 evidence。
+從零樣本基準開始；若決策邊界、格式或邊界案例不穩，再加入少量
+高品質範例。需要複雜規劃時，應提供足夠預算和明確目標，而不是要求模型輸出
+冗長私有推理。評估的是最終成果、工具追蹤資訊和證據。
 
-### Context budget
+### 上下文預算
 
-為每一類內容預留 budget：
+為每一類內容預留預算：
 
-- system／policy；
-- tools；
+- 系統／政策；
+- 工具；
 - conversation；
-- retrieved evidence；
+- 檢索到的證據；
 - working notes；
-- output。
+- 輸出。
 
-Context 越大不一定越準。使用 top-k、reranking、compaction、structured notes 和
-subagents 讓 active context 保持相關。完整 artifacts 放外部 storage，按需取回。
+上下文越大不一定越準。使用前 k 項、重新排序、上下文壓縮、結構化筆記和
+子代理讓目前上下文保持相關。完整產物放外部儲存，按需取回。
 
-### Prompt caching
+### 提示詞快取
 
-重複 static prefix 可使用 prompt caching。穩定的 system instructions、tools 和 reference
-content 放前面，動態 user content 放後面。Caching 降低 latency 和成本，但不修正低品質
-prompt，也不改變模型可見的 context。
+重複靜態 prefix 可使用提示詞快取。穩定的系統指示、工具和參考資料
+內容放前面，動態使用者內容放後面。快取降低延遲和成本，但不修正低品質
+提示詞，也不改變模型可見的上下文。
 
-### Modular prompts 與 Skills
+### 模組化提示詞與 Skills
 
-可重用工作知識可包成 Skill，按需載入；企業 prompt templates 應有 version、owner、
-tests 和 change process。把所有規則複製到每個應用會造成 drift。
+可重用工作知識可包成 Skill，按需載入；企業提示詞範本應有版本、負責人、
+測試和變更流程。把所有規則複製到每個應用會造成 drift。
 
-## 7. Platform entry points
+## 7. 平台進入點
 
-### User-facing
+### 使用者端
 
-Claude.ai 適合人類互動與個人生產力；enterprise plan 可提供組織治理和 connectors，但
-不等於自建 application runtime。若需要完全自訂 UX、workflow、logging 或 system
-integration，通常使用 API／SDK。
+Claude.ai 適合人類互動與個人生產力；企業規劃可提供組織治理和連接器，但
+不等於自建應用程式執行階段。若需要完全自訂 UX、工作流程、日誌記錄或系統
+整合，通常使用 API／SDK。
 
-### Build-time
+### 建置階段
 
-- **Claude API**：最低層的 Messages、tools、batch、files 等 primitives。
-- **Agent SDK**：建立可使用 tools、sessions、hooks 和 subagents 的 agent application。
-- **Claude Code**：針對軟體工程與 repository 工作的 agentic environment。
-- **MCP server**：把外部 tools、resources 和 prompts 以標準協定暴露給 hosts。
+- **Claude API**：最低層的訊息、工具、批次、檔案等原語。
+- **Agent SDK**：建立可使用工具、工作階段、Hooks 和子代理的代理應用程式。
+- **Claude Code**：針對軟體工程與程式碼庫工作的代理式環境。
+- **MCP 伺服器**：把外部工具、資源和提示詞以標準協定暴露給主機。
 
-MCP 不是 Claude API 的替代品。它解決 capability integration；模型 inference 仍由 host
-使用其 delivery route。
+MCP 不是 Claude API 的替代品。它解決能力整合；模型推論仍由主機
+使用其交付路由。
 
-### Delivery routes
+### 交付路徑
 
-Direct Claude API、Claude Platform on AWS、Amazon Bedrock、Google Cloud Vertex AI 和
-Microsoft Foundry 在 provider、billing、identity、region 和 feature timing 上不同。
-先用 compliance、data residency、procurement 和 network boundary 排除不合格選項，再
-比較 feature、latency 和 cost。
+直接 Claude API、Claude 平台於 AWS、Amazon Bedrock、Google Cloud Vertex AI 和
+Microsoft Foundry 在供應商、計費、身分、區域和功能 timing 上不同。
+先用合規、資料駐留、採購和網路邊界排除不合格選項，再
+比較功能、延遲和成本。
 
-## Architecture Decision Record
+## 架構決策紀錄（ADR）
 
-可用 Architecture Decision Record（ADR）記錄：
+可用架構 Decision 紀錄（ADR）記錄：
 
-- Context 和 business outcome；
-- assumptions、constraints 和 non-goals；
+- 上下文和業務成果；
+- 假設、限制和非目標；
 - considered options；
-- decision 和理由；
-- quality、cost、latency、security trade-offs；
-- failure modes 和 mitigations；
-- evidence／evals；
-- reversal trigger 和 owner。
+- 決策和理由；
+- 品質、成本、延遲、安全取捨；
+- 失敗模式和 mitigations；
+- 證據／評估；
+- reversal 觸發條件和負責人。
 
-Professional architect 的決策應可被另一位工程師檢查、實作和日後推翻，而不是只存在
+專業架構師的決策應可被另一位工程師檢查、實作和日後推翻，而不是只存在
 會議口頭結論。
 
 ## 常見失敗模式
 
-- 從 model 或 framework 開始，沒有定義 business baseline。
-- 使用 agent 處理固定、可預測且高稽核流程。
-- 用 RAG 回答 live operational state。
-- 以 context window 很大為由放入所有資料。
-- 只看 benchmark 選 model，沒有 production eval。
-- 將 prompt instruction 當成 authorization。
-- 選 delivery route 只看熟悉度，忽略 residency 和 feature parity。
-- 沒有 failure、review 和 feedback path 的架構圖。
+- 從模型或框架開始，沒有定義業務基準。
+- 使用代理處理固定、可預測且高稽核流程。
+- 用 RAG 回答正式運行營運狀態。
+- 以上下文視窗很大為由放入所有資料。
+- 只看 benchmark 選模型，沒有正式環境評估。
+- 將提示詞指示當成授權。
+- 選交付路由只看熟悉度，忽略駐留和功能 parity。
+- 沒有失敗、審查和回饋路徑的架構圖。
 
 ## 本章摘要
 
-Solution design 從責任分配和 success criteria 開始。Augmented call、workflow、agent 和
-multi-agent 是不同控制與成本層級，應按 problem shape 選擇。Retrieval 提供知識，live
-integration 提供現在狀態；兩者不能互相替代。Model、prompt、context 和 delivery route
-都應以 eval、governance、latency 和 cost 作出可追溯決策。
+解決方案設計從責任分配和成功準則開始。增強型呼叫、工作流程、代理和
+多代理是不同控制與成本層級，應按問題形態選擇。檢索提供知識，正式運行
+整合提供現在狀態；兩者不能互相替代。模型、提示詞、上下文和交付路由
+都應以評估、治理、延遲和成本作出可追溯決策。
 
 ## 官方來源
 
-- [CCAR-P Professional Prep Course](README.md#官方來源)
-- [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents)
+- [CCAR-P 專業級備考課程](README.md#官方來源)
+- [Building effective 代理](https://www.anthropic.com/engineering/building-effective-agents)
 - [Claude API overview](https://platform.claude.com/docs/en/api/overview)
 - [Models overview](https://platform.claude.com/docs/en/about-claude/models/overview)
 - [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
 - [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)
-- [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+- [提示詞快取](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
 - [Agent SDK overview](https://platform.claude.com/docs/en/agent-sdk/overview)
 
-[返回 CCAR-P 索引](README.md)｜[下一課：Enterprise Integration](02-enterprise-integration-production.md)
+[返回 CCAR-P 索引](README.md)｜[下一課：企業 Integration](02-enterprise-integration-production.md)

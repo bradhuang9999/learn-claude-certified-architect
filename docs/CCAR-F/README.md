@@ -1,53 +1,53 @@
 # CCAR-F：中文完整課程
 
-> Exam Guide：Version 1.0，2026 年 7 月生效  
-> Exam code：CCAR-F  
+> 考試指南版本：1.0，2026 年 7 月生效
+> 考試代碼：CCAR-F
 > 查核日期：2026-07-29
 
 本目錄採兩層官方來源：
 
-1. **Exam Guide**：官方稱為考試範圍的 authoritative reference；五個領域、
-   30 個 task statements 依原編號翻譯在本目錄。
-2. **Academy prep courses**：官方 CCAR-F 頁面列出的七門免費課程；不把第三方
+1. **考試指南**：官方稱為考試範圍的權威參考資料；五個領域、
+   30 個任務敘述依原編號翻譯在本目錄。
+2. **學院備考課程**：官方 CCAR-F 頁面列出的七門免費課程；不把第三方
    Udemy 課綱混入官方範圍。
 
 ## 考試概覽
 
-- 60 題 multiple-choice／multiple-response
+- 60 題單選／複選題
 - 120 分鐘
 - 六個情境中隨機選四個
-- Passing scaled score：720／1000
+- 換算及格分數：720／1000
 - 官方建議約六個月相關實作經驗；沒有強制先修認證或課程
 
-## Exam Guide 五大領域
+## 考試指南五大領域
 
-| 領域 | 權重 | Task statements | 中文翻譯 |
+| 領域 | 權重 | 任務敘述 | 中文翻譯 |
 |---|---:|---:|---|
-| Agentic Architecture & Orchestration | 27% | 7 | [領域 1](01-agentic-architecture.md) |
-| Tool Design & MCP Integration | 18% | 5 | [領域 2](02-tools-mcp.md) |
-| Claude Code Configuration & Workflows | 20% | 6 | [領域 3](03-claude-code.md) |
-| Prompt Engineering & Structured Output | 20% | 6 | [領域 4](04-prompt-structured-output.md) |
-| Context Management & Reliability | 15% | 6 | [領域 5](05-context-reliability.md) |
+| 代理式架構與編排 | 27% | 7 | [領域 1](01-agentic-architecture.md) |
+| 工具設計與 MCP 整合 | 18% | 5 | [領域 2](02-tools-mcp.md) |
+| Claude Code 設定與工作流程 | 20% | 6 | [領域 3](03-claude-code.md) |
+| 提示工程與結構化輸出 | 20% | 6 | [領域 4](04-prompt-structured-output.md) |
+| 上下文管理與可靠性 | 15% | 6 | [領域 5](05-context-reliability.md) |
 | **合計** | **100%** | **30** | |
 
-Exam Guide 另外提供實作準備、4 個 exercises、12 題 sample questions 與
-technology appendix。本文只整理其能力範圍與官方樣題判斷原則，參見
-[官方準備範圍](07-official-preparation.md)；Lab 與模擬考後續另建。
+考試指南另外提供實作準備、4 個練習、12 題範例題目與
+技術附錄。本文只整理其能力範圍與官方樣題判斷原則，參見
+[官方準備範圍](07-official-preparation.md)；實作練習與模擬考後續另建。
 
 ## 中文課程正文
 
-1. [Agentic Architecture 與 Orchestration](01-agentic-architecture.md)
-2. [Tool Design 與 MCP Integration](02-tools-mcp.md)
-3. [Claude Code Configuration 與 Workflows](03-claude-code.md)
-4. [Prompt Engineering 與 Structured Output](04-prompt-structured-output.md)
-5. [Context Management 與 Reliability](05-context-reliability.md)
+1. [代理式架構與編排](01-agentic-architecture.md)
+2. [工具設計與 MCP 整合](02-tools-mcp.md)
+3. [Claude Code 設定與工作流程](03-claude-code.md)
+4. [提示工程與結構化輸出](04-prompt-structured-output.md)
+5. [上下文管理與可靠性](05-context-reliability.md)
 6. [Google Cloud 與 Amazon Bedrock](06-platform-courses.md)
-7. [Exam Guide 官方準備範圍](07-official-preparation.md)
+7. [考試指南官方準備範圍](07-official-preparation.md)
 
-## 官方 CCAR-F prep courses
+## 官方 CCAR-F 備考課程
 
 官網列出的順序如下。共通課程已在 BASIC 翻譯；雲端平台課程因內容高度重疊，
-另以[平台課程對照](06-platform-courses.md)保留官方 objectives 與差異。
+另以[平台課程對照](06-platform-courses.md)保留官方目標與差異。
 
 1. [AI Fluency: Framework & Foundations](../BASIC/01-ai-fluency.md)
 2. [Building with the Claude API](../BASIC/04-building-with-claude-api.md)
@@ -62,12 +62,12 @@ technology appendix。本文只整理其能力範圍與官方樣題判斷原則�
 
 ## 六種官方考試情境
 
-1. Customer Support Resolution Agent
-2. Code Generation with Claude Code
-3. Multi-Agent Research System
-4. Developer Productivity with Claude
-5. Claude Code for CI/CD
-6. Structured Data Extraction
+1. 客戶支援解決代理
+2. 使用 Claude Code 生成程式碼
+3. 多代理研究系統
+4. 使用 Claude 提升開發人員生產力
+5. 在 CI/CD 中使用 Claude Code
+6. 結構化資料擷取
 
 ## 官方來源
 

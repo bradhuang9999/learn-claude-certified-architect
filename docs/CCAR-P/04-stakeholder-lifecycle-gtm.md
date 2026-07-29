@@ -1,116 +1,117 @@
 # 課程 4：利害關係人溝通、生命週期與市場策略
 
-> 官方課程時數：178 分鐘。  
-> 主要對應 CCAR-P Domain 6（14%）。  
+> 官方課程時數：178 分鐘。
+> 主要對應 CCAR-P 領域 6（14%）。
 > 官方文件查核日期：2026-07-29。
 
-技術上可行的 system 仍可能因問題選錯、責任不清、reviewer 沒有容量、sponsor 不理解
-trade-off 或團隊無法接手而失敗。Professional architect 要把 discovery、decision、
-delivery、feedback 和 handoff 連成可追溯 lifecycle。
+技術上可行的系統仍可能因問題選錯、責任不清、審查者沒有容量、贊助者不理解
+取捨或團隊無法接手而失敗。專業架構師要把能力探索、決策、
+交付、回饋和交接連成可追溯生命週期。
 
 ## 學習成果
 
 完成本章後，你應能：
 
-- 與 business、security、legal、operations 和 end users 進行 structured discovery；
-- 把需求轉成 outcome、constraint、assumption、acceptance criteria 和 non-goals；
-- 以 business language 呈現 cost、risk、reversibility 和 alternatives；
-- 建立 SLA、feedback、governance 和 re-architecture triggers；
-- 產出可由另一團隊實作與營運的 handoff package；
-- 規劃 scenario-based demo、technical objection handling 和 multi-platform proposal。
+- 與業務、安全、法務、操作和結束使用者進行結構化能力探索；
+- 把需求轉成成果、限制、假設、驗收準則和非目標；
+- 以業務語言呈現成本、風險、可逆性和替代方案；
+- 建立 SLA、回饋、治理和重新設計架構的觸發條件；
+- 產出可由另一團隊實作與營運的交接套件；
+- 規劃情境式示範、技術異議處理和多平台提案。
 
-## 1. Stakeholder map
+## 1. 利害關係人地圖
 
 ### 不同角色擁有不同決策權
 
 常見角色包括：
 
-- **Executive sponsor**：business outcome、funding 和 risk appetite。
-- **Product／process owner**：workflow、user experience 和 prioritization。
-- **Domain expert**：正確性、例外和 ground truth。
-- **End user**：實際工作摩擦、adoption 和 feedback。
-- **Security／privacy／legal**：data、threat、contract 和 regulatory constraints。
-- **Platform／SRE**：identity、network、capacity、observability 和 operations。
-- **Data owner**：source quality、permission、retention 和 deletion。
-- **Procurement／finance**：commercial terms、budget 和 vendor risk。
-- **Human reviewer**：exception decision 和 accountability。
+- **高階主管贊助者**：業務成果、資金與風險承受度。
+- **產品／流程負責人**：工作流程、使用者體驗和優先排序。
+- **領域專家**：正確性、例外和標準答案。
+- **終端使用者**：實際工作摩擦、採用和回饋。
+- **安全／隱私／法務**：資料、威脅、契約和法規限制。
+- **平台／SRE**：身分、網路、容量、可觀測性和操作。
+- **資料負責人**：來源品質、權限、保留政策和刪除。
+- **採購／財務**：商務條款、預算和供應商風險。
+- **人類審查者**：例外決策和責任歸屬。
 
-不要只訪談 sponsor。Sponsor 知道目標，frontline user 知道真實流程，domain expert 知道
-錯誤代價，operations 知道系統能否持續運作。
+不要只訪談贊助者。贊助者知道目標，第一線使用者知道真實流程，領域專家知道
+錯誤代價，操作知道系統能否持續運作。
 
-### RACI 與 decision rights
+### RACI 與決策權
 
-對 model selection、data access、production approval、incident、policy exception 和
-rollback 定義 Responsible、Accountable、Consulted、Informed。若每個人都「參與」但沒有
-accountable owner，關鍵決策會在出事時才浮現。
+針對模型選擇、資料存取、正式環境核准、事件與政策例外，
+必須清楚定義 RACI。
+RACI 分別代表執行者、最終負責人、諮詢對象與知會對象。若每個人都「參與」但沒有
+最終負責人，關鍵決策會在出事時才浮現。
 
-## 2. Structured discovery
+## 2. 結構化能力探索
 
-### Business outcome
+### 業務成果
 
 詢問：
 
 - 哪個結果需要改善？
-- 現在 baseline 是什麼？
+- 現在基準是什麼？
 - 成功如何量測，多久要看到？
 - 誰從改善中獲益，誰可能承受風險？
 - 若不做，代價是什麼？
 
 Outcome 應以時間、品質、成本、容量、風險或滿意度表達，不只說「導入 AI」。
 
-### Workflow
+### 工作流程
 
-請 stakeholder 逐步描述一個真實 case：
+請利害關係人逐步描述一個真實案例：
 
 1. Trigger 是什麼？
-2. 目前 inputs 從哪裡來？
+2. 目前輸入從哪裡來？
 3. 每一步由誰決定？
 4. 哪裡等待、重做或例外最多？
-5. 使用哪些系統和非正式 knowledge？
-6. Output 到哪裡，誰核准？
+5. 使用哪些系統和非正式知識？
+6. 輸出到哪裡，誰核准？
 7. 錯誤如何被發現和修復？
 
-實際 shadowing、ticket samples 和 artifacts 通常比抽象 workshop 更能揭露流程。
+實際現場觀察、工單樣本與產物通常比抽象的工作坊更能揭露流程。
 
-### Risk 與 constraints
+### 風險與限制
 
 確認：
 
-- 資料分類、residency、retention 和 consent；
-- identity、tenant 和 least privilege；
-- 不可逆 actions；
-- regulatory／contract obligations；
-- latency、availability、region 和 platform constraints；
-- human review capacity；
-- accessibility、language 和 fairness；
-- change window 和 existing architecture。
+- 資料分類、駐留、保留政策和同意；
+- 身分、租戶和最小權限；
+- 不可逆動作；
+- 法規／契約義務；
+- 延遲、可用性、區域和平台限制；
+- 人工審查容量；
+- accessibility、語言和公平性；
+- 變更時段與既有架構。
 
-### Assumptions 與 unknowns
+### 假設與未知事項
 
-每個未證實假設要有 owner 和 validation plan。例如「所有政策文件都有最新版」不是事實；
-應指定 data owner 驗證 freshness 和 permissions。
+每個未證實假設要有負責人和驗證規劃。例如「所有政策文件都有最新版」不是事實；
+應指定資料負責人驗證新鮮度和權限。
 
-Unknown 不必在 discovery 全部解決，但不能悄悄變成 architecture fact。
+未知事項不必在能力探索全部解決，但不能悄悄變成架構事實。
 
-## 3. 將 discovery 轉成 requirements
+## 3. 將能力探索轉成需求
 
-### 四類 requirements
+### 四類需求
 
-1. **Functional**：系統做什麼、哪些 actions 和 outputs。
-2. **Quality attributes**：accuracy、latency、availability、cost 和 usability。
-3. **Governance**：identity、authorization、audit、privacy、human review。
-4. **Operational**：monitoring、support、rollback、ownership、training。
+1. **功能需求**：系統做什麼、哪些動作和輸出。
+2. **品質屬性**：準確率、延遲、可用性、成本和易用性。
+3. **治理**：身分、授權、稽核、隱私、人工審查。
+4. **營運**：監控、支援、回復、責任歸屬、訓練。
 
-每個 requirement 應可驗證。比如「系統要很快」改成「標準 case 的 P95 首次可用回覆在
+每個需求應可驗證。比如「系統要很快」改成「標準案例的 P95 首次可用回覆在
 三秒內」。
 
-### Prioritization
+### 優先順序
 
-區分 must、should、could 和 non-goal。Foundation release 不一定支援所有 languages、
-channels 和 rare exceptions；明確 non-goals 能防止 scope creep，也讓未來 roadmap
+區分必要、應有、可選與非目標。基礎版本不一定支援所有 languages、
+channels 和 rare exceptions；明確非目標能防止範圍蔓延，也讓未來藍圖
 可管理。
 
-### Traceability
+### 可追溯性
 
 建立鏈結：
 
@@ -123,70 +124,70 @@ Business outcome
 → operational metric
 ```
 
-若 production metric 失敗，可以追到受影響的 outcome 和 owner；若 stakeholder 改需求，
-也能知道哪些 components 和 evals 要更新。
+若正式環境指標失敗，可以追到受影響的成果和負責人；若利害關係人改需求，
+也能知道哪些元件和評估要更新。
 
-## 4. 溝通 architecture trade-offs
+## 4. 溝通架構取捨
 
 ### 不只展示推薦方案
 
-Decision presentation 至少包含：
+決策簡報至少包含：
 
-- context 和 constraints；
+- 上下文和限制；
 - two or more credible options；
-- quality、latency、cost、security、operations 和 timeline；
-- recommendation 和 evidence；
-- residual risks；
-- reversal cost 和 trigger。
+- 品質、延遲、成本、安全、操作和 timeline；
+- 建議和證據；
+- 剩餘風險；
+- 逆轉成本和觸發條件。
 
-如果只展示一個方案，stakeholder 無法判斷 trade-off；如果展示十個沒有建議的方案，
-architect 又沒有履行專業責任。
+如果只展示一個方案，利害關係人無法判斷取捨；如果展示十個沒有建議的方案，
+架構師又沒有履行專業責任。
 
-### Translate technical metrics
+### 轉譯技術指標
 
-不要只說「多代理使用更多 tokens」。應說：「此架構預估每件 case 成本高三倍，但將覆蓋
-率提高到 acceptance threshold；只對高價值 research cases 啟用，簡單查詢走單 agent。」
+不要只說「多代理使用更多詞元」。應說：「此架構預估每件案例成本高三倍，但將覆蓋
+率提高到驗收門檻；只對高價值 research 案例啟用，簡單查詢走單代理。」
 
-把 technical choice 連到 business effect：
+把技術選擇連到業務影響：
 
-- 更強 model → 較高成本，但可能降低人工 review；
-- 更嚴 screen → 降低風險，但可能增加合法請求拒絕；
-- cross-region → 提高 throughput，但改變 residency boundary；
-- human approval → 提高 control，但增加 queue latency。
+- 更強模型 → 較高成本，但可能降低人工審查；
+- 更嚴篩檢 → 降低風險，但可能增加合法請求拒絕；
+- 跨區域 → 提高吞吐量，但改變駐留邊界；
+- 人工核准 → 提高控制，但增加佇列延遲。
 
-### Reversibility
+### 可逆性
 
-偏好可逆的早期決策：model abstraction、versioned prompt、replaceable retriever 和 staged
-rollout。不可逆或高遷移成本的 data model、vendor-specific workflow 和 broad permission
-需要更強 evidence 和 review。
+偏好可逆的早期決策：模型抽象層、版本化提示詞、可替換的檢索器和分階段的
+推行。不可逆或高遷移成本的資料模型、供應商特定工作流程和廣泛權限
+需要更強證據和審查。
 
-## 5. Architecture documentation
+## 5. 架構文件
 
-### 最低 handoff artifacts
+### 最低交接產物
 
-- Problem statement 和 business case；
-- stakeholder／RACI；
-- requirements、assumptions、constraints 和 non-goals；
-- context、component、sequence 和 data-flow diagrams；
+- 問題陳述和業務案例；
+- 利害關係人／RACI；
+- 需求、假設、限制和非目標；
+- 上下文、元件、循序圖與資料流圖；
 - ADRs；
-- threat model、data classification 和 control matrix；
-- API／MCP／event contracts；
-- eval plan 和 acceptance criteria；
-- capacity、cost 和 SLA model；
-- deployment、rollback 和 migration；
-- observability、runbook 和 incident paths；
-- known limitations 和 roadmap。
+- 威脅模型、資料分類和控制矩陣；
+- API／MCP／事件契約；
+- 評估規劃和驗收準則；
+- 容量、成本和 SLA 模型；
+- 部署、回復和遷移；
+- 可觀測性、操作手冊和事件處理路徑；
+- 已知限制與藍圖。
 
-Documentation 應存放在團隊可維護的位置並進版本控制。完成日期不是終點，owner 和 review
-cadence 才能避免失效。
+文件應存放在團隊可維護的位置並進版本控制。完成日期不是終點，負責人和審查
+週期才能避免失效。
 
-### Diagram 的責任
+### 圖表的責任
 
-Context diagram 說明人和外部系統；container/component diagram 說明責任邊界；sequence
-diagram 說明 runtime 互動與 failure；data-flow diagram 說明敏感資料移動。單一方塊圖
+上下文圖表說明人和外部系統；容器／元件圖說明責任邊界；sequence
+圖表說明執行階段互動與失敗；資料流圖說明敏感資料移動。單一方塊圖
 無法取代全部視角。
 
-## 6. Lifecycle feedback loop
+## 6. 生命週期回饋迴圈
 
 ### 階段
 
@@ -201,160 +202,160 @@ Discover
 → Iterate or retire
 ```
 
-每一階段有 entry／exit criteria 和 accountable owner。Pilot 不只是縮小 production；
-它應回答最不確定的 business、quality、risk 或 adoption hypothesis。
+每一階段有進入／結束準則和最終負責人。試點不只是縮小正式環境；
+它應回答最不確定的業務、品質、風險或採用假設。
 
-### Feedback sources
+### 回饋來源
 
-- Automated evals 和 production metrics；
-- human reviewer corrections；
-- user satisfaction 和 complaints；
-- support tickets、incidents 和 near misses；
-- cost、latency 和 capacity；
-- policy、model、data 和 platform changes；
-- adoption 和 task completion。
+- 自動化評估和正式環境指標；
+- 人工審查者修正；
+- 使用者滿意度與抱怨；
+- 支援工單、事件與未遂事故；
+- 成本、延遲和容量；
+- 政策、模型、資料和平台變更；
+- 採用和任務完成。
 
-將 feedback 分成 bug、prompt／retrieval improvement、training need、policy decision 或
-architecture limitation，交給正確 owner。
+將回饋分成錯誤、提示詞／檢索改善、訓練需求、政策決策或
+架構限制，交給正確負責人。
 
-### Review triggers
+### 審查觸發條件
 
-除了固定 cadence，以下事件應觸發 review：
+除了固定週期，以下事件應觸發審查：
 
-- SLA／error budget breach；
-- critical incident 或安全 near miss；
-- model deprecation／upgrade；
-- data source、policy 或 regulation 改變；
-- sustained cost／latency drift；
-- reviewer overturn 或 escalation 異常；
-- use case 超出原 boundary；
-- adoption 低於目標。
+- SLA／錯誤預算違約；
+- 關鍵事件或安全未遂事件；
+- 模型停用／升級；
+- 資料來源、政策或法規改變；
+- 持續的成本／延遲漂移；
+- 審查者推翻或升級處理異常；
+- 使用案例超出原邊界；
+- 採用低於目標。
 
-### Iterate、re-architect 或 retire
+### 迭代、重新設計架構或退役
 
-Prompt tuning 適合局部 behavior issue；retrieval 失敗應改 ingestion／index；shared-state
-coordination 問題可能需要架構變更；business value 不存在則應 retire，而不是繼續優化。
+提示詞調校適合局部行為問題；檢索失敗應改資料匯入／索引；shared-state
+coordination 問題可能需要架構變更；業務價值不存在則應 retire，而不是繼續優化。
 
-## 7. SLA、expectation 與 escalation
+## 7. SLA、期望管理與升級處理
 
 ### SLI／SLO／SLA
 
-- SLI 是實際量測，例如 P95 latency。
-- SLO 是內部目標，例如百分之九十九 requests 達標。
+- SLI 是實際量測，例如 P95 延遲。
+- SLO 是內部目標，例如百分之九十九請求達標。
 - SLA 是與客戶或業務承諾，可能含補償或義務。
 
-不要把 model provider availability 直接當 end-to-end SLA。你的 system 還包含 identity、
-retrieval、tools、network、review 和 downstream services。
+不要把模型供應商可用性直接當端到端 SLA。你的系統還包含身分、
+檢索、工具、網路、審查和下游服務。
 
-### AI-specific indicators
+### AI 專屬指標
 
-除了傳統 availability：
+除了傳統可用性：
 
-- task success；
-- grounded／citation support；
-- invalid／unsafe action；
-- escalation 和 abandonment；
-- human overturn；
-- cost per successful outcome；
-- coverage gap 和 stale data。
+- 任務成功；
+- grounded／引用支援；
+- 無效／不安全動作；
+- 升級處理和 abandonment；
+- 人工推翻；
+- 每個成功成果的成本；
+- 覆蓋缺口和過期資料。
 
-### Expectation setting
+### 期望設定
 
-對 stakeholder 清楚說明模型輸出具有變異、哪些 outcomes 不保證、什麼會送人工、資料如何
-使用，以及 incidents 如何處理。把限制藏到 fine print 會在 production 轉成信任問題。
+對利害關係人清楚說明模型輸出具有變異、哪些成果不保證、什麼會送人工、資料如何
+使用，以及事件如何處理。把限制藏到細則會在正式環境轉成信任問題。
 
-## 8. Handoff 與 operational ownership
+## 8. 交接與營運責任歸屬
 
-### Knowledge transfer
+### 知識移轉
 
-有效 handoff 包含 walkthrough、shadow operation、incident simulation 和 reverse
-shadowing。接手團隊應能：
+有效交接包含 walkthrough、影子測試操作、事件 simulation 和 reverse
+影子測試ing。接手團隊應能：
 
-- 部署和 rollback；
-- 查 trace 和 request ID；
-- 分辨 retrieval、prompt、tool、model 和 platform failure；
-- 更新 prompts／policies 並跑 eval；
-- 處理 human review queue；
-- 升級給正確 vendor 或 internal owner。
+- 部署和回復；
+- 查追蹤資訊和請求 ID；
+- 分辨檢索、提示詞、工具、模型和平台失敗；
+- 更新提示詞／政策並跑評估；
+- 處理人工審查佇列；
+- 升級給正確的供應商或內部負責人。
 
-### Exit criteria
+### 結束條件
 
-Architect 不應因文件寄出就宣告 handoff。Exit evidence 包含：
+架構師不應因文件寄出就宣告交接。結束證據包含：
 
-- owners 接受責任；
-- access 和 dashboards 可用；
-- runbook drill 完成；
-- alerts 到達正確 on-call；
-- known risks 被接受；
-- support 和 change process 已運作。
+- 負責人接受責任；
+- 存取和儀表板可用；
+- 操作手冊演練完成；
+- 警示送達正確的值班人員；
+- 已知風險被接受；
+- 支援和變更流程已運作。
 
-## 9. Scenario-based demo 與 technical objections
+## 9. 情境式示範與技術異議
 
-### Demo
+### 示範
 
-Demo 使用 stakeholder 的真實 scenario，呈現：
+示範使用利害關係人的真實情境，呈現：
 
-1. 正常 outcome；
-2. source／evidence；
-3. tool 或 system integration；
-4. ambiguous／failure case；
-5. human control；
-6. metrics 和 limitations。
+1. 正常成果；
+2. 來源／證據；
+3. 工具或系統整合；
+4. 模糊／失敗案例；
+5. 人工控制；
+6. 指標與限制。
 
-不要只用 happy-path magic show。展示系統如何拒絕未授權 action、標示資料缺口，往往比
-流暢文字更能建立 enterprise trust。
+不要只用只展示正常路徑的魔術秀。展示系統如何拒絕未授權動作、標示資料缺口，往往比
+流暢文字更能建立企業信任。
 
-### 常見 objections
+### 常見異議
 
-「會不會 hallucinate？」應回答 grounding、validation、eval 和 human review，而不是說
-模型很強。「資料會去哪？」應展示 delivery route、processor、retention、tools 和 logs。
-「成本是否失控？」應展示 volume model、budget、cache、routing 和 alerts。
+「會不會產生幻覺內容？」應回答依據連結、驗證、評估和人工審查，而不是說
+模型很強。「資料會去哪？」應展示交付路由、資料處理者、保留政策、工具和日誌。
+「成本是否失控？」應展示用量模型、預算、快取、路由和警示。
 
-若問題超出證據，記錄並由 Anthropic Applied AI、cloud provider、security 或 legal
+若問題超出證據，記錄並由 Anthropic Applied AI、cloud 供應商、安全或法務
 共同確認，不應即席承諾。
 
-## 10. Multi-platform 與 GTM
+## 10. 多平台與上市策略（GTM）
 
-### Proposal 內容
+### 提案內容
 
-- 客戶 outcome 和 target users；
-- scoped use case 和 exclusions；
-- reference architecture；
-- platform／delivery route decision；
-- security、compliance 和 data boundary；
-- success metrics 和 pilot；
-- implementation phases、roles 和 dependencies；
-- pricing assumptions 和 operating model；
-- reusable assets 和 customer-specific customization。
+- 客戶成果和目標使用者；
+- scoped 使用案例和 exclusions；
+- 參考資料架構；
+- 平台／交付路由決策；
+- 安全、合規和資料邊界；
+- 成功指標和試點；
+- implementation phases、roles 和相依項目；
+- 定價假設與營運模型；
+- 可重用的資產和客戶特定客製。
 
-### Reusable partner IP
+### 可重用的合作夥伴智慧財產
 
-可重用的是 discovery questionnaire、ADR template、eval harness、control pattern、
-deployment module 和 runbook，不是複製客戶敏感 prompt／data。Reusable asset 要版本化、
-文件化並有 license／security review。
+可重用的是能力探索問卷、ADR 範本、評估應用控制層、控制模式、
+部署模組和操作手冊，不是複製客戶敏感提示詞／資料。可重用資產要版本化、
+文件化並有授權／安全審查。
 
 ## 常見失敗模式
 
-- 只訪談 sponsor，不訪談 end users 和 operators。
-- 把 solution idea 當 requirement。
-- Trade-off 簡報只列功能，不列 reversal cost。
-- 架構文件沒有 owner 和 version。
-- Pilot 成功後直接全量，沒有 production gates。
-- SLA 只量 API uptime，不量 task outcome。
-- Handoff 只寄文件，沒有演練。
-- Demo 隱藏 failure 和 human-control path。
-- 為成交承諾尚未驗證的 feature 或 compliance。
+- 只訪談贊助者，不訪談結束使用者和操作人員。
+- 把解決方案構想當需求。
+- 權衡簡報只列功能，不列逆轉成本。
+- 架構文件沒有負責人和版本。
+- 試點成功後直接全量，沒有正式環境控制關卡。
+- SLA 只量 API 正常運作時間，不量任務成果。
+- 交接只寄文件，沒有演練。
+- 示範隱藏失敗和 human-control 路徑。
+- 為成交承諾尚未驗證的功能或合規。
 
 ## 本章摘要
 
-Stakeholder engagement 將 business outcome 轉成可驗證 requirements 和 decision rights。
-Architect 必須提出 credible alternatives、說明 cost／risk／reversibility，並用 ADR 和
-traceability 保留理由。Lifecycle 從 discovery 延伸到 monitoring、feedback、re-architecture
-和 retirement；handoff 只有在接手團隊能獨立部署、診斷、變更和應變時才完成。
+利害關係人 engagement 將業務成果轉成可驗證需求和決策權利。
+架構師必須提出 credible 替代方案、說明成本／風險／可逆性，並用 ADR 和
+可追溯性保留理由。生命週期從能力探索延伸到監控、回饋、re-architecture
+和 retirement；交接只有在接手團隊能獨立部署、診斷、變更和應變時才完成。
 
 ## 官方來源
 
-- [CCAR-P Professional Prep Course](README.md#官方來源)
+- [CCAR-P 專業級備考課程](README.md#官方來源)
 - [Enterprise AI Transformation Guide](https://resources.anthropic.com/enterprise-ai-transformation-guide)
 - [Building Effective AI Agents](https://resources.anthropic.com/building-effective-ai-agents)
 - [Claude Partner Network](https://www.anthropic.com/news/claude-partner-network)

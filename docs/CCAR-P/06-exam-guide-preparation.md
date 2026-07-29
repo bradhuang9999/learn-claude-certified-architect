@@ -1,59 +1,59 @@
-# CCAR-P Exam Guide：官方準備與樣題判斷原則
+# CCAR-P 考試指南：官方準備與樣題判斷原則
 
-> 本頁翻譯／節譯 CCAR-P Exam Guide v1.0 Sections 7、8。題目採題意摘要，
-> 正解與 rationale 保留官方判斷。本頁不是自編題庫或模擬考。
+> 本頁翻譯／節譯 CCAR-P 考試指南 v1.0 章節 7、8。題目採題意摘要，
+> 正解與理由保留官方判斷。本頁不是自編題庫或模擬考。
 
-## Section 7：How to Prepare
+## 第 7 節：如何準備考試
 
 官方沒有指定唯一必修課，也不保證任何資源必然帶來合格。官方建議：
 
-1. 研讀 Section 6 blueprint，逐項對 objectives 自我評估。
-2. 閱讀 Claude API、models、prompt engineering、MCP、Skills 官方文件。
-3. 建構並營運至少一個 end-to-end Claude solution，包含 RAG、evaluation、
-   observability。
-4. 練習 architecture decisions：model selection、integration protocols、
-   security trade-offs。
-5. 完成官方 sample questions，熟悉題型與認知層級。
+1. 研讀章節 6 考綱藍圖，逐項對目標自我評估。
+2. 閱讀 Claude API、模型、提示詞工程、MCP、Skills 官方文件。
+3. 建構並營運至少一個端到端 Claude 解決方案，包含 RAG、評估、
+   可觀測性。
+4. 練習架構決策：模型選擇、整合 protocols、
+   安全取捨。
+5. 完成官方範例題目，熟悉題型與認知層級。
 
-## 官方樣題原則 1：Least Privilege
+## 官方樣題原則 1：最小權限
 
-**題意**：Customer-support agent 具備讀 ticket、擬回覆、退款、刪除帳號能力；
-support staff 實際只需要前兩者。如何最有效降低風險？
+**題意**：客戶支援代理具備讀工單、擬回覆、退款、刪除帳號能力；
+支援人員實際只需要前兩者。如何最有效降低風險？
 
-**官方正解**：直接從 agent configuration 移除 refund 與 delete tools。
+**官方正解**：直接從代理設定移除退款與刪除工具。
 
-**Rationale**：Least privilege 是消除不需要的 capability 與 attack surface。
-Logging 和 confirmation 只是偵測或補償性控制；換大模型與 authorization scope
+**理由**：最小權限是消除不需要的能力與攻擊面。
+記錄與確認只是偵測或補償性控制；換大模型與授權範圍
 無關。
 
-## 官方樣題原則 2：Prompt Caching
+## 官方樣題原則 2：提示詞快取
 
-**題意**：每次請求都傳相同 8,000-token system prompt／policy，只有短 user
-message 改變；需要同時降低 cost 與 latency。
+**題意**：每次請求都傳相同 8,000 詞元系統提示詞／政策，只有短使用者
+訊息改變；需要同時降低成本與延遲。
 
-**官方正解**：把 static system prompt／policy 放在 dynamic content 前面並啟用
-prompt caching。
+**官方正解**：把靜態系統提示詞／政策放在動態內容前面並啟用
+提示詞快取。
 
-**Rationale**：重複前綴可被重用，可降低 time-to-first-token 與 per-request
-cost；截斷會遺失 policy、盲目換小模型可能犧牲品質、移入 few-shot 不會自然產生
-可重用 prefix。
+**理由**：重複前綴可被重用，可降低首詞元延遲與每次請求的
+成本；截斷會遺失政策、盲目換小模型可能犧牲品質、移入少樣本不會自然產生
+可重用前綴。
 
 ## 官方樣題原則 3：RAG 診斷
 
-**題意**：文件更新後，RAG 突然產生有信心但錯誤的答案；latency 與 model version
+**題意**：文件更新後，RAG 突然產生有信心但錯誤的答案；延遲與模型版本
 未變。
 
-**官方正解**：先檢查 retrieval／indexing 是否回傳 irrelevant 或 stale chunks。
+**官方正解**：先檢查檢索／索引是否回傳不相關或過期分塊。
 
-**Rationale**：問題緊接 document refresh 發生，最合理根因是 re-index、
-embeddings 或 retrieval context；其他選項無法解釋與 refresh 的時間關係。
+**理由**：問題緊接文件更新發生，最合理根因是重新建立索引、
+嵌入向量或檢索上下文；其他選項無法解釋與更新的時間關係。
 
-## Exam details
+## 考試資訊
 
-- 63 題 multiple-choice／multiple-response
+- 63 題單選／複選題
 - 120 分鐘
-- Passing scaled score：720（100–1,000）
-- 官方建議 3+ 年 systems architecture／platform engineering，及 6+ 個月
-  Claude 或相近 LLM production 經驗；不是強制報考條件
+- 換算及格分數：720（100–1,000）
+- 官方建議 3+ 年系統架構／平台工程，及 6+ 個月
+  Claude 或相近 LLM 正式環境經驗；不是強制報考條件
 
 [上一課](05-team-enablement.md)｜[返回 CCAR-P 索引](README.md)

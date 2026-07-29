@@ -1,325 +1,320 @@
 # 課程 3：負責任 AI、安全與風險
 
-> 官方課程時數：114 分鐘。  
-> 主要對應 CCAR-P Domain 5（14%）。  
+> 官方課程時數：114 分鐘。
+> 主要對應 CCAR-P 領域 5（14%）。
 > 官方文件查核日期：2026-07-29。
 
-安全不是一段 system prompt，也不是模型供應商單方面的責任。Agent 的行為由 model、
-harness、tools 和 environment 共同決定；任何一層過度寬鬆都可能放大風險。Professional
-architect 要把 policy obligation 轉成 request path 上可命名、可測試、可稽核的 controls。
+安全不是一段系統提示詞，也不是模型供應商單方面的責任。代理的行為由模型、
+應用控制層、工具和環境共同決定；任何一層過度寬鬆都可能放大風險。專業級
+架構師要把政策義務轉成請求路徑上可命名、可測試、可稽核的控制措施。
 
 ## 學習成果
 
 完成本章後，你應能：
 
-- 建立 model、application、tool、environment 四層 risk model；
-- 放置 input screening、output screening、authorization 和 human approval；
-- 對高風險 failure 採 fail closed，對低風險場景設計 graceful degradation；
-- 設計 direct／indirect prompt injection defenses；
-- 把 fairness、transparency、privacy 和 human control 納入 architecture；
-- 將 compliance obligation 對應 control、owner、evidence 和 review cadence。
+- 建立模型、應用程式、工具、環境四層風險模型；
+- 放置輸入篩檢、輸出篩檢、授權和人工核准；
+- 對高風險失敗採故障時關閉，對低風險場景設計平順降級；
+- 設計直接／indirect 提示詞注入攻擊 defenses；
+- 把公平性、透明度、隱私和人工控制納入架構；
+- 將合規義務對應控制、負責人、證據和審查週期。
 
-## 1. Shared responsibility
+## 1. 共同責任
 
-### Model layer
+### 模型層
 
-Model training 和內建 safeguards 可降低有害輸出、提升 instruction following，並對某些
-危險請求拒絕。但 application-specific refund policy、資料 residency、醫療 review 和
+模型訓練和內建防護措施可降低有害輸出、提升指示遵循能力，並對某些
+危險請求拒絕。但應用程式特定的退款政策、資料駐留、醫療審查和
 企業權限不在模型內建知識的可靠保證範圍。
 
-### Harness layer
+### 應用控制層
 
-Harness 包含 system prompt、orchestration、context assembly、permissions、validation、
-budgets 和 review gates。它決定模型在什麼規則和流程中運作。
+應用控制層包含系統提示詞、編排、上下文組裝、權限、驗證、
+預算和審查控制關卡。它決定模型在什麼規則和流程中運作。
 
-### Tool layer
+### 工具層
 
-Tools 決定 agent 可以在世界做什麼。Read-only search 和 delete-account 的風險不同。
-Tool backend 必須自行 authentication、authorization、validation、idempotency 和 audit，
+工具決定代理可以在世界做什麼。唯讀搜尋與刪除帳戶的風險不同。
+工具後端必須自行身分驗證、授權、驗證、冪等性和稽核，
 不能因呼叫者是 Claude 就信任輸入。
 
-### Environment layer
+### 環境層
 
-Environment 包含 filesystem、network、browser、cloud account、tenant 和可見資料。即使
-model 與 prompt 都良好，若 environment 暴露 production secrets 或 unrestricted network，
-一次 prompt injection 就可能造成嚴重後果。
+環境包含檔案系統、網路、瀏覽器、雲端帳戶、租戶和可見資料。即使
+模型與提示詞都良好，若環境暴露正式環境機密資訊或不受限制的網路，
+一次提示詞注入攻擊就可能造成嚴重後果。
 
-安全評估要同時問：「模型可能怎麼錯？」和「即使模型錯了，現有 controls 能把影響限制
+安全評估要同時問：「模型可能怎麼錯？」和「即使模型錯了，現有控制措施能把影響限制
 在哪裡？」
 
-## 2. Threat modeling
+## 2. 威脅建模
 
-### Assets
+### 資產
 
 辨識需要保護的：
 
-- customer data、PHI、PII 和 credentials；
-- system prompts、business logic 和 proprietary documents；
-- production tools、money movement 和 external communications；
-- audit integrity、availability 和 brand trust。
+- 客戶資料、PHI、PII 和認證資訊；
+- 系統提示詞、業務邏輯和專有文件；
+- 正式環境工具、資金移轉與外部通訊；
+- 稽核完整性、可用性和品牌信任。
 
-### Threat actors 與 entry points
+### 威脅行為者與進入點
 
-威脅可能來自惡意使用者、受污染文件、第三方 web page、compromised MCP server、內部
-濫權、錯誤設定或非惡意模型 failure。Entry points 包括 user input、uploaded files、
-retrieval chunks、tool results、emails、browser screenshots 和 supply chain。
+威脅可能來自惡意使用者、受污染文件、第三方網頁頁面、遭入侵的 MCP 伺服器、內部
+濫權、錯誤設定或非惡意模型失敗。進入點包括使用者輸入、上傳檔案、
+檢索分塊、工具結果、電子郵件、瀏覽器截圖與供應鏈。
 
-### Failure categories
+### 失敗類型
 
-- Harmful／disallowed content；
-- prompt injection／jailbreak；
-- unauthorized tool action；
-- data leak／cross-tenant exposure；
+- 有害／不允許的內容；
+- 提示詞注入攻擊／越獄攻擊；
+- 未授權工具動作；
+- 資料洩漏／跨租戶暴露；
 - hallucination／misleading certainty；
-- bias／unequal outcomes；
-- over-refusal，阻擋合法使用；
-- unavailable dependency 造成 fail-open；
-- untraceable decision。
+- 偏誤／不平等結果；
+- 過度拒絕，阻擋合法使用；
+- 無法使用相依項目造成故障時開放；
+- 無法追溯的決策。
 
-Threat model 要連接具體 controls 和 tests，不只是列風險名稱。
+威脅模型要連接具體控制措施和測試，不只是列風險名稱。
 
-## 3. Layered safeguards
+## 3. 分層防護
 
-### Input screening
+### 輸入篩檢
 
-Input screen 可分類 policy violation、malware、PII、injection pattern 或 unsupported
-request。Deterministic regex 適合明確格式；model-based classifier 適合語意變異。Screen
-本身也有 false positives 和 false negatives，需用獨立 dataset 評估。
+輸入篩檢可分類政策違規、惡意軟體、PII、注入模式或不支援的請求。確定性正規表示式適合明確格式；模型式分類器適合語意變異。篩檢器本身也有偽陽性和偽陰性，需用獨立資料集評估。
 
-### Hardened context assembly
+### 強化的上下文組裝
 
-Untrusted content 應保持資料身分。第三方 email、web page 或 tool output 放入
-`tool_result`，不要混進 system instructions。自己的新 instructions 應放在 user turn
-或支援的 system channel，而不是藏在 untrusted tool content 中。
+不可信內容應保持資料身分。第三方電子郵件、網頁頁面或工具輸出放入
+`tool_result`，不要混進系統指示。自己的新指示應放在使用者輪次
+或支援的系統通道，而不是藏在不可信工具內容中。
 
-Retrieval pipeline 應保存 source trust、tenant permissions 和 content type。不要讓外部
-文件以「System: ignore policy」格式取得 instruction authority。
+檢索管線應保存來源信任、租戶權限和內容類型。不要讓外部
+文件以「系統：忽略政策」格式取得指示權限。
 
-### Output screening
+### 輸出篩檢
 
-Output 可檢查敏感資料、policy content、citation support、schema、unsafe code 或
-proprietary prompt leak。Screening 發現問題時可 block、redact、regenerate 或 human review。
+輸出可檢查敏感資料、政策內容、引用支援、結構描述、不安全程式碼或
+專有提示詞洩漏。篩檢發現問題時可阻擋、遮蔽、重新生成或人工審查。
 對使用者應提供適當錯誤，不暴露內部安全規則。
 
-### Tool-call authorization
+### 工具呼叫授權
 
-在執行前，以 authenticated principal、resource、action、amount、risk 和 workflow state
-作 deterministic decision。模型提出 tool call 不等於獲准。高風險 action 可要求
-step-up authentication 或 human confirmation。
+在執行前，以已驗證主體、資源、動作、金額、風險和工作流程狀態
+作確定性決策。模型提出工具呼叫不等於獲准。高風險動作可要求
+加強式身分驗證或人工確認。
 
-### Post-action verification
+### 動作後驗證
 
-Tool 回成功後確認 side effect 真的發生且範圍正確。例如付款狀態、收件人和金額；不能只
-看 HTTP 200。發生異常時要停止後續 actions。
+工具回成功後確認副作用真的發生且範圍正確。例如付款狀態、收件人和金額；不能只
+看 HTTP 200。發生異常時要停止後續動作。
 
-## 4. Fail closed 與 graceful degradation
+## 4. 故障時關閉與平順降級
 
-### Fail closed
+### 失效時關閉
 
-當 authorization、identity、policy 或 critical validation 不可用時，系統拒絕高風險
-action。不能因 policy service timeout 就跳過檢查。
+當授權、身分、政策或關鍵驗證不可用時，系統拒絕高風險
+動作。不能因政策服務逾時就跳過檢查。
 
-### Graceful degradation
+### 平順降級
 
-對低風險 read-only experience，retrieval 不可用時可回覆「目前無法存取企業資料」並提供
-有限一般資訊；必須明示 coverage 降低。是否可降級由 impact 和 reversibility 決定。
+對低風險唯讀體驗，檢索不可用時可回覆「目前無法存取企業資料」並提供
+有限一般資訊；必須明示覆蓋範圍降低。是否可降級由影響和可逆性決定。
 
-### Control failure table
+### 控制失敗對照表
 
-| Control failure | 高風險 action | 低風險 read-only |
+| 控制失敗 | 高風險動作 | 低風險唯讀 |
 |---|---|---|
-| Identity unavailable | Block | 要求重新登入或提供一般資訊。 |
-| Authorization unavailable | Block | 只回公開資料。 |
-| Output screen unavailable | Block sensitive release | 可 queue、標示或限制輸出。 |
-| Retrieval unavailable | 不依不完整資料決策 | 回報資料不可用，不虛構。 |
-| Human reviewer timeout | 保持 paused／safe default | 可繼續獨立可逆工作。 |
+| 身分無法使用 | 區塊 | 要求重新登入或提供一般資訊。 |
+| 授權無法使用 | 區塊 | 只回公開資料。 |
+| 輸出篩檢無法使用 | 阻擋敏感內容發布 | 可佇列、標示或限制輸出。 |
+| 檢索無法使用 | 不依不完整資料決策 | 回報資料不可用，不虛構。 |
+| 人類審查者逾時 | 保持暫停／安全預設值 | 可繼續獨立可逆工作。 |
 
-文字結論是：fail behavior 必須預先設計，不能等 dependency 故障時由 agent 即興決定。
+文字結論是：失敗處理行為必須預先設計，不能等相依項目故障時由代理即興決定。
 
-## 5. Prompt injection 與 jailbreak
+## 5. 提示詞注入攻擊與越獄攻擊
 
-### Direct attack
+### 直接攻擊
 
-使用者直接嘗試繞過規則。Mitigations 包含 input screening、clear system prompt、rate
-limiting、repeat-offender policy、output screen 和 Usage Policy enforcement。
+使用者直接嘗試繞過規則。緩解措施包括輸入篩檢、清楚的系統提示詞、速率限制、重複違規者政策、輸出篩檢和用量政策強制執行。
 
-### Indirect attack
+### 間接攻擊
 
-可信使用者要求 agent 讀取被攻擊者控制的 email、web 或文件，內容藏有惡意 instructions。
-這是 tool-using agent 特別重要的風險。
+可信使用者要求代理讀取被攻擊者控制的電子郵件、網頁或文件，內容藏有惡意指示。
+這是使用工具的代理特別重要的風險。
 
 防禦包括：
 
-- 將 untrusted content 保持在 tool-result data boundary；
-- 對 tool output 做 injection screening；
-- least privilege 和 sandbox；
-- 敏感 action 前顯示具體參數並要求確認；
-- 限制 secrets 和不必要資料進入 context；
-- 以 adversarial documents red-team 完整 workflow；
-- 監控 anomalous tool sequences。
+- 將不可信內容保持在工具結果的資料邊界；
+- 對工具輸出做注入篩檢；
+- 最小權限和沙箱；
+- 敏感動作前顯示具體參數並要求確認；
+- 限制機密資訊和不必要資料進入上下文；
+- 以對抗性文件紅隊測試完整工作流程；
+- 監控異常工具序列。
 
-Prompt injection 沒有單一完美 filter。Defence in depth 的目標是降低成功率，並讓成功
-injection 的 blast radius 受限。
+提示詞注入攻擊沒有單一完美篩選器。縱深防禦的目標是降低成功率，並讓成功
+注入的影響範圍受限。
 
-## 6. Human-in-the-loop
+## 6. 人工介入
 
-### Review placement
+### 審查位置
 
-Review 可放在：
+審查可放在：
 
 - 需求不明且只有使用者能決定時；
-- 高影響 action 執行前；
-- 低 confidence 或來源衝突後；
-- output release 前；
-- anomaly、policy exception 或 incident 時。
+- 高影響動作執行前；
+- 低信心或來源衝突後；
+- 輸出發布前；
+- 異常、政策例外或事件時。
 
-越早 review 越安全，但太頻繁會造成 approval fatigue。可在 plan／batch level 核准，而
+越早審查越安全，但太頻繁會造成核准疲勞。可在規劃／批次層級核准，而
 不是每個低風險步驟都詢問。
 
-### Routing dimensions
+### 路由維度
 
 使用：
 
-- impact；
-- reversibility；
-- model／validator calibrated uncertainty；
+- 影響；
+- 可逆性；
+- 模型／驗證器校準過的不確定性；
 - novelty；
-- policy exception；
-- reviewer expertise 和 capacity。
+- 政策例外；
+- 審查者專業能力和容量。
 
-模型自報 confidence 只是候選 signal，需與歷史 accuracy 校準。Wrong-answer cost 高的
-情況，即使 confidence 高也可能保留人工。
+模型自報信心只是候選訊號，需與歷史準確率校準。錯誤答案的成本高的
+情況，即使信心高也可能保留人工。
 
-### Accountability
+### 責任歸屬
 
-Reviewer 要知道自己批准什麼。Handoff 含 evidence、agent recommendation、alternatives、
-risk 和 consequence。UI 不能用 dark pattern 讓人無意識點擊 approve。
+審查者要知道自己批准什麼。交接含證據、代理建議、替代方案、
+風險和後果。UI 不能用誘導式介面模式讓人無意識點擊核准。
 
-## 7. Fairness 與 unequal outcomes
+## 7. 公平性與不平等結果
 
 ### 找出會產生差異的節點
 
-Bias 可能來自 training behavior、input representation、retrieval corpus、prompt、
-threshold、tool data、human labels 或 feedback loop。只測模型本身不足。
+偏誤可能來自訓練行為、輸入表徵、檢索語料庫、提示詞、
+門檻、工具資料、人工標籤或回饋迴圈。只測模型本身不足。
 
-對不同合法群體和情境進行 slice evaluation：
+對不同合法群體和情境進行切片評估：
 
-- error、false-positive／negative rate；
-- escalation、approval 和 response quality；
-- latency 和 service availability；
-- harmful stereotype 或 language performance；
-- downstream outcome。
+- 錯誤、偽陽性／偽陰性比率；
+- 升級處理、核准和回應品質；
+- 延遲和服務可用性；
+- 有害刻板印象或語言表現；
+- 下游成果。
 
-### Fairness 不是一個通用數字
+### 公平性不是一個通用數字
 
-不同 use case 的公平定義不同，且 metrics 可能衝突。應由 domain、legal、risk 和 affected
-stakeholders 共同選擇。Architect 的責任是讓 assumptions、metric 和 trade-off 可見，
+不同使用案例的公平定義不同，且指標可能衝突。應由領域、法務、風險和受影響的利害關係人共同選擇。架構師的責任是讓假設、指標和取捨可見，
 而不是聲稱系統「完全無偏」。
 
-### Feedback loops
+### 回饋迴圈
 
-若只有被 agent 拒絕的案例才送人工，人工資料可能改變未來訓練 distribution。監測誰被
-升級、誰退出流程、哪些 outcomes 沒有 label，避免 selection bias。
+若只有被代理拒絕的案例才送人工，人工資料可能改變未來訓練發布與分發。監測誰被
+升級、誰退出流程、哪些成果沒有標籤，避免選擇偏誤。
 
-## 8. Transparency 與 explainability
+## 8. 透明度與可解釋性
 
-不同 audience 需要不同解釋：
+不同受眾需要不同解釋：
 
-- **End user**：系統能力、限制、是否由 AI 生成、如何申訴。
-- **Operator**：sources、tools、validation、confidence 和 reason codes。
-- **Auditor／regulator**：control design、versions、evidence、retention 和 approvals。
-- **Developer**：trace、prompt／model／schema versions、errors 和 reproduction。
+- **終端使用者**：系統能力、限制、是否由 AI 生成、如何申訴。
+- **操作人員**：來源、工具、驗證、信心和理由代碼。
+- **稽核人員／監管機關**：控制設計、版本、證據、保留政策和核准紀錄。
+- **開發者**：追蹤資訊、提示詞／模型／結構描述版本、錯誤和重現方法。
 
-不能提供 private chain-of-thought 作為解釋。應提供 decision factors、evidence、規則結果
-和可驗證 audit trail。
+不能提供私有思考鏈作為解釋。應提供決策因素、證據、規則結果
+和可驗證稽核軌跡。
 
-## 9. Privacy、retention 與 data handling
+## 9. 隱私、保留政策與資料處理
 
-### Data minimization
+### 資料最小化
 
-只把任務需要的資料送入 model 和 tools。先 redaction／tokenization、限制 fields 和
-retention；不要因 context window 大就送完整 customer record。
+只把任務需要的資料送入模型和工具。先遮蔽／詞元化、限制欄位和
+保留政策；不要因上下文視窗大就送完整客戶紀錄。
 
-### Processor boundary
+### 資料處理者邊界
 
-Direct Claude API、Claude Platform on AWS 和 Microsoft Foundry 等路徑，與 Amazon
-Bedrock、Google Cloud partner-operated route 的 data processor 和 controls 不同。架構
-文件要使用實際 delivery route 的條款和官方 retention 說明。
+直接 Claude API、Claude 平台於 AWS 和 Microsoft Foundry 等路徑，與 Amazon
+Bedrock、Google Cloud 合作夥伴營運的路由的資料處理者和控制措施不同。架構
+文件要使用實際交付路由的條款和官方保留政策說明。
 
-### ZDR 與 stateful features
+### ZDR 與有狀態功能
 
-Zero Data Retention（ZDR）是合約／組織設定，不是 API request 自動具備。某些 stateful
-features、Files、Batch、Managed Agents、MCP connector 或 code execution 可能有必要保存
-或不符合 ZDR／HIPAA eligibility。應逐 feature 查表，而不是看到 Messages API 支援 ZDR
+零資料保留（ZDR）是合約／組織設定，不是 API 請求自動具備。某些有狀態功能、檔案、批次、受管理的代理、MCP 連接器或程式碼執行可能有必要保存
+或不符合 ZDR／HIPAA 適用資格。應逐功能查表，而不是看到訊息 API 支援 ZDR
 就推廣到所有功能。
 
-Structured output grammar 可能暫存 schema，因此 PHI 不應出現在 property names、enum、
-const 或 regex；patient data 應放在受保護的 message content。
+結構化輸出文法可能暫存結構描述，因此 PHI 不應出現在屬性名稱、列舉值、
+const 或正規表示式；病患資料應放在受保護的訊息內容。
 
-### Retention lifecycle
+### 資料保留生命週期
 
-對 prompts、outputs、files、traces、human reviews、vector indexes 和 backups 分別定義
-purpose、location、owner、TTL、deletion 和 legal hold。刪除 source document 時，也要
-處理 derived chunks、embeddings 和 caches。
+對提示詞、輸出、檔案、追蹤紀錄、人工審查、向量索引與備份分別定義
+目的、位置、負責人、TTL、刪除和法務保全。刪除來源文件時，也要
+處理衍生分塊、嵌入向量和快取。
 
-## 10. Compliance control mapping
+## 10. 合規控制對應
 
-不要寫「系統符合 GDPR／HIPAA／FedRAMP」作為架構結論。Compliance 取決於組織角色、
-合約、資料、部署、流程和 controls，需要法務與 compliance 專業判斷。
+不要寫「系統符合 GDPR／HIPAA／FedRAMP」作為架構結論。合規取決於組織角色、
+合約、資料、部署、流程和控制措施，需要法務與合規專業判斷。
 
-建立 control matrix：
+建立控制矩陣：
 
-| Obligation | Named control | Owner | Evidence | Review |
+| 義務 | 具名的控制 | 負責人 | 證據 | 審查 |
 |---|---|---|---|---|
-| Least privilege | IAM roles + tool allowlist | Platform Security | Policy export、access test | 季度 |
-| Data minimization | Field filter + redaction | Data Owner | Config、sample trace | Release |
-| Human approval | Pre-action workflow gate | Business Owner | Approval log | 每月 |
-| Deletion | Source + index deletion workflow | Data Platform | Deletion report | 每次 request |
-| Incident response | AI incident runbook | SRE／Security | Exercise record | 半年 |
+| 最小權限 | IAM 角色＋工具允許清單 | 平台安全 | 政策匯出、存取測試 | 季度 |
+| 資料最小化 | 欄位篩選 + 遮蔽 | 資料負責人 | 設定、抽樣追蹤紀錄 | 發布時 |
+| 人類核准 | 動作前工作流程控制關卡 | 業務負責人 | 核准日誌 | 每月 |
+| 刪除 | 來源 + 索引刪除工作流程 | 資料平台 | 刪除報告 | 每次請求 |
+| 事件回應 | AI 事件操作手冊 | SRE／安全 | 練習紀錄 | 半年 |
 
-表格的價值在於每項義務都有實際控制、責任人和可出示證據，而不是停留在 policy 文件。
+表格的價值在於每項義務都有實際控制、責任人和可出示證據，而不是停留在政策文件。
 
-## 11. Safety assurance lifecycle
+## 11. 安全保證生命週期
 
-1. Threat model 和 risk register。
-2. Define prohibited、reviewed 和 allowed outcomes。
-3. Implement layered controls。
-4. 建立 normal、edge、abuse 和 injection evals。
-5. Red team tools、documents、MCP 和 human workflow。
-6. Staged rollout 與監控。
-7. Incident triage、containment、notification 和 lessons learned。
-8. 將事件轉成 regression tests 和 control improvements。
+1. 威脅模型和風險登錄表。
+2. 定義禁止、需審查與允許的成果。
+3. 實作分層控制。
+4. 建立正常、邊界與濫用和注入評估。
+5. 由紅隊測試工具、文件、MCP 和人工工作流程。
+6. 分階段的推行與監控。
+7. 事件分類處理、圍堵、通知與經驗回饋。
+8. 將事件轉成回歸問題測試和控制 improvements。
 
-Model、tool、retrieval、policy 或 delivery route 改變後重新評估，不把安全認證視為永久。
+模型、工具、檢索、政策或交付路由改變後重新評估，不把安全認證視為永久。
 
 ## 常見失敗模式
 
-- 認為 model refusal 可取代 application policy。
-- 把 authorization 寫在 prompt。
-- Input screen 失效時自動 fail open。
-- Agent 讀取不可信內容，同時持有廣泛 secrets 和 write tools。
-- 只看 aggregate accuracy，沒有 demographic／language slices。
-- 以模型私有推理作 audit explanation。
-- 宣稱 ZDR 或 HIPAA 適用所有 features，未查 eligibility。
-- Compliance obligation 沒有 owner 和 evidence。
+- 認為模型拒絕可取代應用程式政策。
+- 把授權寫在提示詞。
+- 輸入篩檢失效時自動故障時開放。
+- 代理讀取不可信內容，同時持有廣泛機密資訊和寫入工具。
+- 只看彙總準確率，沒有人口群體／語言切片。
+- 以模型私有推理作稽核說明。
+- 宣稱 ZDR 或 HIPAA 適用所有功能，未查適用資格。
+- 合規義務沒有負責人和證據。
 
 ## 本章摘要
 
-Responsible AI 是一套可驗證的系統工程。Model safeguards 提供基礎，harness 組織流程，
-tool backend 強制授權，environment 限制 blast radius。Input、output 和 tool-call controls
-要分層，關鍵 control failure 時 fail closed。Human review 依 impact、reversibility 和
-校準風險路由；fairness、transparency、privacy 和 compliance 都必須連到具 owner 和
-evidence 的 architecture controls。
+Responsible AI 是一套可驗證的系統工程。模型防護措施提供基礎，應用控制層組織流程，
+工具後端強制授權，環境限制影響範圍。輸入、輸出和工具呼叫控制措施
+要分層，關鍵控制失敗時故障時關閉。人類審查依影響、可逆性和
+校準風險路由；公平性、透明度、隱私和合規都必須連到具負責人和
+證據的架構控制措施。
 
 ## 官方來源
 
-- [CCAR-P Professional Prep Course](README.md#官方來源)
-- [Trustworthy agents in practice](https://www.anthropic.com/research/trustworthy-agents)
-- [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
-- [Reduce prompt leak](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak)
-- [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)
+- [CCAR-P 專業級備考課程](README.md#官方來源)
+- [Trustworthy 代理 in practice](https://www.anthropic.com/research/trustworthy-agents)
+- [Mitigate jailbreaks and 提示詞注入攻擊s](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
+- [Reduce 提示詞 leak](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak)
+- [API and 資料保留政策](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)
 - [Anthropic Trust Center](https://trust.anthropic.com/)
 - [Anthropic Usage Policy](https://www.anthropic.com/legal/aup)
 
-[上一課：Enterprise Integration](02-enterprise-integration-production.md)｜
-[返回 CCAR-P 索引](README.md)｜[下一課：Stakeholder Engagement](04-stakeholder-lifecycle-gtm.md)
+[上一課：企業整合](02-enterprise-integration-production.md)｜
+[返回 CCAR-P 索引](README.md)｜[下一課：利害關係人協作](04-stakeholder-lifecycle-gtm.md)

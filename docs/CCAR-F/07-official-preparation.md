@@ -1,80 +1,80 @@
-# CCAR-F Exam Guide：官方準備範圍與樣題判斷原則
+# CCAR-F 考試指南：官方準備範圍與樣題判斷原則
 
-> 本頁翻譯／節譯 CCAR-F Exam Guide v1.0 的準備建議、sample questions 與
-> technology appendix。依本階段範圍，不實作 Lab，也不另創題庫或模擬考。
+> 本頁翻譯／節譯 CCAR-F 考試指南 v1.0 的準備建議、範例題目與
+> 技術附錄。依本階段範圍，不實作實作練習，也不另創題庫或模擬考。
 
-## Section 7：How to Prepare
+## 第 7 節：如何準備考試
 
 官方建議：
 
-- 用 Claude Agent SDK 建立完整 agent：tool calling、error handling、session
-  management、subagent spawning 與 context passing。
-- 為真實專案設定 Claude Code：`CLAUDE.md` hierarchy、`.claude/rules/`
-  path-specific rules、帶 `context: fork`／`allowed-tools` 的 Skills，以及至少一個
-  MCP server。
-- 設計、測試 MCP tools：區分相似工具的 descriptions，實作含 error category
-  與 retryable flag 的 structured errors，並用 ambiguous requests 測 selection。
-- 建立 structured extraction pipeline：`tool_use` + JSON Schema、
-  validation-retry、optional／nullable fields、Message Batches API。
-- 練習 few-shot、降低 false positive 的 explicit criteria，以及大型 code review
-  的 multi-pass architecture。
-- 練習從冗長 tool outputs 抽取 facts、長 session scratchpad 與 subagent
-  delegation。
-- 理解何時 escalation／human-in-the-loop，並以 confidence-based routing
-  設計 human review。
+- 用 Claude Agent SDK 建立完整代理：工具呼叫、錯誤處理、工作階段
+  管理、子代理建立與上下文傳遞。
+- 為真實專案設定 Claude Code：`CLAUDE.md` 層級、`.claude/rules/`
+  路徑限定規則、帶 `context: fork`／`allowed-tools` 的 Skills，以及至少一個
+  MCP 伺服器。
+- 設計、測試 MCP 工具：區分相似工具的說明，實作含錯誤類別
+  與可重試標記的結構化錯誤，並用模糊請求測試工具選擇。
+- 建立結構化擷取管線：`tool_use` + JSON Schema、
+  驗證—重試、選填／可為空值欄位、Message Batches API。
+- 練習少樣本、降低偽陽性的明確準則，以及大型程式碼審查
+  的多輪架構。
+- 練習從冗長工具輸出抽取事實、長工作階段暫存筆記與子代理
+  委派。
+- 理解何時升級處理／人工參與迴圈，並以信心為依據進行路由，
+  設計人工審查。
 
-## 官方 Exercises 的能力範圍
+## 官方練習的能力範圍
 
-Exam Guide 的四個 exercises 對應下列整合能力：
+考試指南的四個練習對應下列整合能力：
 
-1. Multi-tool agent：agentic loop、tool contract、structured error、
-   programmatic enforcement 與 escalation。
-2. Claude Code team workflow：`CLAUDE.md`、path rules、Skills、MCP scopes，
-   以及 plan mode 和 direct execution 的選擇。
-3. Structured extraction：JSON Schema、nullable fields、validation-retry、
-   Message Batches 與 field-level confidence。
-4. Multi-agent research：parallel delegation、explicit context passing、
-   provenance、partial failure 與來源衝突處理。
+1. 多工具代理：代理迴圈、工具契約、結構化錯誤、
+   程式化強制執行與升級處理。
+2. Claude Code 團隊工作流程：`CLAUDE.md`、路徑規則、Skills、MCP 範圍，
+   以及規劃模式和直接執行的選擇。
+3. 結構化擷取：JSON Schema、可為空值欄位、驗證—重試、
+   Message Batches 與欄位層級信心。
+4. 多代理研究：平行委派、明確的上下文傳遞、
+   來源可追溯性、部分失敗與來源衝突處理。
 
-這些能力已分別解釋在 Domains 1 至 5 的正文。本輪不提供 exercise 操作步驟；
-未來 Lab 可直接採上述四個官方情境設計，不改動教材正文。
+這些能力已分別解釋在領域 1 至 5 的正文。本輪不提供練習操作步驟；
+未來實作練習可直接採上述四個官方情境設計，不改動教材正文。
 
-## 12 題官方 sample questions 的判斷原則
+## 12 題官方樣題的判斷原則
 
 下表不是自編模擬考，也不重印完整題目；它只整理官方樣題所驗證的架構原則。
 
 | 題 | 情境 | 官方正解所測原則 |
 |---:|---|---|
-| 1 | 客服 agent 跳過身分驗證 | 用 programmatic prerequisite 強制關鍵工具順序。 |
-| 2 | 相似 lookup tools 選錯 | 第一優先改善 tool descriptions、inputs 與 boundaries。 |
-| 3 | 簡單案升級、複雜案誤處理 | 明確 escalation criteria + few-shot，而非自報 confidence。 |
-| 4 | 團隊共用 `/review` command | 放入 repo 的 `.claude/commands/`。 |
-| 5 | Monolith 拆 microservices | 先用 plan mode 探索 dependency 與設計。 |
-| 6 | 不同路徑 coding conventions | `.claude/rules/` + YAML path globs。 |
-| 7 | Research report 漏掉多個產業 | 根因是 coordinator decomposition 過窄。 |
-| 8 | Search subagent timeout | 回 structured error context，讓 coordinator 決定恢復。 |
-| 9 | Synthesis 常做簡單 fact check | 只給 scoped `verify_fact`，複雜查證仍走 coordinator。 |
-| 10 | CI 中 Claude 等互動輸入 | 使用 `claude -p`／`--print` non-interactive mode。 |
-| 11 | Pre-merge 與 overnight 都想 batch | 只把非同步 overnight job 改用 Message Batches。 |
-| 12 | 14 files 單次 review 注意力不均 | 逐檔 local pass，再做 cross-file integration pass。 |
+| 1 | 客服代理跳過身分驗證 | 用程式化前置條件強制關鍵工具順序。 |
+| 2 | 相似查詢工具選錯 | 第一優先改善工具說明、輸入與邊界。 |
+| 3 | 簡單案升級、複雜案誤處理 | 明確升級處理準則 + 少樣本，而非自報信心。 |
+| 4 | 團隊共用 `/review` 命令 | 放入程式碼庫的 `.claude/commands/`。 |
+| 5 | 單體式架構拆成微服務 | 先用規劃模式探索相依項目與設計。 |
+| 6 | 不同路徑使用不同開發慣例 | `.claude/rules/` + YAML 路徑萬用字元。 |
+| 7 | 研究報告漏掉多個產業 | 根因是協調代理拆解過窄。 |
+| 8 | 搜尋子代理逾時 | 回傳結構化錯誤上下文，讓協調代理決定恢復。 |
+| 9 | 綜合整理常做簡單事實查核 | 只給範圍受限的 `verify_fact`，複雜查證仍走協調代理。 |
+| 10 | CI 中 Claude 等互動輸入 | 使用 `claude -p`／`--print` 非互動模式。 |
+| 11 | 合併前與隔夜工作都想批次處理 | 只把非同步隔夜工作改用 Message Batches。 |
+| 12 | 14 檔案單次審查注意力不均 | 逐檔本機檢查，再做跨檔案整合檢查。 |
 
-## Section 17：可能出現的 technologies／concepts
+## 第 17 節：可能出現的技術與概念
 
-- Claude Agent SDK：agent definitions、loops、`stop_reason`、hooks、
-  `PostToolUse`、Task spawning、`allowedTools`。
-- MCP：servers、tools、resources、`isError`、tool descriptions、tool
-  distribution、`.mcp.json`、environment expansion。
-- Claude Code：`CLAUDE.md` hierarchy、`.claude/rules/`、commands、Skills
-  frontmatter、plan/direct、`/memory`、`/compact`、`--resume`、
-  `fork_session`、Explore subagent。
+- Claude Agent SDK：代理定義、迴圈、`stop_reason`、Hooks、
+  `PostToolUse`、Task 建立、`allowedTools`。
+- MCP：伺服器、工具、資源、`isError`、工具說明、工具
+  發布與分發、`.mcp.json`、環境變數展開。
+- Claude Code：`CLAUDE.md` 層級、`.claude/rules/`、命令、Skills
+  前置中繼資料、規劃/直接、`/memory`、`/compact`、`--resume`、
+  `fork_session`、Explore 子代理。
 - Claude Code CLI：`-p`／`--print`、`--output-format json`、`--json-schema`。
-- Claude API：tool schemas、`tool_choice`、`stop_reason`、`max_tokens`、
-  system prompts。
-- Message Batches：50% cost saving、最長 24 小時、`custom_id`、polling、
-  不支援 multi-turn tool calling。
-- JSON Schema、Pydantic、few-shot、prompt chaining。
-- Context budgets、progressive summary、lost-in-the-middle、scratchpads。
-- Session resume／fork／isolation。
-- Field confidence calibration 與 stratified sampling。
+- Claude API：工具結構描述、`tool_choice`、`stop_reason`、`max_tokens`、
+  系統提示詞。
+- Message Batches：節省 50% 成本、最長 24 小時、`custom_id`、輪詢、
+  不支援多輪工具呼叫。
+- JSON Schema、Pydantic、少樣本、提示詞鏈結。
+- 上下文預算、漸進式摘要、中段資訊遺失、暫存筆記。
+- 恢復工作階段／分支／隔離。
+- 欄位信心校準與分層取樣。
 
 [上一章](06-platform-courses.md)｜[返回 CCAR-F 索引](README.md)

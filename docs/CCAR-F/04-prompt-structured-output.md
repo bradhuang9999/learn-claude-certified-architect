@@ -1,307 +1,305 @@
 # 領域 4：提示工程與結構化輸出
 
-> 官方領域名稱：Prompt Engineering & Structured Output。  
-> CCAR-F Domain 4，考試權重 20%。  
-> 對應 Exam Guide objectives 4.1–4.6。  
+> 官方領域名稱：Prompt Engineering & Structured Output（提示工程與結構化輸出）。
+> CCAR-F 領域 4，考試權重 20%。
+> 對應考試指南目標 4.1–4.6。
 > 官方文件查核日期：2026-07-29。
 
-Prompt engineering 的目的不是找到一段神奇文字，而是把成功標準、證據要求、輸出契約
-與例外情況清楚交給模型，再用 evaluations 驗證。若系統需要機器可解析輸出，不能只要求
-「請回 JSON」；應使用 structured outputs、strict tool use 和 downstream validation。
+提示詞工程的目的不是找到一段神奇文字，而是把成功標準、證據要求、輸出契約
+與例外情況清楚交給模型，再用評估驗證。若系統需要機器可解析輸出，不能只要求
+「請回 JSON」；應使用結構化輸出、嚴格工具使用和下游驗證。
 
 ## 學習成果
 
 完成本章後，你應能：
 
-- 將模糊品質要求改寫成可量測 criteria；
-- 選擇能涵蓋決策邊界的 few-shot examples；
-- 區分 JSON outputs、strict tool use 與 semantic validation；
-- 設計 optional、nullable、enum 和 evidence fields；
-- 對可修復失敗實作有上限的 validation-retry loop；
-- 判斷 Message Batches、multi-instance 與 multi-pass review 的適用範圍。
+- 將模糊品質要求改寫成可量測準則；
+- 選擇能涵蓋決策邊界的少樣本範例；
+- 區分 JSON 輸出、嚴格工具使用與語意驗證；
+- 設計選填、可為空值、列舉值和證據欄位；
+- 對可修復失敗實作有上限的驗證—重試迴圈；
+- 判斷 Message Batches、多實例與多輪審查的適用範圍。
 
-## 4.1 以明確準則提高 precision、降低 false positives
+## 4.1 以明確準則提高精確率、降低偽陽性
 
-### 先定義成功，再改 prompt
+### 先定義成功，再改提示詞
 
-官方 prompt engineering 指南將清楚 success criteria 和 empirical tests 視為前置條件。
-如果團隊無法說明何謂好結果，就無法判斷新 prompt 是否改善。
+官方提示詞工程指南將清楚成功準則和實證測試視為前置條件。
+如果團隊無法說明何謂好結果，就無法判斷新提示詞是否改善。
 
-對 code review，「找出所有可能問題」通常產生大量 false positives。更好的規格會定義：
+對程式碼審查，「找出所有可能問題」通常產生大量偽陽性。更好的規格會定義：
 
-- 要檢查的 issue categories；
-- 每一類的 severity threshold；
-- 必須出示的 code path、line 和可重現證據；
-- 哪些 style、hypothetical 或既有風險應忽略；
+- 要檢查的問題類別；
+- 每一類的嚴重程度門檻；
+- 必須出示的程式碼路徑、行號和可重現證據；
+- 哪些樣式、假設性或既有風險應忽略；
 - 不確定時應如何表達或不回報；
 - 沒有符合項目時的合法空結果。
 
-「只回報高信心問題」仍不夠，因為模型自報 confidence 未必校準。應把信心轉成可觀察
-條件，例如「必須指出具體輸入如何到達危險 sink，且現有 validation 沒有攔截」。
+「只回報高信心問題」仍不夠，因為模型自報信心未必校準。應把信心轉成可觀察
+條件，例如「必須指出具體輸入如何到達危險接收點，且現有驗證沒有攔截」。
 
-### Precision、recall 與業務成本
+### 精確率、召回率與業務成本
 
-Precision 是回報項目中實際正確的比例；recall 是所有真實問題中被找出的比例。安全掃描
-可能偏向 recall，避免漏掉高影響漏洞；開發者日常 review 若 false positives 太多，使用者
+精確率是回報項目中實際正確的比例；召回率是所有真實問題中被找出的比例。安全掃描
+可能偏向召回率，避免漏掉高影響漏洞；開發者日常審查若偽陽性太多，使用者
 會忽略所有提醒，實際效果反而下降。
 
-架構師應依錯誤成本設定門檻，而不是追求抽象的百分之百。可將高風險類別採較高 recall，
-低風險 style issue 採高 precision 或完全交給 deterministic linter。
+架構師應依錯誤成本設定門檻，而不是追求抽象的百分之百。可將高風險類別採較高召回率，
+低風險樣式問題採高精確率或完全交給確定性程式碼檢查工具。
 
-### Prompt 的結構
+### 提示詞的結構
 
-可靠 prompt 通常明確分開：
+可靠提示詞通常明確分開：
 
 1. 角色與任務；
 2. 輸入資料；
 3. 判斷準則；
 4. 允許與禁止行為；
 5. 輸出格式；
-6. examples；
+6. 範例；
 7. 例外和缺資料處理。
 
-XML tags 或清楚 headings 可協助模型區分 instructions、context 和 examples，但標籤本身
-不會彌補模糊 criteria。
+XML 標籤或清楚標題可協助模型區分指示、上下文和範例，但標籤本身
+不會彌補模糊準則。
 
 ### 量測
 
-建立含 positive、negative、edge 和 adversarial cases 的標註 dataset，至少追蹤：
+建立含正向、負向、邊界和對抗性案例的標註資料集，至少追蹤：
 
-- per-category precision 和 recall；
-- false-positive／false-negative patterns；
-- 人工 reviewer overturn rate；
-- latency、tokens 和 cost；
-- 不同 model／prompt version 的差異。
+- 各類別精確率和召回率；
+- 偽陽性／偽陰性模式；
+- 人工審查者推翻比率；
+- 延遲、詞元和成本；
+- 不同模型／提示詞版本的差異。
 
 若某一類問題尚未校準，可以暫時分開顯示或停用，避免它破壞整體信任。
 
-## 4.2 使用 few-shot 提升一致性與品質
+## 4.2 使用少樣本提升一致性與品質
 
-### Few-shot 解決什麼問題
+### 少樣本提示解決什麼問題
 
-Few-shot examples 適合：
+少樣本範例適合：
 
 - 類別邊界難以只用文字說清楚；
 - 輸出格式經常漂移；
-- 輸入文件有多種 layout；
+- 輸入文件有多種配置；
 - 需要展示缺值、拒絕和例外；
-- 同一句話在不同 context 有不同標籤。
+- 同一句話在不同上下文有不同標籤。
 
-Examples 不是越多越好。每個 example 都消耗 tokens，也可能讓模型過度模仿表面格式。
+範例不是越多越好。每個範例都消耗詞元，也可能讓模型過度模仿表面格式。
 通常應選少量但能區分相鄰決策的代表案例。
 
-### Example 的組成
+### 範例的組成
 
-好的 example 同時包含 input、expected output 和簡短判斷依據。若只展示答案，模型可能
-學到格式卻沒學到邊界。資料抽取 example 應涵蓋 narrative、table、inline citation、
-bibliography、缺欄位和多候選值等真實變異。
+好的範例同時包含輸入、預期輸出和簡短判斷依據。若只展示答案，模型可能
+學到格式卻沒學到邊界。資料抽取範例應涵蓋敘述文字、表格、行內引用、
+參考書目、缺欄位和多候選值等真實變異。
 
-應同時提供 positive 與 negative example。例如 fraud detection 不只示範明顯詐欺，也要
+應同時提供正向與負向範例。例如詐欺偵測不只示範明顯詐欺，也要
 示範看似可疑但符合合法例外的案例，否則模型只學會積極回報。
 
-### 避免 example leakage
+### 避免範例資訊滲漏
 
-測試資料不能和 few-shot examples 重複，否則量測只反映記憶。Examples 也不應包含會被
-誤認為真實 instructions 的不可信內容。對長文件，使用一致 delimiter 將 example 與實際
-input 分開。
+測試資料不能和少樣本範例重複，否則量測只反映記憶。範例也不應包含會被
+誤認為真實指示的不可信內容。對長文件，使用一致分隔符號將範例與實際
+輸入分開。
 
-## 4.3 用 JSON Schema 強制 structured output
+## 4.3 用 JSON Schema 強制結構化輸出
 
 ### 兩種互補能力
 
-目前 Claude Platform 的 structured outputs 包含：
+目前 Claude 平台的結構化輸出包含：
 
-- **JSON outputs**：透過 `output_config.format` 約束最終 response 符合 JSON Schema。
-- **Strict tool use**：在 tool definition 設定 `strict: true`，保證工具名稱與輸入參數
-  符合 schema。
+- **JSON 輸出**：透過 `output_config.format` 約束最終回應符合 JSON Schema。
+- **嚴格工具使用**：在工具定義設定 `strict: true`，保證工具名稱與輸入參數
+  符合結構描述。
 
-前者控制「Claude 最後說什麼」，後者控制「Claude 如何呼叫 function」。兩者可同時使用，
+前者控制「Claude 最後說什麼」，後者控制「Claude 如何呼叫函式」。兩者可同時使用，
 但解決不同問題。
 
-### Schema compliance 不等於 truth
+### 結構描述合規不等於真實性
 
-Constrained decoding 可避免 malformed JSON、缺少 required field 和錯誤型別，但不能
+受約束解碼可避免格式錯誤的 JSON、缺少必填欄位和錯誤型別，但不能
 保證抽取值存在於來源，也不能保證日期合理、總額正確或跨欄位一致。仍需要：
 
-- semantic validation；
-- range 和 cross-field checks；
-- source evidence；
-- business rules；
-- 必要時的人類 review。
+- 語意驗證；
+- 範圍與跨欄位檢查；
+- 來源證據；
+- 業務規則；
+- 必要時的人類審查。
 
-### Required、optional 與 nullable
+### 必填、選填與可為空值
 
-若來源可能沒有某欄位，卻把它設成必填且只能是 string，模型可能被迫猜測。可依業務契約
-選擇 optional，或將 value 設成 `string | null` 並要求缺資料時回 `null`。
+若來源可能沒有某欄位，卻把它設成必填且只能是字串，模型可能被迫猜測。可依業務契約
+選擇選填，或將值設成 `字串 | null` 並要求缺資料時回 `null`。
 
-Optional 表示欄位本身可以不存在；nullable 表示欄位存在但值可能是 null。Downstream
-consumer 對兩者的處理不同，不能隨意混用。
+選填表示欄位本身可以不存在；可為空值表示欄位存在但值可能是空值。下游使用端對兩者的處理不同，不能隨意混用。
 
-Enum 適合封閉分類。若現實可能出現新類別，可加入 `other` 和 `other_details`，避免模型
-把未知值硬塞進錯誤 enum。
+列舉值適合封閉分類。若現實可能出現新類別，可加入 `other` 和 `other_details`，避免模型
+把未知值硬塞進錯誤列舉值。
 
-### Evidence 與 provenance
+### 證據與來源可追溯性
 
-Extraction schema 可包含：
+擷取結構描述可包含：
 
-- `value`；
-- `source_quote` 或 evidence excerpt；
+- `值`；
+- `source_quote` 或證據摘錄；
 - `source_location`；
 - `document_id`；
 - `confidence_signal`；
 - `notes` 或 `ambiguity_reason`。
 
-Evidence field 讓 semantic validator 和人類能回查，不應只保存抽取後的孤立值。
+證據欄位讓語意驗證器和人類能回查，不應只保存抽取後的孤立值。
 
 ### 重要限制
 
-Structured outputs 初次使用新 schema 時需要編譯 grammar，之後會快取。Schema、tools
-集合或 output configuration 改變可能使快取失效。過度複雜、optional 和 union 太多的
-schema 可能超出 compilation limits，因此應保持 contract 聚焦。
+結構化輸出初次使用新結構描述時需要編譯文法，之後會快取。結構描述、工具
+集合或輸出設定改變可能使快取失效。過度複雜、選填和 union 太多的
+結構描述可能超出編譯限制，因此應保持契約聚焦。
 
-Safety refusal 或 `max_tokens` 截斷可能優先於 schema，回覆不一定符合預期 JSON。應先檢查
+安全性拒絕或 `max_tokens` 截斷可能優先於結構描述，回覆不一定符合預期 JSON。應先檢查
 `stop_reason`，不能假設 HTTP 200 就一定可解析成業務物件。
 
-## 4.4 實作 validation、retry 與 feedback loop
+## 4.4 實作驗證、重試與回饋迴圈
 
 ### 分層驗證
 
-完整 validation pipeline 可分為：
+完整驗證管線可分為：
 
-1. **Syntax／schema**：JSON 是否有效、型別與 required fields 是否正確。
-2. **Constraint**：長度、範圍、pattern 和 enum 是否符合。
-3. **Cross-field**：開始日期是否早於結束日期、明細總和是否等於總額。
-4. **Semantic**：值是否真的由來源支持、分類是否合理。
-5. **Business**：是否符合權限、政策、風險與 downstream contract。
+1. **語法／結構描述**：JSON 是否有效、型別與必填欄位是否正確。
+2. **限制**：長度、範圍、模式和列舉值是否符合。
+3. **跨欄位**：開始日期是否早於結束日期、明細總和是否等於總額。
+4. **語意**：值是否真的由來源支持、分類是否合理。
+5. **業務**：是否符合權限、政策、風險與下游契約。
 
-Structured outputs 可大幅處理前兩層的一部分，但其餘仍由應用程式、另一個 evaluator 或
+結構化輸出可大幅處理前兩層的一部分，但其餘仍由應用程式、另一個評估器或
 人類完成。
 
-### Targeted retry
+### 針對性重試
 
-重試應包含原始 input、失敗 output 和具體 error，例如：
+重試應包含原始輸入、失敗輸出和具體錯誤，例如：
 
 ```text
 validation_error:
 - field: invoice_date
-- value: "31/31/2026"
+- 值: "31/31/2026"
 - expected: ISO 8601 calendar date
 - instruction: correct only invalid fields; preserve validated fields
 ```
 
-具體 feedback 比「格式錯了，重做」更容易修復，也能保留已驗證欄位。
+具體回饋比「格式錯了，重做」更容易修復，也能保留已驗證欄位。
 
 ### 哪些錯誤不可靠重試
 
-來源不存在的資訊不能被 retry 創造；應回 null、unknown 或人工處理。Permission error、
-政策禁止和超出 context 的文件也要先改變環境或輸入。
+來源不存在的資訊不能被重試創造；應回空值、未知或人工處理。權限錯誤、
+政策禁止和超出上下文的文件也要先改變環境或輸入。
 
-Retry policy 應限制次數、總時間和成本，並記錄 error taxonomy。如果第二次輸出犯同樣
-semantic error，可能需要改善 prompt、schema、retrieval 或 model，而不是繼續循環。
+重試政策應限制次數、總時間和成本，並記錄錯誤分類。如果第二次輸出犯同樣
+語意錯誤，可能需要改善提示詞、結構描述、檢索或模型，而不是繼續循環。
 
-### 避免 validator 與 generator 共犯
+### 避免驗證器與生成器共同失效
 
-若同一模型以相同 prompt 同時產生和驗證，可能重複相同盲點。高風險任務可使用
-deterministic checks、不同 rubric、independent pass 或人工 sample。是否值得多一次模型
+若同一模型以相同提示詞同時產生和驗證，可能重複相同盲點。高風險任務可使用
+確定性檢查、不同評分準則、獨立檢查或人工範例。是否值得多一次模型
 呼叫，應由錯誤成本決定。
 
-## 4.5 設計高效率 batch processing
+## 4.5 設計高效率批次處理
 
 ### Message Batches 的適用情境
 
-Message Batches API 適合大量、非即時且彼此獨立的 Messages requests，例如：
+Message Batches API 適合大量、非即時且彼此獨立的訊息請求，例如：
 
-- 大型 evaluation suite；
+- 大型評估測試套件；
 - 文件抽取與分類；
-- overnight analysis；
-- 大量內容生成或 moderation。
+- 隔夜分析；
+- 大量內容生成或內容審核。
 
-Batch 提供標準 API 價格約百分之五十的折扣並提高 throughput，但它是非同步服務。大部分
-batch 可能在一小時內完成，仍應按最長二十四小時窗口設計；超過期限的項目可能 expired。
-因此它不適合 pre-merge 即時回饋、interactive chatbot 或嚴格低延遲 SLA。
+批次提供標準 API 價格約百分之五十的折扣並提高吞吐量，但它是非同步服務。大部分
+批次可能在一小時內完成，仍應按最長二十四小時窗口設計；超過期限的項目可能逾期。
+因此它不適合合併前即時回饋、互動式聊天機器人或嚴格低延遲 SLA。
 
-### Request correlation
+### 請求關聯
 
-每筆 request 使用有意義且唯一的 `custom_id`。結果順序不保證與送出順序相同，必須以
-ID 關聯原文件、版本和 downstream record。不要用 array index 猜測。
+每筆請求使用有意義且唯一的 `custom_id`。結果順序不保證與送出順序相同，必須以
+ID 關聯原文件、版本和下游紀錄。不要用陣列索引猜測。
 
-Batch 中每筆 request 獨立處理。完成後應把結果分成 succeeded、errored、expired 或
-canceled，僅修正和重送失敗項，不必重送整批成功項。
+批次中每筆請求獨立處理。完成後應把結果分成成功、錯誤、逾期或取消，僅修正和重送失敗項，不必重送整批成功項。
 
 ### 容量與生命週期
 
-目前單一 batch 有 request 數量和總 payload 大小上限，結果只保留有限天數。正式系統
-應在官方保存期內下載並寫入自己的 artifact store，同時保存 model、prompt、schema、
-input revision 和 batch ID。
+目前單一批次有請求數量和總承載資料大小上限，結果只保留有限天數。正式系統
+應在官方保存期內下載並寫入自己的產物儲存區，同時保存模型、提示詞、結構描述、
+輸入版本和批次 ID。
 
-大型文件仍需 chunking 或選擇可支援的 extended output；把所有資料放進一筆巨大 request
-不會因為使用 batch 就自動解決 context 和 attention 問題。
+大型文件仍需分塊或選擇可支援的延伸輸出；把所有資料放進一筆巨大請求
+不會因為使用批次就自動解決上下文和注意力問題。
 
-### Platform availability
+### 平台可用性
 
-Batch、extended output 和特定模型的支援平台會變動。架構設計應在部署時查核 Claude API、
-Claude Platform on AWS、Amazon Bedrock、Google Cloud 或 Microsoft Foundry 的當期
-feature matrix，不能把某一平台的支援情況推廣到全部平台。
+批次、延伸輸出和特定模型的支援平台會變動。架構設計應在部署時查核 Claude API、
+Claude 平台於 AWS、Amazon Bedrock、Google Cloud 或 Microsoft Foundry 的當期
+功能矩陣，不能把某一平台的支援情況推廣到全部平台。
 
-## 4.6 設計 multi-instance 與 multi-pass review
+## 4.6 設計多實例與多輪審查
 
-### Multi-instance
+### 多實例審查
 
-Multi-instance 讓多個獨立模型呼叫處理相同問題，可用於 voting、diverse perspectives 或
-高風險查核。它可能提高 recall，但同時增加 tokens、latency、重複 findings 和 disagreement
+多實例讓多個獨立模型呼叫處理相同問題，可用於投票、多元觀點或
+高風險查核。它可能提高召回率，但同時增加詞元、延遲、重複發現和意見分歧
 處理。
 
-多數模型同意不代表事實正確；若它們使用相同 prompt、model 和錯誤 context，可能共同
-犯錯。Aggregation 必須有 rubric、evidence requirements 和 tie-breaking policy。
+多數模型同意不代表事實正確；若它們使用相同提示詞、模型和錯誤上下文，可能共同
+犯錯。彙整必須有評分準則、證據需求和平手裁決政策。
 
-### Multi-pass
+### 多輪審查
 
-Multi-pass 將不同認知工作分開。例如大型 code review：
+多輪審查將不同認知工作分開。例如大型程式碼審查：
 
-1. Per-file pass 找 local correctness、security 和 error-handling issues。
-2. Cross-file pass 檢查資料流、authorization、transaction 和 interface consistency。
-3. Verification pass 重新讀取證據，移除無法證實的 findings。
-4. Synthesis pass 去重並依 severity 排序。
+1. 逐檔案檢查找本機正確性、安全和錯誤處理問題。
+2. 跨檔案檢查檢查資料流、授權、交易和介面一致性。
+3. 驗證檢查重新讀取證據，移除無法證實的發現。
+4. 綜合整理檢查去重並依嚴重程度排序。
 
-Multi-pass 適合一個大 context 中不同尺度的分析；multi-instance 適合需要獨立觀點。
+多輪審查適合一個大上下文中不同尺度的分析；多實例適合需要獨立觀點。
 兩者可以組合，但不應對所有低風險工作一律使用。
 
-### Human review threshold
+### 人工審查門檻
 
-高影響、不可逆、來源衝突或模型 disagreement 可送人工。人類 review 不是最後一個沒有
-定義的 fallback，而應有清楚 queue、SLA、所需 evidence 和決策權。
+高影響、不可逆、來源衝突或模型意見分歧可送人工。人類審查不是最後一個沒有
+定義的備援，而應有清楚佇列、SLA、所需證據和決策權。
 
 ## 選型總表
 
 | 需求 | 優先方法 | 原因 |
 |---|---|---|
-| 判斷標準模糊 | 先定義 criteria 與 evals | Prompt 無法彌補未知成功標準。 |
-| 類別邊界不穩 | Few-shot boundary examples | 用具體案例展示差異。 |
-| 最終回覆必須是 JSON | JSON outputs | Constrained schema-compliant response。 |
-| Tool arguments 必須有效 | Strict tool use | 約束工具名稱與輸入 schema。 |
-| 值必須真的來自文件 | Evidence + semantic validation | Schema 只保證形狀。 |
-| 大量非即時獨立任務 | Message Batches | 降低成本並提高 throughput。 |
-| 大型跨檔案 review | Multi-pass | 先 local，再 integration。 |
-| 高風險需要獨立觀點 | Multi-instance + adjudication | 降低單次盲點，但需處理分歧。 |
+| 判斷標準模糊 | 先定義準則與評估 | 提示詞無法彌補未知成功標準。 |
+| 類別邊界不穩 | 少樣本邊界範例 | 用具體案例展示差異。 |
+| 最終回覆必須是 JSON | JSON 輸出 | 受約束的符合結構描述的回應。 |
+| 工具參數必須有效 | 嚴格工具使用 | 約束工具名稱與輸入結構描述。 |
+| 值必須真的來自文件 | 證據 + 語意驗證 | 結構描述只保證形狀。 |
+| 大量非即時獨立任務 | Message Batches | 降低成本並提高吞吐量。 |
+| 大型跨檔案審查 | 多輪審查 | 先本機，再整合。 |
+| 高風險需要獨立觀點 | 多實例＋裁決 | 降低單次盲點，但需處理分歧。 |
 
-文字結論是：格式問題用 structured outputs，語意問題用 validation 和 evidence，判斷邊界
-用 criteria、examples 與 evals。不要期待一個更長 prompt 同時解決所有層次。
+文字結論是：格式問題用結構化輸出，語意問題用驗證和證據，判斷邊界
+用準則、範例與評估。不要期待一個更長提示詞同時解決所有層次。
 
 ## 本章摘要
 
-可靠 prompt 從可量測成功標準開始。Few-shot 應覆蓋真正決策邊界，而非堆積簡單案例。
-Structured outputs 和 strict tool use 能保證 schema compliance，但不能保證 truth；
-semantic、business 和 provenance validation 仍不可省略。Batch 適合大量非即時任務，
-multi-pass 適合分離不同分析尺度，multi-instance 則只有在獨立觀點的價值高於成本時使用。
+可靠提示詞從可量測成功標準開始。少樣本應覆蓋真正決策邊界，而非堆積簡單案例。
+結構化輸出和嚴格工具使用能保證結構描述合規，但不能保證真實性；
+語意、業務和來源可追溯性驗證仍不可省略。批次適合大量非即時任務，
+多輪適合分離不同分析尺度，多實例則只有在獨立觀點的價值高於成本時使用。
 
 ## 官方來源
 
-- [CCAR-F Exam Guide](README.md#官方來源)
-- [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+- [CCAR-F 考試指南](README.md#官方來源)
+- [提示詞工程 overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
 - [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
-- [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+- [Structured Output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
 - [Batch processing](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
-- [Increase output consistency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency)
+- [Increase 輸出一致性](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-一致性)
 
-[上一領域：Claude Code Configuration](03-claude-code.md)｜[返回 CCAR-F 索引](README.md)｜
-[下一領域：Context Management](05-context-reliability.md)
+[上一領域：Claude Code 設定](03-claude-code.md)｜[返回 CCAR-F 索引](README.md)｜
+[下一領域：上下文管理](05-context-reliability.md)
