@@ -500,11 +500,11 @@
       const position = app.state.positions[entry.path]?.ratio || 0;
       const status = complete ? "已完成" : position > 0.02 ? `讀到 ${Math.round(position * 100)}%` : "尚未開始";
       return `
-        <article class="chapter-row ${complete ? "is-complete" : ""}">
+        <a class="chapter-row ${complete ? "is-complete" : ""}" href="${entry.route}" aria-label="開啟 ${escapeAttr(entry.title)}">
           <div class="chapter-number">${complete ? "✓" : String(entry.index).padStart(2, "0")}</div>
-          <div><a class="chapter-title" href="${entry.route}">${escapeHtml(entry.title)}</a><div class="chapter-path">${escapeHtml(entry.path)}</div></div>
+          <div class="chapter-title">${escapeHtml(entry.title)}</div>
           <div class="chapter-status ${complete ? "complete" : ""}">${status}</div>
-        </article>`;
+        </a>`;
     }).join("");
     app.main.innerHTML = `
       <div class="page-shell">
@@ -553,7 +553,6 @@
           </div>
           <article class="reader-card">
             <div class="reader-toolbar">
-              <div class="reader-location">${escapeHtml(entry.path)}</div>
               <div class="toolbar-actions">
                 <button type="button" data-action="bookmark-position" title="收藏目前段落">☆ <span>書籤</span></button>
                 <button type="button" data-action="print-page" title="列印本章">⎙ <span>列印</span></button>
