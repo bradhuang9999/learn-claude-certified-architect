@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="Basic、CCAR-F、CCAR-P 三階段 Claude Architect 中文認證課程">
+  <title>Claude Architect 中文學習路徑</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2314b8a6%22/><path d=%22M18 20h28v7H27v8h16v7H27v8h19v7H18z%22 fill=%22%2304120f%22/></svg>">
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" type="button" data-route="#/" aria-label="返回學習首頁">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>
+          <span class="brand-kicker">CLAUDE ARCHITECT</span>
+          <span class="brand-title">中文認證課程</span>
+        </span>
+      </button>
+      <nav class="top-nav" aria-label="主要導覽">
+        <button type="button" data-route="#/">學習路徑</button>
+        <button type="button" data-action="open-search"><span aria-hidden="true">⌕</span> 搜尋 <kbd>/</kbd></button>
+        <button type="button" data-route="#/glossary">術語表</button>
+        <button class="icon-button mobile-only" type="button" data-action="toggle-course-nav" aria-label="開啟課程目錄" aria-expanded="false">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="route-progress" class="route-progress" aria-hidden="true"></div>
+  <main id="main-content" tabindex="-1">
+    <div class="app-loading" role="status">
+      <span class="loading-dot"></span>
+      <span>正在載入學習路徑…</span>
+    </div>
+  </main>
+
+  <div id="overlay-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">這個閱讀網站需要 JavaScript。你仍可直接閱讀 <a href="./docs/README.md">Markdown 教材</a>。</div>
+  </noscript>
+  <script src="./assets/app.js" defer></script>
+</body>
+</html>

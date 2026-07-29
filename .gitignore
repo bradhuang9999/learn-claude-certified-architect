@@ -1,0 +1,24 @@
+# Generated deployment and temporary output
+/dist/
+/tmp/
+/playwright-report/
+/test-results/
+
+# Source references and OCR intermediates are intentionally excluded
+/ref/
+*.pdf
+*:Zone.Identifier
+
+# Language and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+
+# Local agent/runtime metadata
+/.agents/
+/.codex/
+
+# Editor and operating-system noise
+.DS_Store
+*.log
