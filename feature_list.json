@@ -1,0 +1,208 @@
+{
+  "project": "Claude Architect 中文認證學習網站",
+  "last_updated": "2026-07-30",
+  "rules": {
+    "single_active_feature": true,
+    "passing_requires_evidence": true,
+    "do_not_skip_verification": true,
+    "objective_coverage_is_not_exam_readiness": true
+  },
+  "status_legend": {
+    "not_started": "功能尚未開始；不得暗示已具備。",
+    "in_progress": "目前唯一正在處理的功能。",
+    "blocked": "已有明確 blocker，且證據記錄在 notes 或進度日誌。",
+    "passing": "目標行為已完成，要求的驗證與證據均已記錄。"
+  },
+  "features": [
+    {
+      "id": "nav-coverage-fragments",
+      "priority": 1,
+      "area": "website-docs",
+      "title": "修復考綱覆蓋表的章節錨點",
+      "user_visible_behavior": "使用者從考綱覆蓋表點擊任一 CCAR-F 或 CCAR-P objective 時，會開啟正確教材並定位到對應章節。",
+      "status": "not_started",
+      "verification": [
+        "掃描 docs 下所有相對 Markdown 連結。",
+        "確認所有檔案目標存在。",
+        "確認所有帶 fragment 的連結對應目前標題產生的 slug。",
+        "從網站抽查 Basic、CCAR-F、CCAR-P 與附錄的跨頁章節跳轉。"
+      ],
+      "evidence": [
+        "2026-07-30 稽核：213 個本地連結沒有遺失檔案目標。",
+        "2026-07-30 稽核：發現 66 個失效 fragment，主要源自標題中文化後 docs/COVERAGE.md 尚未同步。"
+      ],
+      "notes": "這是目前最高優先級的已知網站導覽缺陷；不代表教材正文缺失。"
+    },
+    {
+      "id": "exam-f-hands-on",
+      "priority": 2,
+      "area": "CCAR-F",
+      "title": "補齊 CCAR-F 官方四個實作練習",
+      "user_visible_behavior": "學習者可依官方指南完成多工具代理、團隊 Claude Code、結構化擷取與多代理研究四個可驗證練習。",
+      "status": "not_started",
+      "verification": [
+        "每個練習列出前置條件、操作步驟、預期產物、失敗路徑與完成標準。",
+        "四個練習分別映射到官方指南指定領域。",
+        "實際執行練習的 smoke path，保存不含機密的驗證證據。",
+        "網站、Markdown 與 EPUB 導覽仍通過。"
+      ],
+      "evidence": [
+        "官方 CCAR-F Exam Guide v1.0 Section 8 明列四個 hands-on exercises。",
+        "目前 docs/CCAR-F/07-official-preparation.md 只有能力摘要，明示尚未提供操作步驟。"
+      ],
+      "notes": "使用者先前要求 Lab 後續再補；開始前需再次確認優先級與環境成本。"
+    },
+    {
+      "id": "exam-p-end-to-end-practice",
+      "priority": 3,
+      "area": "CCAR-P",
+      "title": "建立 CCAR-P 端到端架構決策練習",
+      "user_visible_behavior": "學習者能在未知情境中設計並辯護包含 RAG、評估、可觀測性、安全與交接的 Claude 解決方案，而非只記憶六篇文章。",
+      "status": "not_started",
+      "verification": [
+        "至少一個練習從需求探索走到正式環境與營運。",
+        "產物包含架構圖、ADR、RAG、評估、可觀測性、威脅模型與交接。",
+        "每個決策說明推薦方案、可信替代方案及排除理由。",
+        "映射並抽查 CCAR-P 37 個 objective。"
+      ],
+      "evidence": [
+        "2026-07-30 稽核：CCAR-P 37／37 objective 已有正文映射。",
+        "官方 CCAR-P Exam Guide v1.0 Section 7 建議實際建置並營運至少一個含 RAG、evaluation、observability 的端到端方案。",
+        "目前教材沒有實作 Lab。"
+      ],
+      "notes": "這是把知識覆蓋提升為 Professional exam readiness 的主要缺口。"
+    },
+    {
+      "id": "exam-scenario-assessment",
+      "priority": 4,
+      "area": "assessment",
+      "title": "建立情境題與限時模擬考",
+      "user_visible_behavior": "學習者可用英文閉卷情境題驗證架構判斷、複選題辨識與干擾選項分析。",
+      "status": "not_started",
+      "verification": [
+        "題目依官方領域權重與認知層級分布。",
+        "每題解釋正確答案與每個錯誤選項不適用的原因。",
+        "提供至少一次限時完整模擬與領域弱點報告。",
+        "不重製、推測或洩漏真實考題。"
+      ],
+      "evidence": [
+        "目前 CCAR-F 只整理 12 題官方樣題原則，CCAR-P 只整理 3 題官方樣題原則。",
+        "官方 FAQ 說明現行 practice exam 已退役；考試為英文閉卷情境式單選／複選題。"
+      ],
+      "notes": "使用者先前要求模擬考後續再補；需保持與真實考題 NDA 的明確邊界。"
+    },
+    {
+      "id": "content-basic",
+      "priority": 10,
+      "area": "BASIC",
+      "title": "完成六門基礎先修中文教材",
+      "user_visible_behavior": "網站提供 AI 素養、Claude 101、能力限制、Claude API、Claude Code 與 MCP 六門可獨立閱讀教材。",
+      "status": "passing",
+      "verification": [
+        "六個正文檔案存在並由 docs/BOOK.md 收錄。",
+        "網站靜態內容契約顯示第一冊共 6 章。",
+        "各章可被網站與 EPUB 建置流程讀取。"
+      ],
+      "evidence": [
+        "commit 712e66a：擴充基礎教材並建立朗讀版 EPUB。",
+        "2026-07-30：python3 scripts/validate_site.py 通過，第一冊=6。"
+      ],
+      "notes": "passing 只表示教材與出版行為完成，不表示使用者免除實作或考前評量。"
+    },
+    {
+      "id": "content-ccar-f-objectives",
+      "priority": 11,
+      "area": "CCAR-F",
+      "title": "完成 CCAR-F 30 項考綱知識映射",
+      "user_visible_behavior": "學習者可從五大領域與覆蓋表找到每一項 CCAR-F objective 的中文解釋。",
+      "status": "passing",
+      "verification": [
+        "官方五大領域共 30 項 objective 各有正文映射。",
+        "第二冊七章均存在並由網站載入。",
+        "教材揭露尚缺 Lab、題庫與模擬考。"
+      ],
+      "evidence": [
+        "docs/COVERAGE.md 記錄 CCAR-F 30／30 已覆蓋。",
+        "2026-07-30：python3 scripts/validate_site.py 通過，第二冊=7。",
+        "2026-07-30 官方指南稽核確認 practical judgment 與四個 hands-on exercises 仍是 readiness 缺口。"
+      ],
+      "notes": "objective-level coverage passing；exam readiness 尚未 passing。"
+    },
+    {
+      "id": "content-ccar-p-objectives",
+      "priority": 12,
+      "area": "CCAR-P",
+      "title": "完成 CCAR-P 37 項考綱知識映射",
+      "user_visible_behavior": "學習者可從七大領域與五門主課找到每一項 CCAR-P objective 的中文解釋。",
+      "status": "passing",
+      "verification": [
+        "官方七大領域共 37 項 objective 各有正文映射。",
+        "第三冊六章均存在並由網站載入。",
+        "教材清楚揭露不是 Partner Academy lesson 逐頁翻譯。"
+      ],
+      "evidence": [
+        "docs/COVERAGE.md 記錄 CCAR-P 37／37 已覆蓋。",
+        "2026-07-30：python3 scripts/validate_site.py 通過，第三冊=6。",
+        "官方 CCAR-P Prep Course 公開頁的五門課與七項整體 learning objectives 已對照。"
+      ],
+      "notes": "五篇主課加一篇備考摘要不是通過保證；實作與情境評量另列未完成功能。"
+    },
+    {
+      "id": "website-reading-experience",
+      "priority": 13,
+      "area": "website",
+      "title": "完成三階段靜態閱讀網站",
+      "user_visible_behavior": "使用者可瀏覽 Basic、CCAR-F、CCAR-P，搜尋教材、保存進度與書籤，並從整張課程卡片進入文章。",
+      "status": "passing",
+      "verification": [
+        "網站內容契約通過。",
+        "assets/app.js JavaScript 語法通過。",
+        "課程卡片整張可點擊與鍵盤開啟。",
+        "課程清單與閱讀頁不顯示內部 Markdown 路徑。"
+      ],
+      "evidence": [
+        "commit dacb2e3：建立學習網站。",
+        "commit b442791：整張 lesson card 可點擊並移除 Markdown 路徑。",
+        "2026-07-30：node --check assets/app.js 與 python3 scripts/validate_site.py 通過。"
+      ],
+      "notes": "已知的 coverage fragment 導覽問題獨立追蹤於 nav-coverage-fragments。"
+    },
+    {
+      "id": "listening-epub",
+      "priority": 14,
+      "area": "publishing",
+      "title": "完成朗讀版 Markdown 與 EPUB",
+      "user_visible_behavior": "使用者可下載以聽讀為主的完整三階段 EPUB。",
+      "status": "passing",
+      "verification": [
+        "從目前教材重新產生朗讀版 Markdown。",
+        "EPUB 建置成功且 ZIP 內容完整。",
+        "三階段出版順序與網站一致。"
+      ],
+      "evidence": [
+        "commit 712e66a：新增 build_listening_epub.py 與朗讀版產物。",
+        "2026-07-30：python3 scripts/build_listening_epub.py 完成並自動驗證 EPUB。"
+      ],
+      "notes": "任何教材實質變更都必須重新建置產物。"
+    },
+    {
+      "id": "ops-agent-continuity",
+      "priority": 15,
+      "area": "operations",
+      "title": "建立長時代理持久狀態與標準啟動流程",
+      "user_visible_behavior": "下一個代理工作階段能從持久工件辨識已驗證狀態、最高優先級缺口及標準驗證命令。",
+      "status": "passing",
+      "verification": [
+        "AGENTS.md 與 CLAUDE.md 同步。",
+        "feature_list.json 可解析且反映實際專案功能。",
+        "claude-progress.md 與 session-handoff.md 記錄目前狀態。",
+        "./init.sh 可從儲存庫根目錄成功執行。"
+      ],
+      "evidence": [
+        "2026-07-30：移除通用 chat 範本並改為本專案功能狀態。",
+        "2026-07-30：建立非破壞、可重跑的 init.sh，執行網站、JavaScript、JSON、EPUB 與 diff smoke checks。"
+      ],
+      "notes": ""
+    }
+  ]
+}
