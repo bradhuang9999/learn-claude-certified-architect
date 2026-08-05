@@ -4,6 +4,9 @@
   const DOCS_ROOT = "./docs/";
   const STORAGE_KEY = "anthropicCertifiedLearningV1";
   const STORAGE_VERSION = 1;
+  // 內文字級；第一項是設計基準，讀者只能在這幾級之間切換。
+  const FONT_SCALES = [1, 1.15, 1.3, 1.5];
+  const FONT_SCALE_LABELS = ["標準", "大", "特大", "超大"];
 
   const STAGES = {
     basic: {
@@ -62,8 +65,8 @@
       version: STORAGE_VERSION,
       completed: [],
       positions: {},
-      bookmarks: [],
-      lastRoute: ""
+      lastRoute: "",
+      fontScale: FONT_SCALES[0]
     };
   }
 
@@ -78,7 +81,7 @@
         ...parsed,
         completed: Array.isArray(parsed.completed) ? parsed.completed : [],
         positions: parsed.positions && typeof parsed.positions === "object" ? parsed.positions : {},
-        bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : []
+        fontScale: nearestFontScale(parsed.fontScale)
       };
     } catch {
       return defaultState();
@@ -93,6 +96,47 @@
       toast("瀏覽器無法儲存學習進度");
       return false;
     }
+  }
+
+  // 舊資料或手動竄改的值一律吸附回最接近的合法級距。
+  function nearestFontScale(value) {
+    const numeric = Number(value);
+    if (!Number.isFinite(numeric)) return FONT_SCALES[0];
+    return FONT_SCALES.reduce((best, step) =>
+      Math.abs(step - numeric) < Math.abs(best - numeric) ? step : best, FONT_SCALES[0]);
+  }
+
+  function applyFontScale() {
+    document.documentElement.style.setProperty("--reader-font-scale", String(app.state.fontScale));
+  }
+
+  function fontScaleIndex() {
+    const index = FONT_SCALES.indexOf(app.state.fontScale);
+    return index < 0 ? 0 : index;
+  }
+
+  // 標頭的字級控制是靜態 markup，這裡只更新選取狀態。
+  function refreshFontScaleControl() {
+    const active = fontScaleIndex();
+    document.querySelectorAll('[data-action="set-font-scale"]').forEach((button) => {
+      const selected = Number(button.dataset.scale) === active;
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+  }
+
+  function setFontScale(index) {
+    const next = FONT_SCALES[Math.min(FONT_SCALES.length - 1, Math.max(0, index))];
+    if (next === app.state.fontScale) return;
+    app.state.fontScale = next;
+    saveState();
+    applyFontScale();
+    refreshFontScaleControl();
+    toast(`字級：${FONT_SCALE_LABELS[fontScaleIndex()]}`);
+  }
+
+  function stepFontScale(direction) {
+    setFontScale(fontScaleIndex() + direction);
   }
 
   function escapeHtml(value = "") {
@@ -208,6 +252,8 @@
   }
 
   async function initialize() {
+    applyFontScale();
+    refreshFontScaleControl();
     try {
       const book = await fetchText("BOOK.md");
       app.curriculum = parseBook(book);
@@ -428,7 +474,6 @@
         </article>`;
     }).join("");
 
-    const bookmarks = app.state.bookmarks.slice(0, 5);
     const completedStages = app.curriculum.stages.filter((stage) => stageProgress(stage).percent === 100).length;
     app.main.innerHTML = `
       <div class="dashboard-shell">
@@ -480,21 +525,9 @@
             <a class="resource-card" href="#/read/resources/sources"><span class="resource-icon">↗</span><span><strong>官方來源</strong><span>文件版本與查核紀錄</span></span></a>
           </section>
 
-          ${bookmarks.length ? `
-            <div class="section-heading"><div><p class="eyebrow">BOOKMARKS</p><h2>最近書籤</h2></div></div>
-            <section class="bookmark-list">${renderBookmarks(bookmarks)}</section>` : ""}
-
           <div class="home-actions"><button class="secondary-button danger-button" type="button" data-action="reset-progress">重設本機學習資料</button></div>
         </section>
       </div>`;
-  }
-
-  function renderBookmarks(bookmarks) {
-    return bookmarks.map((bookmark, index) => `
-      <div class="bookmark-row">
-        <div><a href="${escapeAttr(bookmark.route)}">${escapeHtml(bookmark.label)}</a><span>${escapeHtml(bookmark.chapter)}</span></div>
-        <button type="button" data-action="remove-bookmark" data-bookmark-index="${index}" aria-label="移除書籤">×</button>
-      </div>`).join("");
   }
 
   function renderStage(stageId) {
@@ -566,12 +599,6 @@
             <span>/</span><span>${escapeHtml(entry.title)}</span>
           </div>
           <article class="reader-card">
-            <div class="reader-toolbar">
-              <div class="toolbar-actions">
-                <button type="button" data-action="bookmark-position" title="收藏目前段落">☆ <span>書籤</span></button>
-                <button type="button" data-action="print-page" title="列印本章">⎙ <span>列印</span></button>
-              </div>
-            </div>
             <div class="article-content">${rendered.html}</div>
             <footer class="article-footer">
               ${previous ? `<a class="article-nav previous" href="${previous.route}">←<br>${escapeHtml(previous.title)}</a>` : "<span></span>"}
@@ -584,7 +611,6 @@
           <div class="side-label">ON THIS PAGE</div>
           <nav class="outline-list">${renderOutline(rendered.headings, entry)}</nav>
           <div class="outline-tools">
-            <button type="button" data-action="bookmark-position">☆ 收藏目前段落</button>
             <button type="button" data-route="#/glossary">A 中英術語表</button>
             <button type="button" data-action="open-search">⌕ 搜尋所有教材</button>
           </div>
@@ -1030,34 +1056,11 @@
     renderReader(entry, app.activeHeading?.id || "");
   }
 
-  function addBookmark() {
-    const entry = app.activeEntry;
-    if (!entry) return;
-    const heading = app.activeHeading || { id: "", text: entry.title };
-    const route = heading.id ? `${entry.route}?section=${encodeURIComponent(heading.id)}` : entry.route;
-    const key = `${entry.path}#${heading.id}`;
-    const existing = app.state.bookmarks.findIndex((bookmark) => bookmark.key === key);
-    if (existing >= 0) {
-      app.state.bookmarks.splice(existing, 1);
-      toast("已移除這個書籤");
-    } else {
-      app.state.bookmarks.unshift({
-        key,
-        route,
-        label: heading.text,
-        chapter: entry.title,
-        createdAt: Date.now()
-      });
-      app.state.bookmarks = app.state.bookmarks.slice(0, 50);
-      toast("已收藏目前段落");
-    }
-    saveState();
-  }
-
   function resetProgress() {
-    if (!confirm("確定要清除所有完成進度、閱讀位置與書籤嗎？此動作無法復原。")) return;
+    if (!confirm("確定要清除所有完成進度與閱讀位置嗎？此動作無法復原。")) return;
     app.state = defaultState();
     try { localStorage.removeItem(STORAGE_KEY); } catch {}
+    applyFontScale();
     toast("本機學習資料已清除");
     renderRoute();
   }
@@ -1103,24 +1106,28 @@
       else if (action === "close-overlay" && (event.target === actionTarget || actionTarget.classList.contains("search-close"))) closeOverlay();
       else if (action === "toggle-course-nav") toggleCourseDrawer();
       else if (action === "toggle-complete") toggleComplete(app.activeEntry);
-      else if (action === "bookmark-position") addBookmark();
-      else if (action === "print-page") window.print();
+      else if (action === "set-font-scale") setFontScale(Number(actionTarget.dataset.scale));
       else if (action === "copy-code") copyCode(actionTarget);
       else if (action === "reset-progress") resetProgress();
       else if (action === "reload-page") location.reload();
       else if (action === "filter-glossary") renderGlossary(actionTarget.dataset.filter || "");
-      else if (action === "remove-bookmark") {
-        app.state.bookmarks.splice(Number(actionTarget.dataset.bookmarkIndex), 1);
-        saveState();
-        renderHome();
-      }
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "/" && !event.ctrlKey && !event.metaKey && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+      const typing = ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName);
+      if (event.key === "/" && !event.ctrlKey && !event.metaKey && !typing) {
         event.preventDefault();
         openSearch();
       } else if (event.key === "Escape") {
         closeOverlay();
+      } else if (app.activeEntry && !event.ctrlKey && !event.metaKey && !event.altKey && !typing) {
+        // 不佔用 Ctrl/Cmd 加減號，那是瀏覽器本身的縮放。
+        if (event.key === "+" || event.key === "=") {
+          event.preventDefault();
+          stepFontScale(1);
+        } else if (event.key === "-") {
+          event.preventDefault();
+          stepFontScale(-1);
+        }
       }
     });
   }
