@@ -33,17 +33,3 @@ python3 -m http.server 8000 --directory dist
 
 `dist/` 可直接上傳至任何靜態網站服務。進度、書籤與最後閱讀位置只保存在目前
 瀏覽器的 `localStorage`。
-
-## 建立聽讀版 EPUB
-
-`epub/` 內的版本以朗讀為主要目標：表格會轉成逐列敘述、條列加入順序提示、
-網址只保留來源名稱，程式碼與圖形則改為聽讀提示。重新產生 Markdown 與 EPUB：
-
-```bash
-python3 scripts/build_listening_epub.py
-```
-
-輸出檔案：
-
-- `epub/claude-architect-listening-edition.md`
-- `epub/claude-architect-listening-edition.epub`

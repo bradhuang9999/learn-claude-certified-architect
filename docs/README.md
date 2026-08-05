@@ -6,7 +6,7 @@ Claude Code、MCP 與 Anthropic Engineering 的公開官方資料整理為繁體
 
 > 查核日期：2026-07-29  
 > 性質：非 Anthropic 官方翻譯；內容來源是 Anthropic 官方公開頁面與 Exam Guide。  
-> 出版目標：同一套 Markdown 後續同時產生 EPUB 與線上閱讀網站。  
+> 出版目標：同一套 Markdown 直接產生線上閱讀網站。  
 > 編寫規格：[AUTHORING.md](AUTHORING.md)｜出版順序：[BOOK.md](BOOK.md)
 
 ## 學習順序
@@ -38,8 +38,8 @@ CCAR-P（5 門官方 professional courses + 7 個 exam domains）
 - 先不製作 Lab、題庫與模擬考；這些內容後續以附錄加入。
 - 報名前仍應重新下載 Exam Guide，確認認證與產品版本沒有變更。
 
-本階段的 CCAR-F、CCAR-P 教材本文與出版附錄已完成；Lab、題庫、模擬考、EPUB
-成品與閱讀網站不包含在本階段。
+本階段的 CCAR-F、CCAR-P 教材本文與出版附錄已完成；Lab、題庫與模擬考
+不包含在本階段。
 
 ## 來源政策
 

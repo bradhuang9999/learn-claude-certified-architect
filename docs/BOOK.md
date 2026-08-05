@@ -1,6 +1,6 @@
 # Claude Architect 中文認證課程出版順序
 
-這是 EPUB 與線上閱讀網站共用的 canonical reading order。現階段只列教材本文；
+這是線上閱讀網站使用的 canonical reading order。現階段只列教材本文；
 Lab、題庫與模擬考將來以附錄形式加入。
 
 ## 第一冊：基礎先修
