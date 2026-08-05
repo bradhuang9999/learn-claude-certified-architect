@@ -23,11 +23,11 @@
 
 | 領域 | 權重 | 任務敘述 | 中文翻譯 |
 |---|---:|---:|---|
-| 代理式架構與編排 | 27% | 7 | [領域 1](01-agentic-architecture.md) |
-| 工具設計與 MCP 整合 | 18% | 5 | [領域 2](02-tools-mcp.md) |
-| Claude Code 設定與工作流程 | 20% | 6 | [領域 3](03-claude-code.md) |
-| 提示工程與結構化輸出 | 20% | 6 | [領域 4](04-prompt-structured-output.md) |
-| 上下文管理與可靠性 | 15% | 6 | [領域 5](05-context-reliability.md) |
+| 代理式架構與編排 | 27% | 7 | [領域 1](01-agentic-architecture/1-0-overview.md) |
+| 工具設計與 MCP 整合 | 18% | 5 | [領域 2](02-tools-mcp/2-0-overview.md) |
+| Claude Code 設定與工作流程 | 20% | 6 | [領域 3](03-claude-code/3-0-overview.md) |
+| 提示工程與結構化輸出 | 20% | 6 | [領域 4](04-prompt-structured-output/4-0-overview.md) |
+| 上下文管理與可靠性 | 15% | 6 | [領域 5](05-context-reliability/5-0-overview.md) |
 | **合計** | **100%** | **30** | |
 
 考試指南另外提供實作準備、4 個練習、12 題範例題目與
@@ -36,11 +36,11 @@
 
 ## 中文課程正文
 
-1. [代理式架構與編排](01-agentic-architecture.md)
-2. [工具設計與 MCP 整合](02-tools-mcp.md)
-3. [Claude Code 設定與工作流程](03-claude-code.md)
-4. [提示工程與結構化輸出](04-prompt-structured-output.md)
-5. [上下文管理與可靠性](05-context-reliability.md)
+1. [代理式架構與編排](01-agentic-architecture/1-0-overview.md)
+2. [工具設計與 MCP 整合](02-tools-mcp/2-0-overview.md)
+3. [Claude Code 設定與工作流程](03-claude-code/3-0-overview.md)
+4. [提示工程與結構化輸出](04-prompt-structured-output/4-0-overview.md)
+5. [上下文管理與可靠性](05-context-reliability/5-0-overview.md)
 6. [Google Cloud 與 Amazon Bedrock](06-platform-courses.md)
 7. [考試指南官方準備範圍](07-official-preparation.md)
 

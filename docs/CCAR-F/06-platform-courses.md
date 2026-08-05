@@ -164,5 +164,5 @@ Amazon Bedrock 依 AWS IAM、API 使用介面、模型識別碼和推論設定�
 - [Amazon Bedrock 跨區域 inference](https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html)
 - [CCAR-F 官方備考課程](README.md#官方-ccar-f-prep-courses)
 
-[上一領域：上下文管理](05-context-reliability.md)｜
+[上一領域：上下文管理](05-context-reliability/5-0-overview.md)｜
 [返回 CCAR-F 索引](README.md)｜[下一章：官方備考範圍](07-official-preparation.md)

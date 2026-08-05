@@ -22,8 +22,8 @@
       name: "架構師基礎認證",
       en: "Claude Certified Architect – Foundations",
       bookHeading: "第二冊",
-      description: "掌握代理架構、工具與 MCP、Claude Code、結構化輸出，以及 context reliability 的 30 項考綱能力。",
-      meta: ["7 CHAPTERS", "30 OBJECTIVES", "27% D1"],
+      description: "掌握代理式架構、工具與 MCP、Claude Code、提示與結構化輸出，以及上下文可靠性的 30 項考綱能力。",
+      meta: ["25 CHAPTERS", "30 OBJECTIVES", "5 DOMAINS"],
       color: "#14b8a6"
     },
     "ccar-p": {
@@ -32,8 +32,8 @@
       name: "架構師專業認證",
       en: "Claude Certified Architect – Professional",
       bookHeading: "第三冊",
-      description: "從企業解決方案、production integration、evaluation、治理與 stakeholder lifecycle，延伸到團隊營運自立。",
-      meta: ["6 CHAPTERS", "37 OBJECTIVES", "7 DOMAINS"],
+      description: "從企業解決方案設計、整合、評估與最佳化、治理與風險，到利害關係人生命週期與團隊營運自立的 37 項考綱能力。",
+      meta: ["32 CHAPTERS", "37 OBJECTIVES", "7 DOMAINS"],
       color: "#0f766e"
     }
   };
@@ -152,6 +152,7 @@
     const resources = [];
     const overviewPaths = {};
     let section = "";
+    let group = "";
 
     for (const line of markdown.split(/\r?\n/)) {
       const heading = line.match(/^##\s+(.+)$/);
@@ -162,6 +163,12 @@
         else if (title.includes("第三冊")) section = "ccar-p";
         else if (title.includes("附錄")) section = "resources";
         else section = "";
+        group = "";
+        continue;
+      }
+      const subheading = line.match(/^###\s+(.+)$/);
+      if (subheading) {
+        group = subheading[1].trim();
         continue;
       }
       const link = line.match(/^\d+\.\s+\[([^\]]+)]\(([^)#]+\.md)(?:#[^)]+)?\)/);
@@ -177,6 +184,7 @@
         stageBuckets[section].push({
           ...item,
           index,
+          group,
           id: item.path.replace(/\.md$/i, "").toLocaleLowerCase(),
           stage: section,
           route: routeFor(section, item.path)
@@ -495,11 +503,17 @@
     document.title = `${stage.short} 課程｜Claude Architect`;
     app.activeEntry = null;
     const progress = stageProgress(stage);
+    let lastGroup = null;
     const rows = stage.chapters.map((entry) => {
       const complete = isComplete(entry);
       const position = app.state.positions[entry.path]?.ratio || 0;
       const status = complete ? "已完成" : position > 0.02 ? `讀到 ${Math.round(position * 100)}%` : "尚未開始";
-      return `
+      let groupHeader = "";
+      if (entry.group && entry.group !== lastGroup) {
+        lastGroup = entry.group;
+        groupHeader = `<h2 class="chapter-group">${escapeHtml(entry.group)}</h2>`;
+      }
+      return `${groupHeader}
         <a class="chapter-row ${complete ? "is-complete" : ""}" href="${entry.route}" aria-label="開啟 ${escapeAttr(entry.title)}">
           <div class="chapter-number">${complete ? "✓" : String(entry.index).padStart(2, "0")}</div>
           <div class="chapter-title">${escapeHtml(entry.title)}</div>
@@ -585,7 +599,12 @@
     let html = `<div class="side-label">COURSE CONTENTS</div>`;
     app.curriculum.stages.forEach((stage) => {
       html += `<section class="side-stage"><button class="side-stage-title" type="button" data-route="#/stage/${stage.id}"><span>${escapeHtml(stage.short)}</span><span>${stageProgress(stage).percent}%</span></button><div class="side-chapters">`;
+      let lastGroup = null;
       stage.chapters.forEach((entry) => {
+        if (entry.group && entry.group !== lastGroup) {
+          lastGroup = entry.group;
+          html += `<div class="side-chapter-group">${escapeHtml(entry.group)}</div>`;
+        }
         const complete = isComplete(entry);
         html += `<a class="side-chapter ${complete ? "complete" : ""} ${entry.path === activeEntry.path ? "active" : ""}" href="${entry.route}">
           <span class="side-check">${complete ? "●" : "○"}</span><span>${escapeHtml(entry.title)}</span></a>`;

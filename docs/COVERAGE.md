@@ -19,56 +19,56 @@
 
 | 項目 | 中文能力範圍 | 教材位置 | 狀態 |
 |---|---|---|---|
-| 1.1 | Agentic loop、`stop_reason`、終止與錯誤處理 | [1.1 設計並實作 agentic loop](CCAR-F/01-agentic-architecture.md#11-設計並實作-agentic-loop) | 已覆蓋 |
-| 1.2 | Coordinator–subagent orchestration | [1.2 多代理編排](CCAR-F/01-agentic-architecture.md#12-以-coordinatorsubagent-模式編排多代理) | 已覆蓋 |
-| 1.3 | Subagent invocation、context passing、spawning | [1.3 Subagent 設定](CCAR-F/01-agentic-architecture.md#13-設定-subagent-invocationcontext-passing-與-spawning) | 已覆蓋 |
-| 1.4 | Enforcement、handoff 與 multi-step workflow | [1.4 Workflow](CCAR-F/01-agentic-architecture.md#14-以-enforcement-與-handoff-實作多步驟-workflow) | 已覆蓋 |
-| 1.5 | Hooks、工具攔截與資料正規化 | [1.5 Hooks](CCAR-F/01-agentic-architecture.md#15-使用-hooks-攔截工具與正規化資料) | 已覆蓋 |
-| 1.6 | 複雜工作流程的任務拆解 | [1.6 任務拆解](CCAR-F/01-agentic-architecture.md#16-為複雜-workflow-設計任務拆解) | 已覆蓋 |
-| 1.7 | Session state、resume、fork 與 isolation | [1.7 Session](CCAR-F/01-agentic-architecture.md#17-管理-session-stateresumption-與-forking) | 已覆蓋 |
+| 1.1 | Agentic loop、`stop_reason`、終止與錯誤處理 | [1.1 代理基礎](CCAR-F/01-agentic-architecture/1-1-agent-fundamentals.md) | 已覆蓋 |
+| 1.2 | Coordinator–subagent orchestration | [1.3 多代理編排](CCAR-F/01-agentic-architecture/1-3-orchestration.md) | 已覆蓋 |
+| 1.3 | Subagent invocation、context passing、spawning | [1.3 多代理編排](CCAR-F/01-agentic-architecture/1-3-orchestration.md) | 已覆蓋 |
+| 1.4 | Enforcement、handoff 與 multi-step workflow | [1.4 可靠性與升級](CCAR-F/01-agentic-architecture/1-4-reliability-escalation.md) | 已覆蓋 |
+| 1.5 | Hooks、工具攔截與資料正規化 | [3.4 Hooks、SDK 與 CI/CD](CCAR-F/03-claude-code/3-4-hooks-sdk-cicd.md) | 已覆蓋 |
+| 1.6 | 複雜工作流程的任務拆解 | [1.2 任務拆解](CCAR-F/01-agentic-architecture/1-2-task-decomposition.md) | 已覆蓋 |
+| 1.7 | Session state、resume、fork 與 isolation | [1.3 多代理編排](CCAR-F/01-agentic-architecture/1-3-orchestration.md) | 已覆蓋 |
 
 ### Domain 2：Tool Design & MCP Integration（18%）
 
 | 項目 | 中文能力範圍 | 教材位置 | 狀態 |
 |---|---|---|---|
-| 2.1 | 清楚的 tool description、schema 與 boundary | [2.1 工具介面](CCAR-F/02-tools-mcp.md#21-設計描述清楚邊界明確的工具介面) | 已覆蓋 |
-| 2.2 | Structured tool errors 與 retry taxonomy | [2.2 Structured errors](CCAR-F/02-tools-mcp.md#22-為-mcp-tools-實作-structured-errors) | 已覆蓋 |
-| 2.3 | Tool distribution、selection 與 `tool_choice` | [2.3 Tool choice](CCAR-F/02-tools-mcp.md#23-合理分配工具並設定-tool-choice) | 已覆蓋 |
-| 2.4 | MCP server 與 Claude Code／agent 整合 | [2.4 MCP 整合](CCAR-F/02-tools-mcp.md#24-將-mcp-servers-整合進-claude-code-與-agent-workflows) | 已覆蓋 |
-| 2.5 | Claude Code built-in tools 的選擇 | [2.5 Built-in tools](CCAR-F/02-tools-mcp.md#25-有效選擇-claude-code-built-in-tools) | 已覆蓋 |
+| 2.1 | 清楚的 tool description、schema 與 boundary | [2.1 工具設計與選擇](CCAR-F/02-tools-mcp/2-1-tool-design.md) | 已覆蓋 |
+| 2.2 | Structured tool errors 與 retry taxonomy | [2.1 工具設計與選擇](CCAR-F/02-tools-mcp/2-1-tool-design.md) | 已覆蓋 |
+| 2.3 | Tool distribution、selection 與 `tool_choice` | [2.1 工具設計與選擇](CCAR-F/02-tools-mcp/2-1-tool-design.md) | 已覆蓋 |
+| 2.4 | MCP server 與 Claude Code／agent 整合 | [2.2 MCP 基礎](CCAR-F/02-tools-mcp/2-2-mcp-fundamentals.md) | 已覆蓋 |
+| 2.5 | Claude Code built-in tools 的選擇 | [2.3 MCP 傳輸與正式環境](CCAR-F/02-tools-mcp/2-3-mcp-transport-production.md) | 已覆蓋 |
 
 ### Domain 3：Claude Code Configuration & Workflows（20%）
 
 | 項目 | 中文能力範圍 | 教材位置 | 狀態 |
 |---|---|---|---|
-| 3.1 | `CLAUDE.md` hierarchy、scope、imports、memory | [3.1 Memory hierarchy](CCAR-F/03-claude-code.md#31-設定-claudemd-hierarchyscope-與模組化) | 已覆蓋 |
-| 3.2 | Reusable Skills、commands 與 frontmatter | [3.2 Skills](CCAR-F/03-claude-code.md#32-建立-reusable-skills-與-commands) | 已覆蓋 |
-| 3.3 | Path-specific rules 與條件式載入 | [3.3 Rules](CCAR-F/03-claude-code.md#33-使用-path-specific-rules-條件式載入慣例) | 已覆蓋 |
-| 3.4 | Plan mode 與 direct execution 選型 | [3.4 Plan 或 direct](CCAR-F/03-claude-code.md#34-決定-plan-mode-或-direct-execution) | 已覆蓋 |
-| 3.5 | Iterative refinement 與可驗證小步驟 | [3.5 Iteration](CCAR-F/03-claude-code.md#35-以-iterative-refinement-漸進改善) | 已覆蓋 |
-| 3.6 | Non-interactive Claude Code 與 CI/CD | [3.6 CI/CD](CCAR-F/03-claude-code.md#36-將-claude-code-整合進-cicd) | 已覆蓋 |
+| 3.1 | `CLAUDE.md` hierarchy、scope、imports、memory | [3.2 CLAUDE.md 階層與設定](CCAR-F/03-claude-code/3-2-claude-md-hierarchy.md) | 已覆蓋 |
+| 3.2 | Reusable Skills、commands 與 frontmatter | [3.3 命令、技能與子代理](CCAR-F/03-claude-code/3-3-commands-skills-subagents.md) | 已覆蓋 |
+| 3.3 | Path-specific rules 與條件式載入 | [3.2 CLAUDE.md 階層與設定](CCAR-F/03-claude-code/3-2-claude-md-hierarchy.md) | 已覆蓋 |
+| 3.4 | Plan mode 與 direct execution 選型 | [3.3 命令、技能與子代理](CCAR-F/03-claude-code/3-3-commands-skills-subagents.md) | 已覆蓋 |
+| 3.5 | Iterative refinement 與可驗證小步驟 | [3.3 命令、技能與子代理](CCAR-F/03-claude-code/3-3-commands-skills-subagents.md) | 已覆蓋 |
+| 3.6 | Non-interactive Claude Code 與 CI/CD | [3.4 Hooks、SDK 與 CI/CD](CCAR-F/03-claude-code/3-4-hooks-sdk-cicd.md) | 已覆蓋 |
 
 ### Domain 4：Prompt Engineering & Structured Output（20%）
 
 | 項目 | 中文能力範圍 | 教材位置 | 狀態 |
 |---|---|---|---|
-| 4.1 | 明確 criteria、precision 與 false positive | [4.1 Criteria](CCAR-F/04-prompt-structured-output.md#41-以明確準則提高-precision降低-false-positives) | 已覆蓋 |
-| 4.2 | Few-shot examples 與邊界案例 | [4.2 Few-shot](CCAR-F/04-prompt-structured-output.md#42-使用-few-shot-提升一致性與品質) | 已覆蓋 |
-| 4.3 | JSON Schema 與 structured output | [4.3 Schema](CCAR-F/04-prompt-structured-output.md#43-用-json-schema-強制-structured-output) | 已覆蓋 |
-| 4.4 | Validation、retry 與 targeted feedback | [4.4 Validation loop](CCAR-F/04-prompt-structured-output.md#44-實作-validationretry-與-feedback-loop) | 已覆蓋 |
-| 4.5 | Message Batches 與 asynchronous workload | [4.5 Batch](CCAR-F/04-prompt-structured-output.md#45-設計高效率-batch-processing) | 已覆蓋 |
-| 4.6 | Multi-instance 與 multi-pass review | [4.6 Review](CCAR-F/04-prompt-structured-output.md#46-設計-multi-instance-與-multi-pass-review) | 已覆蓋 |
+| 4.1 | 明確 criteria、precision 與 false positive | [4.1 提示基礎](CCAR-F/04-prompt-structured-output/4-1-prompt-fundamentals.md) | 已覆蓋 |
+| 4.2 | Few-shot examples 與邊界案例 | [4.2 範例、推理與輸出引導](CCAR-F/04-prompt-structured-output/4-2-examples-reasoning-sampling.md) | 已覆蓋 |
+| 4.3 | JSON Schema 與 structured output | [4.3 結構化輸出與評估](CCAR-F/04-prompt-structured-output/4-3-structured-output-eval.md) | 已覆蓋 |
+| 4.4 | Validation、retry 與 targeted feedback | [4.3 結構化輸出與評估](CCAR-F/04-prompt-structured-output/4-3-structured-output-eval.md) | 已覆蓋 |
+| 4.5 | Message Batches 與 asynchronous workload | [4.3 結構化輸出與評估](CCAR-F/04-prompt-structured-output/4-3-structured-output-eval.md) | 已覆蓋 |
+| 4.6 | Multi-instance 與 multi-pass review | [4.3 結構化輸出與評估](CCAR-F/04-prompt-structured-output/4-3-structured-output-eval.md) | 已覆蓋 |
 
 ### Domain 5：Context Management & Reliability（15%）
 
 | 項目 | 中文能力範圍 | 教材位置 | 狀態 |
 |---|---|---|---|
-| 5.1 | 長互動 context、compaction 與 structured notes | [5.1 長互動](CCAR-F/05-context-reliability.md#51-在長互動中保存關鍵-conversation-context) | 已覆蓋 |
-| 5.2 | Escalation、ambiguity 與 clarification | [5.2 Escalation](CCAR-F/05-context-reliability.md#52-設計-escalation-與-ambiguity-resolution) | 已覆蓋 |
-| 5.3 | 多代理 structured error propagation | [5.3 錯誤傳遞](CCAR-F/05-context-reliability.md#53-在多代理系統中傳遞錯誤) | 已覆蓋 |
-| 5.4 | 大型 codebase 探索與 context control | [5.4 Codebase context](CCAR-F/05-context-reliability.md#54-在大型-codebase-探索中管理-context) | 已覆蓋 |
-| 5.5 | Human review、confidence 與 calibration | [5.5 Human review](CCAR-F/05-context-reliability.md#55-設計-human-review-與-confidence-calibration) | 已覆蓋 |
-| 5.6 | Provenance、來源衝突與不確定性 | [5.6 Provenance](CCAR-F/05-context-reliability.md#56-保存-provenance-並處理多來源不確定性) | 已覆蓋 |
+| 5.1 | 長互動 context、compaction 與 structured notes | [5.1 上下文視窗管理](CCAR-F/05-context-reliability/5-1-context-window.md)、[5.3 Scratchpad 與委派](CCAR-F/05-context-reliability/5-3-scratchpad-delegation.md) | 已覆蓋 |
+| 5.2 | Escalation、ambiguity 與 clarification | [5.2 錯誤升級與傳播](CCAR-F/05-context-reliability/5-2-error-propagation.md) | 已覆蓋 |
+| 5.3 | 多代理 structured error propagation | [5.2 錯誤升級與傳播](CCAR-F/05-context-reliability/5-2-error-propagation.md) | 已覆蓋 |
+| 5.4 | 大型 codebase 探索與 context control | [5.3 Scratchpad 與委派](CCAR-F/05-context-reliability/5-3-scratchpad-delegation.md) | 已覆蓋 |
+| 5.5 | Human review、confidence 與 calibration | [5.4 信心與引用](CCAR-F/05-context-reliability/5-4-confidence-citation.md) | 已覆蓋 |
+| 5.6 | Provenance、來源衝突與不確定性 | [5.4 信心與引用](CCAR-F/05-context-reliability/5-4-confidence-citation.md) | 已覆蓋 |
 
 CCAR-F 計數：30／30 已覆蓋。
 
@@ -76,80 +76,80 @@ CCAR-F 計數：30／30 已覆蓋。
 
 ## CCAR-P：37 項 Exam Guide objectives
 
-CCAR-P 的五門 prep courses 會跨越多個 Exam Guide domains。下表按考綱 domain
-檢查，不以課程數量代替 objective coverage。
+CCAR-P 教材依考試指南七大領域編排，下表按考綱 domain 檢查每一項 objective
+的主要落點。
 
 ### Domain 1：Solution Design & Architecture（17%）
 
 | 項目 | 中文能力範圍 | 主要教材位置 | 狀態 |
 |---|---|---|---|
-| 1.1 | 將 business problem 轉為有範圍的 Claude solution | [Business problem](CCAR-P/01-platform-solution-design.md#1-從-business-problem-到可設計的-problem-statement) | 已覆蓋 |
-| 1.2 | 設計 end-to-end production architecture | [End-to-end architecture](CCAR-P/01-platform-solution-design.md#2-end-to-end-architecture) | 已覆蓋 |
-| 1.3 | 選擇 augmented call、workflow 或 agentic pattern | [Architecture pattern](CCAR-P/01-platform-solution-design.md#3-選擇-augmented-callworkflow-或-agent) | 已覆蓋 |
-| 1.4 | 選擇適合 problem shape 的 reference architecture | [Reference architecture](CCAR-P/01-platform-solution-design.md#4-reference-architecture-要配合-problem-shape) | 已覆蓋 |
-| 1.5 | Multi-agent orchestration、decomposition 與 handoff | [Orchestration patterns](CCAR-P/01-platform-solution-design.md) | 已覆蓋 |
-| 1.6 | 對齊 outcome、cost、risk、SLA 與 operational fit | [Solution brief 與 ADR](CCAR-P/01-platform-solution-design.md#architecture-decision-record) | 已覆蓋 |
+| 1.1 | 將業務問題轉為有範圍的 Claude 解決方案 | [1.1 從業務問題到可衡量目標](CCAR-P/01-solution-design/1-1-problem-to-solution.md) | 已覆蓋 |
+| 1.2 | 設計端到端正式環境架構 | [1.2 端到端架構解剖](CCAR-P/01-solution-design/1-2-architecture-anatomy.md) | 已覆蓋 |
+| 1.3 | 選擇增強型呼叫、工作流程或代理式模式 | [1.3 工作流程模式與代理抉擇](CCAR-P/01-solution-design/1-3-workflow-or-agent.md) | 已覆蓋 |
+| 1.4 | 選擇適合問題形態的參考架構 | [1.2 參考架構要配合問題形態](CCAR-P/01-solution-design/1-2-architecture-anatomy.md) | 已覆蓋 |
+| 1.5 | 多代理編排、拆解與交接 | [1.4 多代理編排與問題拆解](CCAR-P/01-solution-design/1-4-multi-agent-decomposition.md) | 已覆蓋 |
+| 1.6 | 對齊成果、成本、風險、SLA 與營運適配 | [1.1 讓指標與架構相匹配](CCAR-P/01-solution-design/1-1-problem-to-solution.md) | 已覆蓋 |
 
 ### Domain 2：Claude Models, Prompting & Context Engineering（13%）
 
 | 項目 | 中文能力範圍 | 主要教材位置 | 狀態 |
 |---|---|---|---|
-| 2.1 | 依品質、延遲、成本與風險選擇 model | [Model selection](CCAR-P/01-platform-solution-design.md#5-model-selection-是-portfolio-decision) | 已覆蓋 |
-| 2.2 | System prompt、template、guardrail 與 instruction hierarchy | [Prompt architecture](CCAR-P/01-platform-solution-design.md#6-prompt-與-context-architecture) | 已覆蓋 |
-| 2.3 | Few-shot、chaining、classification 與 extraction techniques | [Prompt architecture](CCAR-P/01-platform-solution-design.md#6-prompt-與-context-architecture) | 已覆蓋 |
-| 2.4 | Context window、token budget 與 lost-in-the-middle | [Context architecture](CCAR-P/01-platform-solution-design.md#6-prompt-與-context-architecture) | 已覆蓋 |
-| 2.5 | Prompt caching、modular content 與 Skills reuse | [Caching 與 modular knowledge](CCAR-P/01-platform-solution-design.md#6-prompt-與-context-architecture) | 已覆蓋 |
+| 2.1 | 依品質、延遲、成本與風險選擇模型 | [2.1 模型選型、路由與大規模成本](CCAR-P/02-model-prompt-context/2-1-model-selection-routing.md) | 已覆蓋 |
+| 2.2 | 系統提示、範本、防護與指令階層 | [2.2 系統提示、防護與注入防禦](CCAR-P/02-model-prompt-context/2-2-system-prompt-guardrails.md) | 已覆蓋 |
+| 2.3 | 少樣本、串接、分類與擷取技術 | [2.3 提示技術與迭代精進](CCAR-P/02-model-prompt-context/2-3-prompting-techniques.md) | 已覆蓋 |
+| 2.4 | 上下文視窗、詞元預算與注意力預算 | [2.4 上下文是有限資源](CCAR-P/02-model-prompt-context/2-4-context-budget-reuse.md) | 已覆蓋 |
+| 2.5 | 提示快取、模組化內容與 Skills 重用 | [2.4 三種重用策略](CCAR-P/02-model-prompt-context/2-4-context-budget-reuse.md) | 已覆蓋 |
 
 ### Domain 3：Integration（19%）
 
 | 項目 | 中文能力範圍 | 主要教材位置 | 狀態 |
 |---|---|---|---|
-| 3.1 | 控制 capability bloat 與 tool surface | [Capability control](CCAR-P/02-enterprise-integration-production.md#3-authenticationauthorization-與-capability-control) | 已覆蓋 |
-| 3.2 | Authentication、authorization、tenant 與 least privilege | [Identity and authorization](CCAR-P/02-enterprise-integration-production.md#3-authenticationauthorization-與-capability-control) | 已覆蓋 |
-| 3.3 | Accuracy、latency、availability 與 integration boundary | [Production sizing](CCAR-P/02-enterprise-integration-production.md#2-feasibility-與-production-sizing) | 已覆蓋 |
-| 3.4 | Observability 與 external system integration | [Observability](CCAR-P/02-enterprise-integration-production.md#7-observability) | 已覆蓋 |
-| 3.5 | RAG ingestion、chunking、indexing 與 retrieval | [RAG architecture](CCAR-P/02-enterprise-integration-production.md#5-rag-architecture) | 已覆蓋 |
-| 3.6 | API、MCP、event、batch 等 integration protocol | [Integration protocol](CCAR-P/02-enterprise-integration-production.md#4-選擇-integration-protocol) | 已覆蓋 |
-| 3.7 | Progressive discovery 與 context／tool surface 控制 | [MCP 與 progressive discovery](CCAR-P/02-enterprise-integration-production.md#4-選擇-integration-protocol) | 已覆蓋 |
+| 3.1 | 控制能力膨脹與工具面 | [3.1 診斷能力膨脹與適當配置](CCAR-P/03-integration/3-1-tool-surface-least-privilege.md) | 已覆蓋 |
+| 3.2 | 驗證、授權、租戶與最小權限 | [3.1 最小權限與 MCP 驗證](CCAR-P/03-integration/3-1-tool-surface-least-privilege.md) | 已覆蓋 |
+| 3.3 | 準確度、延遲、可用性與整合邊界 | [3.1 準確度與延遲取捨、規模估算](CCAR-P/03-integration/3-1-tool-surface-least-privilege.md) | 已覆蓋 |
+| 3.4 | 可觀測性與外部系統整合 | [3.4 追蹤與可觀測性](CCAR-P/03-integration/3-4-tracing-observability.md) | 已覆蓋 |
+| 3.5 | RAG 匯入、分塊、索引與檢索 | [3.2 RAG 分塊、檢索與索引設計](CCAR-P/03-integration/3-2-rag-chunking-retrieval.md) | 已覆蓋 |
+| 3.6 | API、MCP、事件、批次等整合協定 | [3.3 整合路徑、MCP 與 A2A](CCAR-P/03-integration/3-3-integration-path-mcp-a2a.md) | 已覆蓋 |
+| 3.7 | 漸進式探索與上下文／工具面控制 | [3.3 漸進式工具探索](CCAR-P/03-integration/3-3-integration-path-mcp-a2a.md) | 已覆蓋 |
 
 ### Domain 4：Evaluation, Testing & Optimization（16%）
 
 | 項目 | 中文能力範圍 | 主要教材位置 | 狀態 |
 |---|---|---|---|
-| 4.1 | 將 business goal 轉成 quality、latency、cost metrics | [Evaluation strategy](CCAR-P/02-enterprise-integration-production.md#8-evaluation-strategy) | 已覆蓋 |
-| 4.2 | 建立代表性 dataset、rubric 與 test framework | [Evaluation dataset](CCAR-P/02-enterprise-integration-production.md#8-evaluation-strategy) | 已覆蓋 |
-| 4.3 | A/B、canary 與 iterative evaluation | [Evaluation gate](CCAR-P/02-enterprise-integration-production.md#8-evaluation-strategy) | 已覆蓋 |
-| 4.4 | 診斷 prompt、retrieval、hallucination 與 model failure | [Failure slicing](CCAR-P/02-enterprise-integration-production.md#8-evaluation-strategy) | 已覆蓋 |
-| 4.5 | Token、latency、throughput 與 cost optimization | [Cost-performance](CCAR-P/02-enterprise-integration-production.md#9-cost-performance-optimization) | 已覆蓋 |
-| 4.6 | Logging、monitoring、alert 與 production feedback | [Observability](CCAR-P/02-enterprise-integration-production.md#7-observability) | 已覆蓋 |
+| 4.1 | 將業務目標轉成品質、延遲、成本指標 | [4.1 成功指標與評估維度](CCAR-P/04-evaluation-optimization/4-1-success-metrics.md) | 已覆蓋 |
+| 4.2 | 建立代表性資料集、評分準則與測試框架 | [4.2 評估資料集與評分方法](CCAR-P/04-evaluation-optimization/4-2-eval-dataset-grading.md) | 已覆蓋 |
+| 4.3 | A/B、金絲雀與迭代評估 | [4.3 A/B 測試與迭代改善迴圈](CCAR-P/04-evaluation-optimization/4-3-ab-testing-diagnosis.md) | 已覆蓋 |
+| 4.4 | 診斷提示、檢索、幻覺與模型失敗 | [4.3 診斷框架與幻覺歸因](CCAR-P/04-evaluation-optimization/4-3-ab-testing-diagnosis.md) | 已覆蓋 |
+| 4.5 | 詞元、延遲、吞吐量與成本最佳化 | [4.4 延遲、快取與批次經濟](CCAR-P/04-evaluation-optimization/4-4-latency-cost-monitoring.md) | 已覆蓋 |
+| 4.6 | 記錄、監控、告警與正式環境回饋 | [4.4 正式環境監控指標](CCAR-P/04-evaluation-optimization/4-4-latency-cost-monitoring.md) | 已覆蓋 |
 
 ### Domain 5：Governance, Safety & Risk Management（14%）
 
 | 項目 | 中文能力範圍 | 主要教材位置 | 狀態 |
 |---|---|---|---|
-| 5.1 | 分層 guardrails、screening 與 authorization | [Layered safeguards](CCAR-P/03-responsible-ai-safety-risk.md#3-layered-safeguards) | 已覆蓋 |
-| 5.2 | Threat model、prompt injection 與 failure modes | [Threat modeling](CCAR-P/03-responsible-ai-safety-risk.md#2-threat-modeling) | 已覆蓋 |
-| 5.3 | Human-in-the-loop 與風險分流 | [Human-in-the-loop](CCAR-P/03-responsible-ai-safety-risk.md#6-human-in-the-loop) | 已覆蓋 |
-| 5.4 | Compliance obligation 對應 control、owner、evidence | [Compliance mapping](CCAR-P/03-responsible-ai-safety-risk.md#10-compliance-control-mapping) | 已覆蓋 |
-| 5.5 | Bias、fairness、transparency 與 explainability | [Fairness](CCAR-P/03-responsible-ai-safety-risk.md#7-fairness-與-unequal-outcomes)、[Transparency](CCAR-P/03-responsible-ai-safety-risk.md#8-transparency-與-explainability) | 已覆蓋 |
+| 5.1 | 分層防護、篩檢與授權 | [5.1 分層防護與輸出篩檢](CCAR-P/05-governance-safety-risk/5-1-layered-guardrails-screening.md) | 已覆蓋 |
+| 5.2 | 威脅建模、提示注入與故障模式 | [5.1 注入防禦](CCAR-P/05-governance-safety-risk/5-1-layered-guardrails-screening.md)、[5.2 故障模式](CCAR-P/05-governance-safety-risk/5-2-failure-modes-human-loop.md) | 已覆蓋 |
+| 5.3 | 人在迴圈與風險分流 | [5.2 人在迴圈驗證與何時需要人工審查](CCAR-P/05-governance-safety-risk/5-2-failure-modes-human-loop.md) | 已覆蓋 |
+| 5.4 | 合規義務對應控制、負責人與證據 | [5.3 合規邊界與控制對應矩陣](CCAR-P/05-governance-safety-risk/5-3-compliance-bias-transparency.md) | 已覆蓋 |
+| 5.5 | 偏誤、公平性、透明度與可解釋性 | [5.3 偏誤、公平性與透明度](CCAR-P/05-governance-safety-risk/5-3-compliance-bias-transparency.md) | 已覆蓋 |
 
 ### Domain 6：Stakeholder Communication & Lifecycle Management（14%）
 
 | 項目 | 中文能力範圍 | 主要教材位置 | 狀態 |
 |---|---|---|---|
-| 6.1 | Structured discovery 與 stakeholder mapping | [Discovery](CCAR-P/04-stakeholder-lifecycle-gtm.md#2-structured-discovery) | 已覆蓋 |
-| 6.2 | 用決策語言溝通 architecture trade-offs | [Trade-offs](CCAR-P/04-stakeholder-lifecycle-gtm.md#4-溝通-architecture-trade-offs) | 已覆蓋 |
-| 6.3 | Feedback loop、SLI／SLO／SLA 與 escalation | [Lifecycle feedback](CCAR-P/04-stakeholder-lifecycle-gtm.md#6-lifecycle-feedback-loop)、[SLA](CCAR-P/04-stakeholder-lifecycle-gtm.md#7-slaexpectation-與-escalation) | 已覆蓋 |
-| 6.4 | Architecture docs、ADR、guidance 與 handoff | [Documentation](CCAR-P/04-stakeholder-lifecycle-gtm.md#5-architecture-documentation)、[Handoff](CCAR-P/04-stakeholder-lifecycle-gtm.md#8-handoff-與-operational-ownership) | 已覆蓋 |
-| 6.5 | Discovery 到 production 與 GTM 的完整 lifecycle | [GTM](CCAR-P/04-stakeholder-lifecycle-gtm.md#10-multi-platform-與-gtm) | 已覆蓋 |
+| 6.1 | 結構化探索與利害關係人盤點 | [6.1 結構化探索與需求引出](CCAR-P/06-stakeholder-lifecycle/6-1-discovery-requirements.md) | 已覆蓋 |
+| 6.2 | 用決策語言溝通架構取捨 | [6.2 取捨框架、ATAM 與主管溝通](CCAR-P/06-stakeholder-lifecycle/6-2-tradeoffs-slo-release-gates.md) | 已覆蓋 |
+| 6.3 | 回饋迴路、SLI／SLO／SLA 與升級 | [6.2 服務等級、錯誤預算與回饋迴路](CCAR-P/06-stakeholder-lifecycle/6-2-tradeoffs-slo-release-gates.md) | 已覆蓋 |
+| 6.4 | 架構文件、ADR、指引與交接 | [6.3 決策紀錄、架構文件與交接](CCAR-P/06-stakeholder-lifecycle/6-3-adr-handoff-lifecycle.md) | 已覆蓋 |
+| 6.5 | 探索到正式環境與 GTM 的完整生命週期 | [6.3 生命週期與多平台提案](CCAR-P/06-stakeholder-lifecycle/6-3-adr-handoff-lifecycle.md) | 已覆蓋 |
 
 ### Domain 7：Developer Productivity & Operational Enablement（7%）
 
 | 項目 | 中文能力範圍 | 主要教材位置 | 狀態 |
 |---|---|---|---|
-| 7.1 | Team tooling、shared config、rollout、Skills、spend | [Team environments](CCAR-P/05-team-enablement.md#71-為團隊設定-claude-tools-與-environments) | 已覆蓋 |
-| 7.2 | AI-assisted SDLC 與 review discipline | [Developer workflow](CCAR-P/05-team-enablement.md#72-用-ai-assisted-tooling-改善-developer-workflow) | 已覆蓋 |
-| 7.3 | Debugging、operational resolution 與 self-sufficiency | [Operations](CCAR-P/05-team-enablement.md#73-debugging-與-operational-issue-resolution) | 已覆蓋 |
+| 7.1 | 團隊工具、共用設定、推行、Skills 與支出 | [7.1 團隊推行、共用設定與支出控制](CCAR-P/07-developer-productivity/7-1-team-rollout-shared-config.md) | 已覆蓋 |
+| 7.2 | AI 輔助的開發流程與審查紀律 | [7.2 探索–規劃–執行循環與擴展](CCAR-P/07-developer-productivity/7-2-dev-workflow-triage.md) | 已覆蓋 |
+| 7.3 | 除錯、營運問題處理與自立 | [7.2 根因除錯與營運分流](CCAR-P/07-developer-productivity/7-2-dev-workflow-triage.md) | 已覆蓋 |
 
 CCAR-P 計數：37／37 已覆蓋。
 
@@ -167,7 +167,7 @@ CCAR-P 計數：37／37 已覆蓋。
 | Introduction to Model Context Protocol | [MCP 入門](BASIC/06-introduction-to-mcp.md) |
 | Claude on Google Cloud | [Google Cloud](CCAR-F/06-platform-courses.md#google-cloud-上的-claude) |
 | Claude with Amazon Bedrock | [AWS](CCAR-F/06-platform-courses.md#aws-上的-claude) |
-| CCAR-P Professional Prep Path | [CCAR-P 五門中文完整課程](CCAR-P/README.md#官方五門課) |
+| CCAR-P Professional Prep Path | [CCAR-P 七領域中文完整課程](CCAR-P/README.md#考試七領域) |
 
 ## 來源邊界
 

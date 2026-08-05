@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 EXPECTED_COUNTS = {
     "第一冊": 6,
-    "第二冊": 7,
-    "第三冊": 6,
+    "第二冊": 25,
+    "第三冊": 32,
 }
 
 
