@@ -1,0 +1,658 @@
+schema_version: 1
+domain: ccar-p
+reader_assumption: 讀者具備一般軟體與 AI 應用常識，並依此教材的故事順序閱讀。
+points:
+- id: ccar-p-1-1-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：把業務期待轉成設計問題」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-1-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：把業務期待轉成設計問題」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-1-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：把業務期待轉成設計問題」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-1-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：在設計前定義成功」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-1-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：在設計前定義成功」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-1-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：在設計前定義成功」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-1-07
+  result: pass
+  beginner_note: 此題位於「概念群 C：分清責任」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-2-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立端到端路徑」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-2-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立端到端路徑」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-2-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：讓系統能持續改善」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-2-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：讓系統能持續改善」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-2-05
+  result: pass
+  beginner_note: 此題位於「概念群 C：畫出所有重要路徑」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-3-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：先找到控制流程的擁有者」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-3-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：先找到控制流程的擁有者」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-3-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：沿複雜度階梯選型」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-3-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：沿複雜度階梯選型」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-3-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：沿複雜度階梯選型」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-3-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：沿複雜度階梯選型」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-3-07
+  result: pass
+  beginner_note: 此題位於「綜合判斷」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-4-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：以資訊為主的方案」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-4-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：以資訊為主的方案」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-4-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：以資訊為主的方案」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-4-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：會改變外部世界的方案」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-4-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：會改變外部世界的方案」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-4-06
+  result: pass
+  beginner_note: 此題位於「概念群 C：辨認錯誤替代」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-4-07
+  result: pass
+  beginner_note: 此題位於「綜合判斷」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-5-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：判斷是否拆成多代理」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-5-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：判斷是否拆成多代理」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-5-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：判斷是否拆成多代理」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-5-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：建立委派邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-5-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：建立委派邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-1-6-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：保存決策脈絡」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-1-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：理解模型選型三角」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-1-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：理解模型選型三角」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-1-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：路由不同工作負載」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-1-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：路由不同工作負載」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-1-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：路由不同工作負載」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-1-06
+  result: pass
+  beginner_note: 此題位於「概念群 C：以證據控制替換」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-2-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立清楚契約」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-2-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立清楚契約」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-2-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立清楚契約」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-2-04
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立清楚契約」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-2-05
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立清楚契約」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-2-06
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立清楚契約」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-2-07
+  result: pass
+  beginner_note: 此題位於「概念群 B：版本化與診斷」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-2-08
+  result: pass
+  beginner_note: 此題位於「概念群 B：版本化與診斷」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-3-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：使用少樣本」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-3-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：使用少樣本」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-3-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：拆解並約束輸出」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-3-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：拆解並約束輸出」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-3-05
+  result: pass
+  beginner_note: 此題位於「概念群 C：避免錯誤目標」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-3-06
+  result: pass
+  beginner_note: 此題位於「概念群 C：避免錯誤目標」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-4-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：配置有限上下文」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-4-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：配置有限上下文」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-4-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：配置有限上下文」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-4-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：把狀態放在正確位置」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-4-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：把狀態放在正確位置」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-5-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：正確使用快取」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-5-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：正確使用快取」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-5-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：治理可重用資產」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-5-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：治理可重用資產」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-5-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：治理可重用資產」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-2-5-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：治理可重用資產」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-1-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：診斷並縮小能力表面」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-1-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：診斷並縮小能力表面」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-1-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：診斷並縮小能力表面」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-1-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：隔離憑證與後端授權」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-1-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：隔離憑證與後端授權」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-1-06
+  result: pass
+  beginner_note: 此題位於「概念群 C：驗證正式環境取捨」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-2-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：分開身分與權限」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-2-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：分開身分與權限」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-2-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：實作並驗證隔離」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-2-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：實作並驗證隔離」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-3-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立預算」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-3-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立預算」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-3-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：設計邊界條件」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-4-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：定義診斷訊號」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-4-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：定義診斷訊號」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-4-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：定義診斷訊號」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-4-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：串連完整請求」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-4-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：串連完整請求」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-5-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立可檢索資料」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-5-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立可檢索資料」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-5-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立可檢索資料」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-5-04
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立可檢索資料」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-5-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：選擇搜尋與排序」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-5-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：選擇搜尋與排序」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-5-07
+  result: pass
+  beginner_note: 此題位於「概念群 C：評估或跳過 RAG」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-5-08
+  result: pass
+  beginner_note: 此題位於「概念群 C：評估或跳過 RAG」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-6-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：比較介面」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-6-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：比較介面」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-6-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：比較介面」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-6-04
+  result: pass
+  beginner_note: 此題位於「概念群 A：比較介面」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-6-05
+  result: pass
+  beginner_note: 此題位於「概念群 A：比較介面」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-6-06
+  result: pass
+  beginner_note: 此題位於「概念群 A：比較介面」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-6-07
+  result: pass
+  beginner_note: 此題位於「概念群 B：控制大型能力集」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-6-08
+  result: pass
+  beginner_note: 此題位於「概念群 B：控制大型能力集」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-7-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：發現與比較能力」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-7-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：發現與比較能力」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-7-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：發現與比較能力」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-7-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：建立安全執行邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-3-7-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：建立安全執行邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-1-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：從模糊期待建立成功指標」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-1-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：從模糊期待建立成功指標」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-1-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：從模糊期待建立成功指標」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-1-04
+  result: pass
+  beginner_note: 此題位於「概念群 A：從模糊期待建立成功指標」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-1-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：定義發布標準」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-1-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：定義發布標準」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-1-07
+  result: pass
+  beginner_note: 此題位於「概念群 B：定義發布標準」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-2-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立可信資料集」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-2-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立可信資料集」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-2-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：建立一致評分」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-2-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：建立一致評分」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-2-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：建立一致評分」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-3-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：降低發布風險」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-3-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：降低發布風險」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-3-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：降低發布風險」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-3-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：驗證實際改善」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-4-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：切分失敗」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-4-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：切分失敗」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-4-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：切分失敗」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-4-04
+  result: pass
+  beginner_note: 此題位於「概念群 A：切分失敗」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-4-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：把事件變成資產」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-5-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：定位並降低延遲」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-5-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：定位並降低延遲」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-5-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：利用快取與批次經濟」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-5-04
+  result: pass
+  beginner_note: 此題位於「概念群 C：做多目標取捨」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-6-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：蒐集正式環境訊號」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-6-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：蒐集正式環境訊號」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-6-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：蒐集正式環境訊號」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-4-6-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：串連事件調查」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-1-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立縱深防禦模型」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-1-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立縱深防禦模型」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-1-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立縱深防禦模型」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-1-04
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立縱深防禦模型」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-1-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：保護模型前後資料」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-1-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：保護模型前後資料」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-1-07
+  result: pass
+  beginner_note: 此題位於「概念群 B：保護模型前後資料」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-1-08
+  result: pass
+  beginner_note: 此題位於「概念群 B：保護模型前後資料」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-1-09
+  result: pass
+  beginner_note: 此題位於「概念群 C：保護外部動作」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-1-10
+  result: pass
+  beginner_note: 此題位於「概念群 C：保護外部動作」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-1-11
+  result: pass
+  beginner_note: 此題位於「概念群 D：讓防護持續有效」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-2-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立威脅模型」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-2-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立威脅模型」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-2-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：列出失敗模式」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-2-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：列出失敗模式」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-2-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：列出失敗模式」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-2-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：列出失敗模式」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-3-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：設計審查流程」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-3-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：設計審查流程」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-3-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：設計審查流程」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-3-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：留下責任鏈」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-3-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：留下責任鏈」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-4-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：判斷適用邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-4-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：判斷適用邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-4-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：判斷適用邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-4-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：管理資料生命週期」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-4-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：管理資料生命週期」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-4-06
+  result: pass
+  beginner_note: 此題位於「概念群 C：從要求走到證據」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-5-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：找到差異來源」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-5-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：找到差異來源」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-5-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：找到差異來源」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-5-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：管理長期影響」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-5-5-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：管理長期影響」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-1-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：分開探索與設計」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-1-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：分開探索與設計」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-1-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：理解現況與目標」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-1-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：理解現況與目標」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-1-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：理解現況與目標」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-1-06
+  result: pass
+  beginner_note: 此題位於「概念群 C：揭露決策邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-1-07
+  result: pass
+  beginner_note: 此題位於「概念群 C：揭露決策邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-1-08
+  result: pass
+  beginner_note: 此題位於「概念群 C：揭露決策邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-1-09
+  result: pass
+  beginner_note: 此題位於「概念群 D：交付可追蹤需求」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-2-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：比較多個方案」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-2-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：比較多個方案」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-2-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：比較多個方案」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-2-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：轉譯技術價值」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-2-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：轉譯技術價值」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-2-06
+  result: pass
+  beginner_note: 此題位於「概念群 C：把服務目標變成發布關卡」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-2-07
+  result: pass
+  beginner_note: 此題位於「概念群 C：把服務目標變成發布關卡」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-3-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：管理生命週期」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-3-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：管理生命週期」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-3-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：管理生命週期」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-3-04
+  result: pass
+  beginner_note: 此題位於「概念群 A：管理生命週期」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-3-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：建立服務與 AI 指標」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-3-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：建立服務與 AI 指標」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-3-07
+  result: pass
+  beginner_note: 此題位於「概念群 B：建立服務與 AI 指標」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-4-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：準備交接產物」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-4-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：準備交接產物」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-4-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：確認接手能力」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-4-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：確認接手能力」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-5-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：形成可決策提案」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-5-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：形成可決策提案」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-6-5-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：沉澱可重用智慧財產」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-1-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立部署與控制邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-1-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立部署與控制邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-1-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立部署與控制邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-1-04
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立部署與控制邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-1-05
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立部署與控制邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-1-06
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立部署與控制邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-1-07
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立部署與控制邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-1-08
+  result: pass
+  beginner_note: 此題位於「概念群 B：治理共用能力」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-1-09
+  result: pass
+  beginner_note: 此題位於「概念群 B：治理共用能力」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-1-10
+  result: pass
+  beginner_note: 此題位於「概念群 C：管理推行」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-1-11
+  result: pass
+  beginner_note: 此題位於「概念群 C：管理推行」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-1-12
+  result: pass
+  beginner_note: 此題位於「概念群 C：管理推行」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-2-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立開發循環」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-2-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立開發循環」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-2-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：維持工程品質」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-2-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：維持工程品質」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-2-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：維持工程品質」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-2-06
+  result: pass
+  beginner_note: 此題位於「概念群 C：衡量並擴大採用」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-2-07
+  result: pass
+  beginner_note: 此題位於「概念群 C：衡量並擴大採用」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-3-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立診斷路徑」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-3-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立診斷路徑」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-3-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立診斷路徑」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-3-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：完成能力移轉」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-p-7-3-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：完成能力移轉」之下，承接同 objective 前面的問題並引入下一個判斷。

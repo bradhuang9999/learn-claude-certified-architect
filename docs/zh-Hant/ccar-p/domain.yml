@@ -1,0 +1,1242 @@
+schema_version: 1
+id: ccar-p
+locale: zh-Hant
+status: published
+title: CCAR-P
+description: 從業務問題出發，設計可上線、可治理、可持續營運的 Claude 解決方案。這是依公開考綱與文件重建的繁體中文教材，不是官方課程翻譯或通過保證。
+guide:
+  title: Claude Certified Architect – Professional Exam Guide
+  version: v1.0
+  url: https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542810%2FClaude+Certified+Architect+%E2%80%93+Professional+Exam+Guide.pdf
+tree:
+- id: ccar-p-d1
+  kind: exam_domain
+  title: 解決方案設計與架構
+  children:
+  - id: ccar-p-1-1
+    kind: objective
+    title: 業務問題與責任拆解
+    objective: '1.1'
+    children:
+    - id: ccar-p-1-1-a
+      kind: topic
+      title: 概念群 A：把業務期待轉成設計問題
+      children:
+      - id: ccar-p-1-1-01
+        question: 為何不應先從「做一個聊天機器人」開始？
+        path: knowledge/d1/1-1/01.md
+      - id: ccar-p-1-1-02
+        question: 如何把業務問題轉成決策、輸入、輸出與例外？
+        path: knowledge/d1/1-1/02.md
+      - id: ccar-p-1-1-03
+        question: 如何將需求拆成可判斷的工作單元？
+        path: knowledge/d1/1-1/03.md
+    - id: ccar-p-1-1-b
+      kind: topic
+      title: 概念群 B：在設計前定義成功
+      children:
+      - id: ccar-p-1-1-04
+        question: 如何建立可量測且多維度的成功標準？
+        path: knowledge/d1/1-1/04.md
+      - id: ccar-p-1-1-05
+        question: 成本、效率、生產力、效能與轉型五種價值支柱有何差異？
+        path: knowledge/d1/1-1/05.md
+      - id: ccar-p-1-1-06
+        question: 主要指標如何限制模型、檢索與架構模式？
+        path: knowledge/d1/1-1/06.md
+    - id: ccar-p-1-1-c
+      kind: topic
+      title: 概念群 C：分清責任
+      children:
+      - id: ccar-p-1-1-07
+        question: 如何用責任分工圖界定模型、應用程式、工具與人工角色？
+        path: knowledge/d1/1-1/07.md
+  - id: ccar-p-1-2
+    kind: objective
+    title: 端到端解決方案與失敗路徑
+    objective: '1.2'
+    children:
+    - id: ccar-p-1-2-a
+      kind: topic
+      title: 概念群 A：建立端到端路徑
+      children:
+      - id: ccar-p-1-2-01
+        question: 輸入處理、處理核心、輸出交付與回饋如何形成完整架構？
+        path: knowledge/d1/1-2/01.md
+      - id: ccar-p-1-2-02
+        question: 模型、檢索與工具如何組成增強型 LLM？
+        path: knowledge/d1/1-2/02.md
+    - id: ccar-p-1-2-b
+      kind: topic
+      title: 概念群 B：讓系統能持續改善
+      children:
+      - id: ccar-p-1-2-03
+        question: 為什麼記錄不等於閉合的回饋迴路？
+        path: knowledge/d1/1-2/03.md
+      - id: ccar-p-1-2-04
+        question: 人工修正與正式環境訊號如何回到評估與系統改進？
+        path: knowledge/d1/1-2/04.md
+    - id: ccar-p-1-2-c
+      kind: topic
+      title: 概念群 C：畫出所有重要路徑
+      children:
+      - id: ccar-p-1-2-05
+        question: 如何同時設計正常、失敗與審查路徑？
+        path: knowledge/d1/1-2/05.md
+  - id: ccar-p-1-3
+    kind: objective
+    title: 增強呼叫、工作流程與代理選型
+    objective: '1.3'
+    children:
+    - id: ccar-p-1-3-a
+      kind: topic
+      title: 概念群 A：先找到控制流程的擁有者
+      children:
+      - id: ccar-p-1-3-01
+        question: 為什麼「誰決定下一步」是區分工作流程與代理的關鍵？
+        path: knowledge/d1/1-3/01.md
+      - id: ccar-p-1-3-02
+        question: 增強型模型呼叫是什麼？
+        path: knowledge/d1/1-3/02.md
+    - id: ccar-p-1-3-b
+      kind: topic
+      title: 概念群 B：沿複雜度階梯選型
+      children:
+      - id: ccar-p-1-3-03
+        question: 何時應以預先定義的工作流程編排模型？
+        path: knowledge/d1/1-3/03.md
+      - id: ccar-p-1-3-04
+        question: 提示鏈、路由、平行化、協調者－工作者與評估器－最佳化器五種工作流程模式如何選擇？
+        path: knowledge/d1/1-3/04.md
+      - id: ccar-p-1-3-05
+        question: 何時需要代理？
+        path: knowledge/d1/1-3/05.md
+      - id: ccar-p-1-3-06
+        question: 何時需要多代理？
+        path: knowledge/d1/1-3/06.md
+    - id: ccar-p-1-3-c
+      kind: topic
+      title: 綜合判斷
+      children:
+      - id: ccar-p-1-3-07
+        question: 如何在增強呼叫、工作流程、代理與多代理之間選型？
+        path: knowledge/d1/1-3/07.md
+  - id: ccar-p-1-4
+    kind: objective
+    title: 常見 AI 解決方案模式
+    objective: '1.4'
+    children:
+    - id: ccar-p-1-4-a
+      kind: topic
+      title: 概念群 A：以資訊為主的方案
+      children:
+      - id: ccar-p-1-4-01
+        question: 知識助理如何回答有來源的問題？
+        path: knowledge/d1/1-4/01.md
+      - id: ccar-p-1-4-02
+        question: 文件處理管線如何擷取、驗證並交付結構化資料？
+        path: knowledge/d1/1-4/02.md
+      - id: ccar-p-1-4-03
+        question: 研究／分析代理如何規劃、蒐集與整合證據？
+        path: knowledge/d1/1-4/03.md
+    - id: ccar-p-1-4-b
+      kind: topic
+      title: 概念群 B：會改變外部世界的方案
+      children:
+      - id: ccar-p-1-4-04
+        question: 交易型助理如何安全地執行動作？
+        path: knowledge/d1/1-4/04.md
+      - id: ccar-p-1-4-05
+        question: 程式開發／開發者工作流程如何組合探索、修改與驗證？
+        path: knowledge/d1/1-4/05.md
+    - id: ccar-p-1-4-c
+      kind: topic
+      title: 概念群 C：辨認錯誤替代
+      children:
+      - id: ccar-p-1-4-06
+        question: 為何檢索不能取代即時系統整合？
+        path: knowledge/d1/1-4/06.md
+    - id: ccar-p-1-4-d
+      kind: topic
+      title: 綜合判斷
+      children:
+      - id: ccar-p-1-4-07
+        question: 何時一次增強型模型呼叫就已經足夠？
+        path: knowledge/d1/1-4/07.md
+  - id: ccar-p-1-5
+    kind: objective
+    title: 多代理委派與交接
+    objective: '1.5'
+    children:
+    - id: ccar-p-1-5-a
+      kind: topic
+      title: 概念群 A：判斷是否拆成多代理
+      children:
+      - id: ccar-p-1-5-01
+        question: 何時應把任務拆成多個代理？
+        path: knowledge/d1/1-5/01.md
+      - id: ccar-p-1-5-02
+        question: 多代理會增加哪些協調成本與複合失敗？
+        path: knowledge/d1/1-5/02.md
+      - id: ccar-p-1-5-03
+        question: 如何選擇不過度拆解又能獨立驗證的子任務粒度？
+        path: knowledge/d1/1-5/03.md
+    - id: ccar-p-1-5-b
+      kind: topic
+      title: 概念群 B：建立委派邊界
+      children:
+      - id: ccar-p-1-5-04
+        question: 多代理交接契約應包含什麼？
+        path: knowledge/d1/1-5/04.md
+      - id: ccar-p-1-5-05
+        question: 如何設定代理委派的權限與停止邊界？
+        path: knowledge/d1/1-5/05.md
+  - id: ccar-p-1-6
+    kind: objective
+    title: 架構決策紀錄
+    objective: '1.6'
+    children:
+    - id: ccar-p-1-6-a
+      kind: topic
+      title: 概念群 A：保存決策脈絡
+      children:
+      - id: ccar-p-1-6-01
+        question: 架構決策紀錄（ADR）應包含什麼？
+        path: knowledge/d1/1-6/01.md
+- id: ccar-p-d2
+  kind: exam_domain
+  title: Claude 模型、提示詞與上下文工程
+  children:
+  - id: ccar-p-2-1
+    kind: objective
+    title: 模型選擇與評估門檻
+    objective: '2.1'
+    children:
+    - id: ccar-p-2-1-a
+      kind: topic
+      title: 概念群 A：理解模型選型三角
+      children:
+      - id: ccar-p-2-1-01
+        question: 模型選擇應評估哪些維度？
+        path: knowledge/d2/2-1/01.md
+      - id: ccar-p-2-1-02
+        question: 能力、速度與成本之間如何取捨？
+        path: knowledge/d2/2-1/02.md
+    - id: ccar-p-2-1-b
+      kind: topic
+      title: 概念群 B：路由不同工作負載
+      children:
+      - id: ccar-p-2-1-03
+        question: 如何依任務難度把請求路由到不同模型層級？
+        path: knowledge/d2/2-1/03.md
+      - id: ccar-p-2-1-04
+        question: 模型路由、提示快取、批次與輸出詞元控制如何降低大規模成本？
+        path: knowledge/d2/2-1/04.md
+      - id: ccar-p-2-1-05
+        question: 為什麼應比較每項成功成果的成本，而不只比較每詞元價格？
+        path: knowledge/d2/2-1/05.md
+    - id: ccar-p-2-1-c
+      kind: topic
+      title: 概念群 C：以證據控制替換
+      children:
+      - id: ccar-p-2-1-06
+        question: 為何評估是模型替換的控制關卡？
+        path: knowledge/d2/2-1/06.md
+  - id: ccar-p-2-2
+    kind: objective
+    title: 系統提示詞設計
+    objective: '2.2'
+    children:
+    - id: ccar-p-2-2-a
+      kind: topic
+      title: 概念群 A：建立清楚契約
+      children:
+      - id: ccar-p-2-2-01
+        question: 系統提示詞應固定哪些行為契約？
+        path: knowledge/d2/2-2/01.md
+      - id: ccar-p-2-2-02
+        question: 系統提示、護欄與結構化輸出各自解決什麼問題？
+        path: knowledge/d2/2-2/02.md
+      - id: ccar-p-2-2-03
+        question: 系統提示中的角色、任務、限制、資料與輸出格式應如何分層？
+        path: knowledge/d2/2-2/03.md
+      - id: ccar-p-2-2-04
+        question: 提示詞範本如何區隔指示與不可信資料？
+        path: knowledge/d2/2-2/04.md
+      - id: ccar-p-2-2-05
+        question: 系統提示詞不應承擔哪些控制？
+        path: knowledge/d2/2-2/05.md
+      - id: ccar-p-2-2-06
+        question: 模型拒絕時，應用程式應如何處理與記錄？
+        path: knowledge/d2/2-2/06.md
+    - id: ccar-p-2-2-b
+      kind: topic
+      title: 概念群 B：版本化與診斷
+      children:
+      - id: ccar-p-2-2-07
+        question: 如何為系統提示詞建立可測試的版本？
+        path: knowledge/d2/2-2/07.md
+      - id: ccar-p-2-2-08
+        question: 系統提示詞失效時該如何診斷？
+        path: knowledge/d2/2-2/08.md
+  - id: ccar-p-2-3
+    kind: objective
+    title: 少樣本提示與結構化輸出
+    objective: '2.3'
+    children:
+    - id: ccar-p-2-3-a
+      kind: topic
+      title: 概念群 A：使用少樣本
+      children:
+      - id: ccar-p-2-3-01
+        question: 少樣本範例何時比零樣本更合適？
+        path: knowledge/d2/2-3/01.md
+      - id: ccar-p-2-3-02
+        question: 如何挑選不會誤導模型的少樣本範例？
+        path: knowledge/d2/2-3/02.md
+    - id: ccar-p-2-3-b
+      kind: topic
+      title: 概念群 B：拆解並約束輸出
+      children:
+      - id: ccar-p-2-3-03
+        question: 提示鏈如何把複雜工作拆成可驗證步驟？
+        path: knowledge/d2/2-3/03.md
+      - id: ccar-p-2-3-04
+        question: 結構化輸出如何降低分類與擷取的歧義？
+        path: knowledge/d2/2-3/04.md
+    - id: ccar-p-2-3-c
+      kind: topic
+      title: 概念群 C：避免錯誤目標
+      children:
+      - id: ccar-p-2-3-05
+        question: 何時不該要求模型展示冗長推理？
+        path: knowledge/d2/2-3/05.md
+      - id: ccar-p-2-3-06
+        question: 如何用失敗案例迭代提示詞，而不是只改寫措辭？
+        path: knowledge/d2/2-3/06.md
+  - id: ccar-p-2-4
+    kind: objective
+    title: 上下文預算與狀態管理
+    objective: '2.4'
+    children:
+    - id: ccar-p-2-4-a
+      kind: topic
+      title: 概念群 A：配置有限上下文
+      children:
+      - id: ccar-p-2-4-01
+        question: 如何配置上下文視窗的詞元預算？
+        path: knowledge/d2/2-4/01.md
+      - id: ccar-p-2-4-02
+        question: 長上下文為何仍可能遺漏關鍵證據？
+        path: knowledge/d2/2-4/02.md
+      - id: ccar-p-2-4-03
+        question: 如何將檢索結果壓縮成可用上下文？
+        path: knowledge/d2/2-4/03.md
+    - id: ccar-p-2-4-b
+      kind: topic
+      title: 概念群 B：把狀態放在正確位置
+      children:
+      - id: ccar-p-2-4-04
+        question: 何時應以外部狀態取代對話歷史？
+        path: knowledge/d2/2-4/04.md
+      - id: ccar-p-2-4-05
+        question: 子代理如何避免重複攜帶全部上下文？
+        path: knowledge/d2/2-4/05.md
+  - id: ccar-p-2-5
+    kind: objective
+    title: 快取、模組化與 Skills
+    objective: '2.5'
+    children:
+    - id: ccar-p-2-5-a
+      kind: topic
+      title: 概念群 A：正確使用快取
+      children:
+      - id: ccar-p-2-5-01
+        question: 提示詞快取適合快取哪些內容？
+        path: knowledge/d2/2-5/01.md
+      - id: ccar-p-2-5-02
+        question: 提示詞快取不能解決什麼問題？
+        path: knowledge/d2/2-5/02.md
+    - id: ccar-p-2-5-b
+      kind: topic
+      title: 概念群 B：治理可重用資產
+      children:
+      - id: ccar-p-2-5-03
+        question: 如何把提示詞模組化並治理變更？
+        path: knowledge/d2/2-5/03.md
+      - id: ccar-p-2-5-04
+        question: Skills 適合承載哪些可重用工作知識？
+        path: knowledge/d2/2-5/04.md
+      - id: ccar-p-2-5-05
+        question: 提示快取、提示範本與 Skills 三種重用策略如何選擇？
+        path: knowledge/d2/2-5/05.md
+      - id: ccar-p-2-5-06
+        question: 如何避免提示詞範本的版本漂移？
+        path: knowledge/d2/2-5/06.md
+- id: ccar-p-d3
+  kind: exam_domain
+  title: 整合
+  children:
+  - id: ccar-p-3-1
+    kind: objective
+    title: 工具能力與最小權限
+    objective: '3.1'
+    children:
+    - id: ccar-p-3-1-a
+      kind: topic
+      title: 概念群 A：診斷並縮小能力表面
+      children:
+      - id: ccar-p-3-1-01
+        question: 工具整合如何避免能力表面膨脹？
+        path: knowledge/d3/3-1/01.md
+      - id: ccar-p-3-1-02
+        question: 如何判斷一項工具能力是否真的屬於目前任務？
+        path: knowledge/d3/3-1/02.md
+      - id: ccar-p-3-1-03
+        question: 如何為單一任務縮小 OAuth 範圍？
+        path: knowledge/d3/3-1/03.md
+    - id: ccar-p-3-1-b
+      kind: topic
+      title: 概念群 B：隔離憑證與後端授權
+      children:
+      - id: ccar-p-3-1-04
+        question: 整合憑證為何不應進入模型上下文？
+        path: knowledge/d3/3-1/04.md
+      - id: ccar-p-3-1-05
+        question: 工具與後端 API 的權限邊界如何分層？
+        path: knowledge/d3/3-1/05.md
+    - id: ccar-p-3-1-c
+      kind: topic
+      title: 概念群 C：驗證正式環境取捨
+      children:
+      - id: ccar-p-3-1-06
+        question: 工具整合的延遲、容量與失敗率如何影響整體架構？
+        path: knowledge/d3/3-1/06.md
+  - id: ccar-p-3-2
+    kind: objective
+    title: 身分、授權與租戶隔離
+    objective: '3.2'
+    children:
+    - id: ccar-p-3-2-a
+      kind: topic
+      title: 概念群 A：分開身分與權限
+      children:
+      - id: ccar-p-3-2-01
+        question: 身分驗證與授權在工具呼叫中如何分工？
+        path: knowledge/d3/3-2/01.md
+      - id: ccar-p-3-2-02
+        question: 如何使用短效憑證與工作負載身分？
+        path: knowledge/d3/3-2/02.md
+    - id: ccar-p-3-2-b
+      kind: topic
+      title: 概念群 B：實作並驗證隔離
+      children:
+      - id: ccar-p-3-2-03
+        question: 多租戶資料隔離應在哪些層實作？
+        path: knowledge/d3/3-2/03.md
+      - id: ccar-p-3-2-04
+        question: 如何驗證跨租戶存取控制有效？
+        path: knowledge/d3/3-2/04.md
+  - id: ccar-p-3-3
+    kind: objective
+    title: 用量、成本與延遲預算
+    objective: '3.3'
+    children:
+    - id: ccar-p-3-3-a
+      kind: topic
+      title: 概念群 A：建立預算
+      children:
+      - id: ccar-p-3-3-01
+        question: 如何估算 AI 系統的用量與成本？
+        path: knowledge/d3/3-3/01.md
+      - id: ccar-p-3-3-02
+        question: 如何分配端到端延遲預算？
+        path: knowledge/d3/3-3/02.md
+    - id: ccar-p-3-3-b
+      kind: topic
+      title: 概念群 B：設計邊界條件
+      children:
+      - id: ccar-p-3-3-03
+        question: 哪些用量、成本或延遲邊界應觸發降級或停止？
+        path: knowledge/d3/3-3/03.md
+  - id: ccar-p-3-4
+    kind: objective
+    title: 整合可觀測性與追蹤
+    objective: '3.4'
+    children:
+    - id: ccar-p-3-4-a
+      kind: topic
+      title: 概念群 A：定義診斷訊號
+      children:
+      - id: ccar-p-3-4-01
+        question: 整合診斷需要哪三類可觀測訊號？
+        path: knowledge/d3/3-4/01.md
+      - id: ccar-p-3-4-02
+        question: Trace、Span 與跨模型／工具的父子階層如何組織？
+        path: knowledge/d3/3-4/02.md
+      - id: ccar-p-3-4-03
+        question: 跨系統追蹤紀錄應包含哪些欄位？
+        path: knowledge/d3/3-4/03.md
+    - id: ccar-p-3-4-b
+      kind: topic
+      title: 概念群 B：串連完整請求
+      children:
+      - id: ccar-p-3-4-04
+        question: 如何在整合層傳遞請求識別碼？
+        path: knowledge/d3/3-4/04.md
+      - id: ccar-p-3-4-05
+        question: 正式環境如何控制追蹤取樣、欄位基數與敏感資料？
+        path: knowledge/d3/3-4/05.md
+  - id: ccar-p-3-5
+    kind: objective
+    title: RAG 資料與檢索品質
+    objective: '3.5'
+    children:
+    - id: ccar-p-3-5-a
+      kind: topic
+      title: 概念群 A：建立可檢索資料
+      children:
+      - id: ccar-p-3-5-01
+        question: 資料擷取流程應處理哪些品質問題？
+        path: knowledge/d3/3-5/01.md
+      - id: ccar-p-3-5-02
+        question: 分塊策略如何影響可檢索性與答案脈絡？
+        path: knowledge/d3/3-5/02.md
+      - id: ccar-p-3-5-03
+        question: 脈絡化檢索如何保留片段原本的文件語意？
+        path: knowledge/d3/3-5/03.md
+      - id: ccar-p-3-5-04
+        question: 索引與嵌入設計如何配合資料更新與查詢方式？
+        path: knowledge/d3/3-5/04.md
+    - id: ccar-p-3-5-b
+      kind: topic
+      title: 概念群 B：選擇搜尋與排序
+      children:
+      - id: ccar-p-3-5-05
+        question: 語意、BM25 與混合搜尋如何選擇？
+        path: knowledge/d3/3-5/05.md
+      - id: ccar-p-3-5-06
+        question: 何時需要重新排序檢索結果？
+        path: knowledge/d3/3-5/06.md
+    - id: ccar-p-3-5-c
+      kind: topic
+      title: 概念群 C：評估或跳過 RAG
+      children:
+      - id: ccar-p-3-5-07
+        question: 如何評估檢索品質？
+        path: knowledge/d3/3-5/07.md
+      - id: ccar-p-3-5-08
+        question: 何時應完全跳過 RAG？
+        path: knowledge/d3/3-5/08.md
+  - id: ccar-p-3-6
+    kind: objective
+    title: 整合介面選型
+    objective: '3.6'
+    children:
+    - id: ccar-p-3-6-a
+      kind: topic
+      title: 概念群 A：比較介面
+      children:
+      - id: ccar-p-3-6-01
+        question: 何時選擇 API／SDK 直接整合？
+        path: knowledge/d3/3-6/01.md
+      - id: ccar-p-3-6-02
+        question: MCP 適合解決哪類工具整合問題？
+        path: knowledge/d3/3-6/02.md
+      - id: ccar-p-3-6-03
+        question: CLI 適合哪類開發者自動化？
+        path: knowledge/d3/3-6/03.md
+      - id: ccar-p-3-6-04
+        question: 代理對代理通訊需要哪些任務契約？
+        path: knowledge/d3/3-6/04.md
+      - id: ccar-p-3-6-05
+        question: 平台進入點與模型交付路徑如何影響整合設計？
+        path: knowledge/d3/3-6/05.md
+      - id: ccar-p-3-6-06
+        question: MCP 的協定層與傳輸層應如何分開選擇？
+        path: knowledge/d3/3-6/06.md
+    - id: ccar-p-3-6-b
+      kind: topic
+      title: 概念群 B：控制大型能力集
+      children:
+      - id: ccar-p-3-6-07
+        question: 何時應採用漸進式能力探索？
+        path: knowledge/d3/3-6/07.md
+      - id: ccar-p-3-6-08
+        question: 何時適合透過 MCP 提供受控的程式碼執行能力？
+        path: knowledge/d3/3-6/08.md
+  - id: ccar-p-3-7
+    kind: objective
+    title: 能力發現與安全執行
+    objective: '3.7'
+    children:
+    - id: ccar-p-3-7-a
+      kind: topic
+      title: 概念群 A：發現與比較能力
+      children:
+      - id: ccar-p-3-7-01
+        question: 如何比較 API、MCP、CLI 與代理協定的傳輸特性？
+        path: knowledge/d3/3-7/01.md
+      - id: ccar-p-3-7-02
+        question: 大型工具目錄如何設計能力發現流程？
+        path: knowledge/d3/3-7/02.md
+      - id: ccar-p-3-7-03
+        question: 如何評估能力探索的上下文與延遲代價？
+        path: knowledge/d3/3-7/03.md
+    - id: ccar-p-3-7-b
+      kind: topic
+      title: 概念群 B：建立安全執行邊界
+      children:
+      - id: ccar-p-3-7-04
+        question: 如何為非互動 CLI 設計安全的執行邊界？
+        path: knowledge/d3/3-7/04.md
+      - id: ccar-p-3-7-05
+        question: 代理間委派如何處理逾時與重試？
+        path: knowledge/d3/3-7/05.md
+- id: ccar-p-d4
+  kind: exam_domain
+  title: 評估、測試與最佳化
+  children:
+  - id: ccar-p-4-1
+    kind: objective
+    title: 發布前品質與風險評估
+    objective: '4.1'
+    children:
+    - id: ccar-p-4-1-a
+      kind: topic
+      title: 概念群 A：從模糊期待建立成功指標
+      children:
+      - id: ccar-p-4-1-01
+        question: 為什麼「做好這項任務」不是可用的評估目標？
+        path: knowledge/d4/4-1/01.md
+      - id: ccar-p-4-1-02
+        question: SMART 成功指標需要通過哪些檢查？
+        path: knowledge/d4/4-1/02.md
+      - id: ccar-p-4-1-03
+        question: 生產前評估應衡量哪些品質與風險指標？
+        path: knowledge/d4/4-1/03.md
+      - id: ccar-p-4-1-04
+        question: 品質、系統與業務指標如何共同描述成功？
+        path: knowledge/d4/4-1/04.md
+    - id: ccar-p-4-1-b
+      kind: topic
+      title: 概念群 B：定義發布標準
+      children:
+      - id: ccar-p-4-1-05
+        question: 如何定義評估的通過門檻與護欄？
+        path: knowledge/d4/4-1/05.md
+      - id: ccar-p-4-1-06
+        question: 何時需要在發布前做回歸評估？
+        path: knowledge/d4/4-1/06.md
+      - id: ccar-p-4-1-07
+        question: 如何判定評估結果足以阻擋發布？
+        path: knowledge/d4/4-1/07.md
+  - id: ccar-p-4-2
+    kind: objective
+    title: 評估資料集與評分規準
+    objective: '4.2'
+    children:
+    - id: ccar-p-4-2-a
+      kind: topic
+      title: 概念群 A：建立可信資料集
+      children:
+      - id: ccar-p-4-2-01
+        question: 代表性評估資料集應包含哪些案例？
+        path: knowledge/d4/4-2/01.md
+      - id: ccar-p-4-2-02
+        question: 如何避免提示詞範例污染保留評估集？
+        path: knowledge/d4/4-2/02.md
+    - id: ccar-p-4-2-b
+      kind: topic
+      title: 概念群 B：建立一致評分
+      children:
+      - id: ccar-p-4-2-03
+        question: 評分規準如何提高人工判斷的一致性？
+        path: knowledge/d4/4-2/03.md
+      - id: ccar-p-4-2-04
+        question: 何時應使用程式評分器、LLM 評分器或人工審查？
+        path: knowledge/d4/4-2/04.md
+      - id: ccar-p-4-2-05
+        question: 流程檢查與最終結果檢查各能發現什麼問題？
+        path: knowledge/d4/4-2/05.md
+  - id: ccar-p-4-3
+    kind: objective
+    title: 分階段發布與線上實驗
+    objective: '4.3'
+    children:
+    - id: ccar-p-4-3-a
+      kind: topic
+      title: 概念群 A：降低發布風險
+      children:
+      - id: ccar-p-4-3-01
+        question: 安全發布的分階段實驗流程是什麼？
+        path: knowledge/d4/4-3/01.md
+      - id: ccar-p-4-3-02
+        question: 影子流量在發布前驗證什麼？
+        path: knowledge/d4/4-3/02.md
+      - id: ccar-p-4-3-03
+        question: 小流量發布需要哪些中止與回復條件？
+        path: knowledge/d4/4-3/03.md
+    - id: ccar-p-4-3-b
+      kind: topic
+      title: 概念群 B：驗證實際改善
+      children:
+      - id: ccar-p-4-3-04
+        question: 如何以 A/B 測試驗證迭代是否改善？
+        path: knowledge/d4/4-3/04.md
+  - id: ccar-p-4-4
+    kind: objective
+    title: 失敗分析與回歸案例
+    objective: '4.4'
+    children:
+    - id: ccar-p-4-4-a
+      kind: topic
+      title: 概念群 A：切分失敗
+      children:
+      - id: ccar-p-4-4-01
+        question: 如何依失敗類型切分評估結果？
+        path: knowledge/d4/4-4/01.md
+      - id: ccar-p-4-4-02
+        question: 如何區分模型、檢索與工具造成的失敗？
+        path: knowledge/d4/4-4/02.md
+      - id: ccar-p-4-4-03
+        question: 面對幻覺時，如何先確認是知識、檢索、提示還是模型問題？
+        path: knowledge/d4/4-4/03.md
+      - id: ccar-p-4-4-04
+        question: 長尾錯誤為何不能被平均指標掩蓋？
+        path: knowledge/d4/4-4/04.md
+    - id: ccar-p-4-4-b
+      kind: topic
+      title: 概念群 B：把事件變成資產
+      children:
+      - id: ccar-p-4-4-05
+        question: 歷史正式環境事件如何成為回歸案例？
+        path: knowledge/d4/4-4/05.md
+  - id: ccar-p-4-5
+    kind: objective
+    title: 品質、延遲與成本最佳化
+    objective: '4.5'
+    children:
+    - id: ccar-p-4-5-a
+      kind: topic
+      title: 概念群 A：定位並降低延遲
+      children:
+      - id: ccar-p-4-5-01
+        question: AI 系統的延遲通常來自哪些模型、檢索、工具與排隊階段？
+        path: knowledge/d4/4-5/01.md
+      - id: ccar-p-4-5-02
+        question: 應以什麼順序降低延遲，避免先犧牲品質？
+        path: knowledge/d4/4-5/02.md
+    - id: ccar-p-4-5-b
+      kind: topic
+      title: 概念群 B：利用快取與批次經濟
+      children:
+      - id: ccar-p-4-5-03
+        question: 快取與批次如何改變成本、延遲與新鮮度？
+        path: knowledge/d4/4-5/03.md
+    - id: ccar-p-4-5-c
+      kind: topic
+      title: 概念群 C：做多目標取捨
+      children:
+      - id: ccar-p-4-5-04
+        question: 如何在品質、延遲與成本間做最佳化？
+        path: knowledge/d4/4-5/04.md
+  - id: ccar-p-4-6
+    kind: objective
+    title: 正式環境監控與調查
+    objective: '4.6'
+    children:
+    - id: ccar-p-4-6-a
+      kind: topic
+      title: 概念群 A：蒐集正式環境訊號
+      children:
+      - id: ccar-p-4-6-01
+        question: 正式環境監控應蒐集哪些訊號？
+        path: knowledge/d4/4-6/01.md
+      - id: ccar-p-4-6-02
+        question: 品質、系統健康與業務影響三類正式環境指標如何分工？
+        path: knowledge/d4/4-6/02.md
+      - id: ccar-p-4-6-03
+        question: 生產追蹤紀錄應保留哪些關聯欄位？
+        path: knowledge/d4/4-6/03.md
+    - id: ccar-p-4-6-b
+      kind: topic
+      title: 概念群 B：串連事件調查
+      children:
+      - id: ccar-p-4-6-04
+        question: 如何用請求識別碼串連事件調查？
+        path: knowledge/d4/4-6/04.md
+- id: ccar-p-d5
+  kind: exam_domain
+  title: 治理、安全與風險管理
+  children:
+  - id: ccar-p-5-1
+    kind: objective
+    title: AI 應用防護控制
+    objective: '5.1'
+    children:
+    - id: ccar-p-5-1-a
+      kind: topic
+      title: 概念群 A：建立縱深防禦模型
+      children:
+      - id: ccar-p-5-1-01
+        question: 為什麼單一護欄無法保護完整 AI 應用？
+        path: knowledge/d5/5-1/01.md
+      - id: ccar-p-5-1-02
+        question: 機率性防護與決定性控制如何分工？
+        path: knowledge/d5/5-1/02.md
+      - id: ccar-p-5-1-03
+        question: 憲法式分類器適合放在防護流程的哪個位置？
+        path: knowledge/d5/5-1/03.md
+      - id: ccar-p-5-1-04
+        question: 平台、應用程式、模型與使用者如何分擔安全責任？
+        path: knowledge/d5/5-1/04.md
+    - id: ccar-p-5-1-b
+      kind: topic
+      title: 概念群 B：保護模型前後資料
+      children:
+      - id: ccar-p-5-1-05
+        question: 輸入篩檢應阻擋哪些風險？
+        path: knowledge/d5/5-1/05.md
+      - id: ccar-p-5-1-06
+        question: 如何強化上下文組裝？
+        path: knowledge/d5/5-1/06.md
+      - id: ccar-p-5-1-07
+        question: 輸出篩檢應檢查什麼？
+        path: knowledge/d5/5-1/07.md
+      - id: ccar-p-5-1-08
+        question: 為什麼提示注入也是資料與權限治理問題？
+        path: knowledge/d5/5-1/08.md
+    - id: ccar-p-5-1-c
+      kind: topic
+      title: 概念群 C：保護外部動作
+      children:
+      - id: ccar-p-5-1-09
+        question: 工具呼叫授權應在哪裡執行？
+        path: knowledge/d5/5-1/09.md
+      - id: ccar-p-5-1-10
+        question: 為何高風險動作需要執行後驗證？
+        path: knowledge/d5/5-1/10.md
+    - id: ccar-p-5-1-d
+      kind: topic
+      title: 概念群 D：讓防護持續有效
+      children:
+      - id: ccar-p-5-1-11
+        question: 安全保證如何從設計、測試、發布延伸到正式環境監控？
+        path: knowledge/d5/5-1/11.md
+  - id: ccar-p-5-2
+    kind: objective
+    title: 威脅建模與失敗模式
+    objective: '5.2'
+    children:
+    - id: ccar-p-5-2-a
+      kind: topic
+      title: 概念群 A：建立威脅模型
+      children:
+      - id: ccar-p-5-2-01
+        question: AI 系統需要保護哪些資產？
+        path: knowledge/d5/5-2/01.md
+      - id: ccar-p-5-2-02
+        question: 如何辨認威脅行為者與進入點？
+        path: knowledge/d5/5-2/02.md
+    - id: ccar-p-5-2-b
+      kind: topic
+      title: 概念群 B：列出失敗模式
+      children:
+      - id: ccar-p-5-2-03
+        question: 幻覺、提示注入、資料洩漏與工具誤用四類核心失敗有何差異？
+        path: knowledge/d5/5-2/03.md
+      - id: ccar-p-5-2-04
+        question: 顯性失敗與無聲失敗為何需要不同偵測方式？
+        path: knowledge/d5/5-2/04.md
+      - id: ccar-p-5-2-05
+        question: 代理式系統中的錯誤如何跨步驟複合？
+        path: knowledge/d5/5-2/05.md
+      - id: ccar-p-5-2-06
+        question: 模型的非決定性、知識限制與流暢表達如何改變風險判斷？
+        path: knowledge/d5/5-2/06.md
+  - id: ccar-p-5-3
+    kind: objective
+    title: 人工審查與責任歸屬
+    objective: '5.3'
+    children:
+    - id: ccar-p-5-3-a
+      kind: topic
+      title: 概念群 A：設計審查流程
+      children:
+      - id: ccar-p-5-3-01
+        question: 人工審查應放在哪些決策位置？
+        path: knowledge/d5/5-3/01.md
+      - id: ccar-p-5-3-02
+        question: 哪些風險與信心維度應影響審查路由？
+        path: knowledge/d5/5-3/02.md
+      - id: ccar-p-5-3-03
+        question: 阻擋式審查與抽樣式審查如何選擇？
+        path: knowledge/d5/5-3/03.md
+    - id: ccar-p-5-3-b
+      kind: topic
+      title: 概念群 B：留下責任鏈
+      children:
+      - id: ccar-p-5-3-04
+        question: 如何定義人工與系統的責任歸屬？
+        path: knowledge/d5/5-3/04.md
+      - id: ccar-p-5-3-05
+        question: 如何避免人工審查退化成橡皮圖章？
+        path: knowledge/d5/5-3/05.md
+  - id: ccar-p-5-4
+    kind: objective
+    title: 合規要求與技術控制
+    objective: '5.4'
+    children:
+    - id: ccar-p-5-4-a
+      kind: topic
+      title: 概念群 A：判斷適用邊界
+      children:
+      - id: ccar-p-5-4-01
+        question: 如何判斷 GDPR、HIPAA 與 FedRAMP 是否適用？
+        path: knowledge/d5/5-4/01.md
+      - id: ccar-p-5-4-02
+        question: 為什麼法規角色必須依實際功能與資料流判定，而不能只看合約標籤？
+        path: knowledge/d5/5-4/02.md
+      - id: ccar-p-5-4-03
+        question: 交付路徑與資料處理位置如何改變合規邊界？
+        path: knowledge/d5/5-4/03.md
+    - id: ccar-p-5-4-b
+      kind: topic
+      title: 概念群 B：管理資料生命週期
+      children:
+      - id: ccar-p-5-4-04
+        question: 如何落實資料最小化、保留期限與跨境傳輸控制？
+        path: knowledge/d5/5-4/04.md
+      - id: ccar-p-5-4-05
+        question: 為什麼 ZDR 或合規標章不能取代完整邊界判斷？
+        path: knowledge/d5/5-4/05.md
+    - id: ccar-p-5-4-c
+      kind: topic
+      title: 概念群 C：從要求走到證據
+      children:
+      - id: ccar-p-5-4-06
+        question: 如何將合規要求對應到技術控制？
+        path: knowledge/d5/5-4/06.md
+  - id: ccar-p-5-5
+    kind: objective
+    title: 公平性、回饋與透明度
+    objective: '5.5'
+    children:
+    - id: ccar-p-5-5-a
+      kind: topic
+      title: 概念群 A：找到差異來源
+      children:
+      - id: ccar-p-5-5-01
+        question: 如何找出可能產生群體差異的決策節點？
+        path: knowledge/d5/5-5/01.md
+      - id: ccar-p-5-5-02
+        question: NIST AI RMF 的 Govern、Map、Measure、Manage 如何支援公平性治理？
+        path: knowledge/d5/5-5/02.md
+      - id: ccar-p-5-5-03
+        question: 為何公平性不能用一個通用數字表示？
+        path: knowledge/d5/5-5/03.md
+    - id: ccar-p-5-5-b
+      kind: topic
+      title: 概念群 B：管理長期影響
+      children:
+      - id: ccar-p-5-5-04
+        question: 回饋迴圈如何放大既有差異？
+        path: knowledge/d5/5-5/04.md
+      - id: ccar-p-5-5-05
+        question: 透明度與可解釋性應如何呈現？
+        path: knowledge/d5/5-5/05.md
+- id: ccar-p-d6
+  kind: exam_domain
+  title: 利害關係人溝通與生命週期管理
+  children:
+  - id: ccar-p-6-1
+    kind: objective
+    title: 利害關係人需求探索
+    objective: '6.1'
+    children:
+    - id: ccar-p-6-1-a
+      kind: topic
+      title: 概念群 A：分開探索與設計
+      children:
+      - id: ccar-p-6-1-01
+        question: 為什麼需求探索與方案設計不應同時進行？
+        path: knowledge/d6/6-1/01.md
+      - id: ccar-p-6-1-02
+        question: 探索應使用哪些訪談模式？
+        path: knowledge/d6/6-1/02.md
+    - id: ccar-p-6-1-b
+      kind: topic
+      title: 概念群 B：理解現況與目標
+      children:
+      - id: ccar-p-6-1-03
+        question: 如何定義可量測的業務成果？
+        path: knowledge/d6/6-1/03.md
+      - id: ccar-p-6-1-04
+        question: 如何從利害關係人訪談還原現行工作流程？
+        path: knowledge/d6/6-1/04.md
+      - id: ccar-p-6-1-05
+        question: 功能、品質屬性與限制三類需求如何分開記錄？
+        path: knowledge/d6/6-1/05.md
+    - id: ccar-p-6-1-c
+      kind: topic
+      title: 概念群 C：揭露決策邊界
+      children:
+      - id: ccar-p-6-1-06
+        question: 如何記錄風險與限制？
+        path: knowledge/d6/6-1/06.md
+      - id: ccar-p-6-1-07
+        question: 如何管理假設與未知事項？
+        path: knowledge/d6/6-1/07.md
+      - id: ccar-p-6-1-08
+        question: 如何處理互相衝突的利害關係人需求？
+        path: knowledge/d6/6-1/08.md
+    - id: ccar-p-6-1-d
+      kind: topic
+      title: 概念群 D：交付可追蹤需求
+      children:
+      - id: ccar-p-6-1-09
+        question: 探索結果如何追蹤到後續架構決策與驗收標準？
+        path: knowledge/d6/6-1/09.md
+  - id: ccar-p-6-2
+    kind: objective
+    title: 架構選項與價值溝通
+    objective: '6.2'
+    children:
+    - id: ccar-p-6-2-a
+      kind: topic
+      title: 概念群 A：比較多個方案
+      children:
+      - id: ccar-p-6-2-01
+        question: 為何不能只展示推薦方案？
+        path: knowledge/d6/6-2/01.md
+      - id: ccar-p-6-2-02
+        question: 如何用品質屬性與情境比較架構取捨？
+        path: knowledge/d6/6-2/02.md
+      - id: ccar-p-6-2-03
+        question: 如何評估架構決策的可逆性？
+        path: knowledge/d6/6-2/03.md
+    - id: ccar-p-6-2-b
+      kind: topic
+      title: 概念群 B：轉譯技術價值
+      children:
+      - id: ccar-p-6-2-04
+        question: 如何把技術指標轉譯成業務影響？
+        path: knowledge/d6/6-2/04.md
+      - id: ccar-p-6-2-05
+        question: 如何向高階主管說明選項、取捨與不採用其他方案的理由？
+        path: knowledge/d6/6-2/05.md
+    - id: ccar-p-6-2-c
+      kind: topic
+      title: 概念群 C：把服務目標變成發布關卡
+      children:
+      - id: ccar-p-6-2-06
+        question: SLI、SLO、SLA 與錯誤預算如何影響發布決策？
+        path: knowledge/d6/6-2/06.md
+      - id: ccar-p-6-2-07
+        question: 利害關係人回饋如何回到架構取捨？
+        path: knowledge/d6/6-2/07.md
+  - id: ccar-p-6-3
+    kind: objective
+    title: 生命週期指標與持續改進
+    objective: '6.3'
+    children:
+    - id: ccar-p-6-3-a
+      kind: topic
+      title: 概念群 A：管理生命週期
+      children:
+      - id: ccar-p-6-3-01
+        question: AI 系統生命週期應經過哪些階段？
+        path: knowledge/d6/6-3/01.md
+      - id: ccar-p-6-3-02
+        question: 哪些回饋來源應進入持續改進流程？
+        path: knowledge/d6/6-3/02.md
+      - id: ccar-p-6-3-03
+        question: 哪些事件應觸發正式審查？
+        path: knowledge/d6/6-3/03.md
+      - id: ccar-p-6-3-04
+        question: 何時應迭代、重新設計架構或退役？
+        path: knowledge/d6/6-3/04.md
+    - id: ccar-p-6-3-b
+      kind: topic
+      title: 概念群 B：建立服務與 AI 指標
+      children:
+      - id: ccar-p-6-3-05
+        question: SLI、SLO 與 SLA 如何分工？
+        path: knowledge/d6/6-3/05.md
+      - id: ccar-p-6-3-06
+        question: AI 系統需要哪些專屬指標？
+        path: knowledge/d6/6-3/06.md
+      - id: ccar-p-6-3-07
+        question: 如何設定合理的使用者與利害關係人期望？
+        path: knowledge/d6/6-3/07.md
+  - id: ccar-p-6-4
+    kind: objective
+    title: 交接、圖表與營運準備
+    objective: '6.4'
+    children:
+    - id: ccar-p-6-4-a
+      kind: topic
+      title: 概念群 A：準備交接產物
+      children:
+      - id: ccar-p-6-4-01
+        question: 最低交接產物應包含什麼？
+        path: knowledge/d6/6-4/01.md
+      - id: ccar-p-6-4-02
+        question: 架構與流程圖表應回答哪些問題？
+        path: knowledge/d6/6-4/02.md
+    - id: ccar-p-6-4-b
+      kind: topic
+      title: 概念群 B：確認接手能力
+      children:
+      - id: ccar-p-6-4-03
+        question: 如何進行可驗證的知識移轉？
+        path: knowledge/d6/6-4/03.md
+      - id: ccar-p-6-4-04
+        question: 交接的結束條件是什麼？
+        path: knowledge/d6/6-4/04.md
+  - id: ccar-p-6-5
+    kind: objective
+    title: 提案與可重用資產
+    objective: '6.5'
+    children:
+    - id: ccar-p-6-5-a
+      kind: topic
+      title: 概念群 A：形成可決策提案
+      children:
+      - id: ccar-p-6-5-01
+        question: 完整提案應包含什麼？
+        path: knowledge/d6/6-5/01.md
+      - id: ccar-p-6-5-02
+        question: 如何用情境示範、多平台選項與技術異議回應提高提案可信度？
+        path: knowledge/d6/6-5/02.md
+    - id: ccar-p-6-5-b
+      kind: topic
+      title: 概念群 B：沉澱可重用智慧財產
+      children:
+      - id: ccar-p-6-5-03
+        question: 哪些合作夥伴智慧財產可以安全重用？
+        path: knowledge/d6/6-5/03.md
+- id: ccar-p-d7
+  kind: exam_domain
+  title: 開發者生產力與營運賦能
+  children:
+  - id: ccar-p-7-1
+    kind: objective
+    title: 團隊治理與受控採用
+    objective: '7.1'
+    children:
+    - id: ccar-p-7-1-a
+      kind: topic
+      title: 概念群 A：建立部署與控制邊界
+      children:
+      - id: ccar-p-7-1-01
+        question: 如何先決定部署邊界？
+        path: knowledge/d7/7-1/01.md
+      - id: ccar-p-7-1-02
+        question: 設定層級與責任如何分配？
+        path: knowledge/d7/7-1/02.md
+      - id: ccar-p-7-1-03
+        question: 團隊設定的優先順序鏈如何運作？
+        path: knowledge/d7/7-1/03.md
+      - id: ccar-p-7-1-04
+        question: 受管理設定適合控制什麼？
+        path: knowledge/d7/7-1/04.md
+      - id: ccar-p-7-1-05
+        question: 為何權限與沙箱是不同控制？
+        path: knowledge/d7/7-1/05.md
+      - id: ccar-p-7-1-06
+        question: 團隊採用前應建立哪些資料、權限與審查安全預設？
+        path: knowledge/d7/7-1/06.md
+      - id: ccar-p-7-1-07
+        question: 哪些團隊規則可用文件引導，哪些必須以受管理設定強制？
+        path: knowledge/d7/7-1/07.md
+    - id: ccar-p-7-1-b
+      kind: topic
+      title: 概念群 B：治理共用能力
+      children:
+      - id: ccar-p-7-1-08
+        question: 共用知識、Skills、外掛與 MCP 如何分工？
+        path: knowledge/d7/7-1/08.md
+      - id: ccar-p-7-1-09
+        question: MCP 與 Skill 的發布治理應包含什麼？
+        path: knowledge/d7/7-1/09.md
+    - id: ccar-p-7-1-c
+      kind: topic
+      title: 概念群 C：管理推行
+      children:
+      - id: ccar-p-7-1-10
+        question: 如何控制團隊使用支出？
+        path: knowledge/d7/7-1/10.md
+      - id: ccar-p-7-1-11
+        question: 如何以試點、護欄、量測與逐步擴張推行團隊採用？
+        path: knowledge/d7/7-1/11.md
+      - id: ccar-p-7-1-12
+        question: 企業部署、憑證管理與模型固定策略如何配合推行階段？
+        path: knowledge/d7/7-1/12.md
+  - id: ccar-p-7-2
+    kind: objective
+    title: SDLC 整合與開發者採用
+    objective: '7.2'
+    children:
+    - id: ccar-p-7-2-a
+      kind: topic
+      title: 概念群 A：建立開發循環
+      children:
+      - id: ccar-p-7-2-01
+        question: 如何把 Claude 放進既有 SDLC？
+        path: knowledge/d7/7-2/01.md
+      - id: ccar-p-7-2-02
+        question: 如何切割適合交給 Claude 的開發任務？
+        path: knowledge/d7/7-2/02.md
+    - id: ccar-p-7-2-b
+      kind: topic
+      title: 概念群 B：維持工程品質
+      children:
+      - id: ccar-p-7-2-03
+        question: 如何建立審查紀律？
+        path: knowledge/d7/7-2/03.md
+      - id: ccar-p-7-2-04
+        question: 多階段審查如何運作？
+        path: knowledge/d7/7-2/04.md
+      - id: ccar-p-7-2-05
+        question: CI 與自動化應承擔哪些驗證？
+        path: knowledge/d7/7-2/05.md
+    - id: ccar-p-7-2-c
+      kind: topic
+      title: 概念群 C：衡量並擴大採用
+      children:
+      - id: ccar-p-7-2-06
+        question: 為何生產力不能只用速度衡量？
+        path: knowledge/d7/7-2/06.md
+      - id: ccar-p-7-2-07
+        question: 如何設計訓練與採用計畫？
+        path: knowledge/d7/7-2/07.md
+  - id: ccar-p-7-3
+    kind: objective
+    title: 營運支援與自給能力
+    objective: '7.3'
+    children:
+    - id: ccar-p-7-3-a
+      kind: topic
+      title: 概念群 A：建立診斷路徑
+      children:
+      - id: ccar-p-7-3-01
+        question: 如何從使用者症狀定位失敗層級？
+        path: knowledge/d7/7-3/01.md
+      - id: ccar-p-7-3-02
+        question: 如何從提示、模型、檢索、工具與權限層追查根因？
+        path: knowledge/d7/7-3/02.md
+      - id: ccar-p-7-3-03
+        question: 營運可觀測性應提供什麼？
+        path: knowledge/d7/7-3/03.md
+    - id: ccar-p-7-3-b
+      kind: topic
+      title: 概念群 B：完成能力移轉
+      children:
+      - id: ccar-p-7-3-04
+        question: 操作手冊最低應包含什麼？
+        path: knowledge/d7/7-3/04.md
+      - id: ccar-p-7-3-05
+        question: 如何建立營運團隊的自給自足能力？
+        path: knowledge/d7/7-3/05.md

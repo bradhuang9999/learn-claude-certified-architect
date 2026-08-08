@@ -9,6 +9,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import yaml
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -29,8 +31,15 @@ def validate_source() -> list[str]:
     try:
         index = json.loads((ROOT / "docs" / "zh-Hant" / "curriculum.json").read_text(encoding="utf-8"))
         ids = {item.get("id") for item in index.get("domains", [])}
-        if ids != {"claude-basic", "ccar-f", "ccar-p"}:
-            errors.append(f"published domain ids must be Basic, CCAR-F and CCAR-P; found {sorted(ids)}")
+        manifest = yaml.safe_load((ROOT / "docs" / "zh-Hant" / "curriculum.yml").read_text(encoding="utf-8"))
+        expected = set()
+        for item in manifest.get("domains", []):
+            catalog_path = ROOT / "docs" / "zh-Hant" / item["path"]
+            catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8"))
+            if catalog.get("status") == "published":
+                expected.add(item["id"])
+        if ids != expected:
+            errors.append(f"published domain ids must match curriculum manifest; found {sorted(ids)}, expected {sorted(expected)}")
     except (OSError, json.JSONDecodeError) as error:
         errors.append(f"invalid curriculum.json: {error}")
     app = (ROOT / "assets" / "app.js").read_text(encoding="utf-8") if (ROOT / "assets" / "app.js").is_file() else ""

@@ -47,5 +47,6 @@
 - 請勿讓 CCAO-F、CCDV-F 的 planned domain 顯示為已發布。
 - objective coverage 仍不代表 exam readiness；尚未完成 CCAR-F hands-on、CCAR-P 端到端練習和情境評量。
 - 下一項功能是 `exam-f-hands-on`；依既有使用者決策，開始前仍須確認實作環境成本。
-- 重建期間使用者選擇暫不支援網站：Basic、CCAR-P、Glossary 與完整 manifest 尚未重建，故
-  `validate_site.py`／`./init.sh` 會暫時失敗；不得把這個中間狀態當成完成。下一步是以相同流程重建 CCAR-P。
+- CCAR-P 已依故事樹與 `ref/docs-ori/CCAR-P/` 重建為 218 題、7 domains、37 objectives；目前 manifest 發布
+  CCAR-F 187 題與 CCAR-P 218 題，共 405 題。Basic 仍依使用者決策暫不重建。
+- 新術語表已恢復，`validate_site.py` 改為從 manifest 導出已發布 domain；compiler、網站驗證、發布包與 init 已通過。

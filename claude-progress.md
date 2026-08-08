@@ -147,3 +147,10 @@
 - 新 `docs/zh-Hant/ccar-f/` 有 187 個知識點、5 個 exam domains、30 個 objectives 與概念群節點；草稿曾抓到 Domain 2 的重複題與 Domain 4 的泛用答案，均在暫存區退回修正後才採用。
 - 已建立 CCAR-F 新版逐點品質 audit 與初學者順序走讀；`python3 scripts/build_curriculum.py` 與 `--check` 在單一已發布 CCAR-F manifest 下通過。
 - 重建期間依使用者決策不支援網站：Basic、CCAR-P、Glossary 與完整 manifest 尚未建立，故 `validate_site.py`／`init.sh` 預期暫時失敗；不得將此狀態標為完成。
+
+## 工作階段 015：重建 CCAR-P 並恢復雙 domain 網站契約
+
+- 三位 `gpt-5.6-luna` 起草者依 `curriculum-blueprints/zh-Hant/ccar-p.md` 與 `ref/docs-ori/CCAR-P/` 撰寫 218 個暫存草稿；主審全量確認 7 domains／37 objectives、H1 順序、100 字下限，以及題目／答案完全重複均為零。
+- 產生新的 `docs/zh-Hant/ccar-p/`、逐點品質 audit 與初學者走讀；現有繁中 manifest 發布 CCAR-F 187 題與 CCAR-P 218 題，共 405 題。
+- 建立新的繁中術語表，並將網站驗證改為依 manifest 中實際 published domain 驗證，避免把已移除的 Basic 寫死成必要項目。
+- `build_curriculum.py`、`--check`、`validate_site.py`、`node --check assets/app.js`、`./init.sh`、`package_site.py`、dist 驗證與 `git diff --check` 通過。Shell 無法連上使用者宣稱已開啟的 8000 服務，未將此當作內容或發布驗證失敗。

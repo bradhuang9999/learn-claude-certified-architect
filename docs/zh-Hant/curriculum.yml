@@ -3,3 +3,5 @@ default_locale: zh-Hant
 domains:
   - id: ccar-f
     path: ccar-f/domain.yml
+  - id: ccar-p
+    path: ccar-p/domain.yml
