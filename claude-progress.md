@@ -95,7 +95,9 @@
   `validate_site.py`、`node --check assets/app.js`、`package_site.py`、dist 驗證、`./init.sh`
   與 `git diff --check` 通過。
 - 工作階段 011：網站 objective 標籤改為直接顯示繁中學習主題，不再以「學習目標 1.1」等
-  編號覆蓋目錄語意；`node --check assets/app.js`、網站驗證、compiler 與 diff 檢查通過。
+  編號覆蓋目錄語意。答案的複製深連結改為右上角圖示；文字大小改為四個直接選取的
+  `A` 控制（90%、100%、112%、125%）。`node --check assets/app.js`、網站驗證、compiler、
+  發布包、localhost 靜態服務與 diff 檢查通過。
 
 ## 已知限制與下一步
 

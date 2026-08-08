@@ -19,16 +19,16 @@
       "id": "multi-domain-home-and-reading-controls",
       "priority": 1,
       "status": "passing",
-      "description": "將首頁重設為可擴充多領域的 domain 入口，恢復字體大小控制並修正 CCAR-P 的繁中顯示。",
+      "description": "將首頁重設為可擴充多領域的 domain 入口，提供直接字級選取並修正 CCAR-P 的繁中顯示。",
       "acceptance": [
         "首頁不顯示全域知識點統計或限定 Claude 的範圍文案，且卡片能隨 domain 增加自適應排列",
-        "使用者可調整字體大小，重新載入後仍保留設定",
+        "使用者可用四個不同大小的 A 直接選取字級，重新載入後仍保留設定",
         "CCAR-P 的 domain 與 objective 主題以繁體中文顯示"
       ],
       "evidence": [
         "2026-08-08：首頁改為通用 domain 入口，移除全域知識點統計與 Claude 專屬範圍說明；卡片改為 auto-fit grid。",
-        "2026-08-08：以 `knowledgeDomainCurriculumV1` 保存三段式字體大小，並從舊 Claude key 自動讀取既有進度。",
-        "2026-08-08：Playwright 實測桌面三欄、390px 手機單欄無水平溢位、字體大小重新載入後保留、CCAR-P 繁中 domain 與 objective 主題；compiler、網站驗證與 JavaScript 檢查通過。"
+        "2026-08-08：以 `knowledgeDomainCurriculumV1` 保存四段式字體大小（90%、100%、112%、125%），並從舊 Claude key 自動讀取既有進度。",
+        "2026-08-08：本機預覽確認四個 A 的實際字級為 11、13、15、17px，並可直接選取；問題連結改為答案右上角的複製圖示。compiler、網站驗證、發布包與 JavaScript 檢查通過。"
       ]
     },
     {

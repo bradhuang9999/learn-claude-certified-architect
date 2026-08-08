@@ -18,13 +18,16 @@
   function loadState() {
     try {
       const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY) || "{}");
-      const fontScale = [0.9, 1, 1.12].includes(value.fontScale) ? value.fontScale : 1;
+      const fontScale = [0.9, 1, 1.12, 1.25].includes(value.fontScale) ? value.fontScale : 1;
       return { mastered: Array.isArray(value.mastered) ? value.mastered : [], fontScale };
     } catch { return { mastered: [], fontScale: 1 }; }
   }
 
   function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(app.state)); }
-  function applyFontScale() { document.documentElement.style.setProperty("--font-scale", app.state.fontScale); }
+  function applyFontScale() {
+    document.documentElement.style.setProperty("--font-scale", app.state.fontScale);
+    document.querySelectorAll("[data-font-scale]").forEach((button) => button.setAttribute("aria-pressed", String(Number(button.dataset.fontScale) === app.state.fontScale)));
+  }
   function esc(value = "") { return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;"); }
   function safeHref(value = "") { return /^(javascript|data|vbscript):/i.test(value) ? "#" : value; }
 
@@ -136,7 +139,7 @@
         return;
       }
     }
-    answer.innerHTML = `${renderMarkdown(app.content.get(id))}<div class="answer-actions"><button type="button" class="master-button" data-action="toggle-mastered" data-point-id="${esc(id)}">${app.state.mastered.includes(id) ? "取消已掌握" : "標記為已掌握"}</button><a href="#/domain/${encodeURIComponent(point.domain.id)}?point=${encodeURIComponent(id)}">複製此題連結</a></div>`;
+    answer.innerHTML = `<button type="button" class="copy-link-icon" data-action="copy-point-link" data-point-id="${esc(id)}" aria-label="複製此題連結" title="複製此題連結"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8h8a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3Z"></path><path d="M16 8V6a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7a3 3 0 0 0 2 2.83"></path></svg></button>${renderMarkdown(app.content.get(id))}<div class="answer-actions"><button type="button" class="master-button" data-action="toggle-mastered" data-point-id="${esc(id)}">${app.state.mastered.includes(id) ? "取消已掌握" : "標記為已掌握"}</button></div>`;
     renderDiagrams(answer);
     if (scroll) setTimeout(() => details.scrollIntoView({ block: "start", behavior: "smooth" }), 40);
   }
@@ -226,12 +229,26 @@
     const point = app.points.get(id); renderDomain(point.domain, id); setTimeout(() => openPoint(id, false), 0);
   }
 
-  function cycleFontSize() {
-    const scales = [0.9, 1, 1.12];
-    const next = scales[(scales.indexOf(app.state.fontScale) + 1) % scales.length];
-    app.state.fontScale = next;
+  async function copyPointLink(id) {
+    const point = app.points.get(id);
+    if (!point) return;
+    const url = `${location.origin}${location.pathname}#/domain/${encodeURIComponent(point.domain.id)}?point=${encodeURIComponent(id)}`;
+    try {
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url);
+      else {
+        const input = document.createElement("textarea"); input.value = url; input.style.position = "fixed"; input.style.opacity = "0";
+        document.body.append(input); input.select(); const copied = document.execCommand("copy"); input.remove();
+        if (!copied) throw new Error("copy failed");
+      }
+      toast("已複製此題連結");
+    } catch { toast("無法自動複製，請從網址列複製連結"); }
+  }
+
+  function setFontSize(scale) {
+    if (![0.9, 1, 1.12, 1.25].includes(scale)) return;
+    app.state.fontScale = scale;
     applyFontScale(); saveState();
-    toast(`字體大小：${Math.round(next * 100)}%`);
+    toast(`字體大小：${Math.round(scale * 100)}%`);
   }
 
   function bindEvents() {
@@ -240,9 +257,10 @@
       const action = event.target.closest("[data-action]");
       if (action) {
         if (action.dataset.action === "open-search") openSearch();
-        if (action.dataset.action === "font-size") cycleFontSize();
+        if (action.dataset.action === "set-font-size") setFontSize(Number(action.dataset.fontScale));
         if (action.dataset.action === "close-overlay") closeOverlay();
         if (action.dataset.action === "toggle-mastered") toggleMastered(action.dataset.pointId);
+        if (action.dataset.action === "copy-point-link") copyPointLink(action.dataset.pointId);
         return;
       }
       const details = event.target.closest("details[data-point]");

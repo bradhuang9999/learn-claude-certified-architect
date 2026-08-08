@@ -19,8 +19,9 @@
   domain 的必要持久證據；compiler 會驗證其知識點 ID 完整對映並且每點標記通過。新增或重排
   知識點時，必須同步更新一般品質 audit 與初學者走讀 audit。
 - 首頁是可擴充的 domain 入口，不應重新加入全域題數或 Claude 專屬範圍文案。字體大小以
-  `knowledgeDomainCurriculumV1` 保存；CCAR-P objective 在 UI 顯示 YAML 的繁中學習主題，
-  而非「學習目標 <編號>」。
+  `knowledgeDomainCurriculumV1` 保存，控制為四個直接選取的 A（90%、100%、112%、125%）；
+  CCAR-P objective 在 UI 顯示 YAML 的繁中學習主題，而非「學習目標 <編號>」。答案的深連結
+  使用右上角複製圖示，不顯示突兀的文字連結。
 
 ## 操作命令
 
