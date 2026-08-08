@@ -1,5 +1,5 @@
-# 請求識別碼是什麼？
+# 如何用請求識別碼串連事件調查？
 
-保存 Claude `request-id` 以支援診斷。Claude 平台於 AWS 還可能有 AWS 請求 ID；
-CloudTrail 查詢使用 AWS ID，Anthropic 支援使用 Anthropic ID。關聯層應
-同時保留。
+將應用程式的追蹤 ID、Claude `request-id`、工具呼叫 ID 與後端交易 ID 寫入同一可查詢脈絡。
+告警收到異常時，調查者能以此還原提示詞版本、檢索與副作用，而不必猜測多份日誌是否屬於同一
+請求。識別碼本身也要避免直接暴露個人資料。

@@ -16,6 +16,23 @@
   },
   "features": [
     {
+      "id": "curriculum-quality-remediation",
+      "priority": 1,
+      "status": "passing",
+      "description": "逐一重編並獨立複核已發布的 544 個知識點，消除殘段、跨 objective 重複、扁平樹與技術版本漂移；僅採公開官方文件。",
+      "acceptance": [
+        "每個已出版知識點都有可獨立回答的問題與具定義、條件或風險／例子的回答",
+        "同一題目或回答不跨 objective 重複，且 YAML 樹能表達主題脈絡",
+        "每個 domain 皆有逐點品質稽核紀錄，並通過編譯與網站驗證"
+      ],
+      "evidence": [
+        "2026-08-08：三個獨立審編代理分別完成 Claude Basic（284）、CCAR-F（111）與 CCAR-P（149）的逐點稽核；稽核紀錄位於 docs/zh-Hant/audits/。",
+        "2026-08-08：CCAR-F 保留 30 個 objective，移除 19 個非知識點的導覽、備考與重複 supplemental；CCAR-P 保留 37 個 objective，將 1.5 改為三個多代理實質知識點。",
+        "2026-08-08：build_curriculum.py 新增逐點 audit、100 字正文下限、遺留導航題、題目／回答完全重複與格式錯誤的阻擋檢查。",
+        "2026-08-08：python3 scripts/build_curriculum.py、--check、python3 scripts/validate_site.py、node --check assets/app.js、package_site.py、validate_site.py --dist dist、git diff --check 與 ./init.sh 通過。"
+      ]
+    },
+    {
       "id": "nav-coverage-fragments",
       "priority": 1,
       "area": "website-docs",

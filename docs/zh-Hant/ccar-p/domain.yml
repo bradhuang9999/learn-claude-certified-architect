@@ -47,7 +47,7 @@ tree:
       question: 增強型呼叫是什麼？
       path: knowledge/d1/1-3/ccar-p-1-3-增強型呼叫.md
     - id: ccar-p-1-3-工作流程
-      question: 工作流程是什麼？
+      question: 何時應以預先定義的工作流程編排模型？
       path: knowledge/d1/1-3/ccar-p-1-3-工作流程.md
     - id: ccar-p-1-3-代理
       question: 代理是什麼？
@@ -84,8 +84,14 @@ tree:
     objective: '1.5'
     children:
     - id: ccar-p-1-5-學習成果
-      question: 完成這個主題後應該能做到什麼？
+      question: 何時應把任務拆成多個代理？
       path: knowledge/d1/1-5/ccar-p-1-5-學習成果.md
+    - id: ccar-p-1-5-交接契約
+      question: 多代理交接契約應包含什麼？
+      path: knowledge/d1/1-5/ccar-p-1-5-交接契約.md
+    - id: ccar-p-1-5-委派邊界
+      question: 如何設定代理委派的邊界？
+      path: knowledge/d1/1-5/ccar-p-1-5-委派邊界.md
   - id: ccar-p-1-6
     kind: objective
     title: Objective 1.6
@@ -115,19 +121,19 @@ tree:
     objective: '2.2'
     children:
     - id: ccar-p-2-2-系統提示詞的責任
-      question: 系統提示詞的責任是什麼？
+      question: 系統提示詞應固定哪些行為契約？
       path: knowledge/d2/2-2/ccar-p-2-2-系統提示詞的責任.md
     - id: ccar-p-2-2-零樣本少樣本與推理
-      question: 零樣本、少樣本與推理是什麼？
+      question: 提示詞範本如何區隔指示與不可信資料？
       path: knowledge/d2/2-2/ccar-p-2-2-零樣本少樣本與推理.md
     - id: ccar-p-2-2-上下文預算
-      question: 上下文預算是什麼？
+      question: 系統提示詞不應承擔哪些控制？
       path: knowledge/d2/2-2/ccar-p-2-2-上下文預算.md
     - id: ccar-p-2-2-提示詞快取
-      question: 提示詞快取是什麼？
+      question: 如何為系統提示詞建立可測試的版本？
       path: knowledge/d2/2-2/ccar-p-2-2-提示詞快取.md
     - id: ccar-p-2-2-模組化提示詞與-skills
-      question: 模組化提示詞與 Skills是什麼？
+      question: 系統提示詞失效時該如何診斷？
       path: knowledge/d2/2-2/ccar-p-2-2-模組化提示詞與-skills.md
   - id: ccar-p-2-3
     kind: objective
@@ -135,19 +141,19 @@ tree:
     objective: '2.3'
     children:
     - id: ccar-p-2-3-系統提示詞的責任
-      question: 系統提示詞的責任是什麼？
+      question: 少樣本範例何時比零樣本更合適？
       path: knowledge/d2/2-3/ccar-p-2-3-系統提示詞的責任.md
     - id: ccar-p-2-3-零樣本少樣本與推理
-      question: 零樣本、少樣本與推理是什麼？
+      question: 如何挑選不會誤導模型的少樣本範例？
       path: knowledge/d2/2-3/ccar-p-2-3-零樣本少樣本與推理.md
     - id: ccar-p-2-3-上下文預算
-      question: 上下文預算是什麼？
+      question: 提示鏈如何把複雜工作拆成可驗證步驟？
       path: knowledge/d2/2-3/ccar-p-2-3-上下文預算.md
     - id: ccar-p-2-3-提示詞快取
-      question: 提示詞快取是什麼？
+      question: 結構化輸出如何降低分類與擷取的歧義？
       path: knowledge/d2/2-3/ccar-p-2-3-提示詞快取.md
     - id: ccar-p-2-3-模組化提示詞與-skills
-      question: 模組化提示詞與 Skills是什麼？
+      question: 何時不該要求模型展示冗長推理？
       path: knowledge/d2/2-3/ccar-p-2-3-模組化提示詞與-skills.md
   - id: ccar-p-2-4
     kind: objective
@@ -155,19 +161,19 @@ tree:
     objective: '2.4'
     children:
     - id: ccar-p-2-4-系統提示詞的責任
-      question: 系統提示詞的責任是什麼？
+      question: 如何配置上下文視窗的詞元預算？
       path: knowledge/d2/2-4/ccar-p-2-4-系統提示詞的責任.md
     - id: ccar-p-2-4-零樣本少樣本與推理
-      question: 零樣本、少樣本與推理是什麼？
+      question: 長上下文為何仍可能遺漏關鍵證據？
       path: knowledge/d2/2-4/ccar-p-2-4-零樣本少樣本與推理.md
     - id: ccar-p-2-4-上下文預算
-      question: 上下文預算是什麼？
+      question: 如何將檢索結果壓縮成可用上下文？
       path: knowledge/d2/2-4/ccar-p-2-4-上下文預算.md
     - id: ccar-p-2-4-提示詞快取
-      question: 提示詞快取是什麼？
+      question: 何時應以外部狀態取代對話歷史？
       path: knowledge/d2/2-4/ccar-p-2-4-提示詞快取.md
     - id: ccar-p-2-4-模組化提示詞與-skills
-      question: 模組化提示詞與 Skills是什麼？
+      question: 子代理如何避免重複攜帶全部上下文？
       path: knowledge/d2/2-4/ccar-p-2-4-模組化提示詞與-skills.md
   - id: ccar-p-2-5
     kind: objective
@@ -175,19 +181,19 @@ tree:
     objective: '2.5'
     children:
     - id: ccar-p-2-5-系統提示詞的責任
-      question: 系統提示詞的責任是什麼？
+      question: 提示詞快取適合快取哪些內容？
       path: knowledge/d2/2-5/ccar-p-2-5-系統提示詞的責任.md
     - id: ccar-p-2-5-零樣本少樣本與推理
-      question: 零樣本、少樣本與推理是什麼？
+      question: 提示詞快取不能解決什麼問題？
       path: knowledge/d2/2-5/ccar-p-2-5-零樣本少樣本與推理.md
     - id: ccar-p-2-5-上下文預算
-      question: 上下文預算是什麼？
+      question: 如何把提示詞模組化並治理變更？
       path: knowledge/d2/2-5/ccar-p-2-5-上下文預算.md
     - id: ccar-p-2-5-提示詞快取
-      question: 提示詞快取是什麼？
+      question: Skills 適合承載哪些可重用工作知識？
       path: knowledge/d2/2-5/ccar-p-2-5-提示詞快取.md
     - id: ccar-p-2-5-模組化提示詞與-skills
-      question: 模組化提示詞與 Skills是什麼？
+      question: 如何避免提示詞範本的版本漂移？
       path: knowledge/d2/2-5/ccar-p-2-5-模組化提示詞與-skills.md
 - id: ccar-p-d3
   kind: exam_domain
@@ -199,16 +205,16 @@ tree:
     objective: '3.1'
     children:
     - id: ccar-p-3-1-驗證不等於授權
-      question: 如何驗證不等於授權？
+      question: 工具整合如何避免能力表面膨脹？
       path: knowledge/d3/3-1/ccar-p-3-1-驗證不等於授權.md
     - id: ccar-p-3-1-能力過度擴張
-      question: 能力過度擴張是什麼？
+      question: 如何為單一任務縮小 OAuth 範圍？
       path: knowledge/d3/3-1/ccar-p-3-1-能力過度擴張.md
     - id: ccar-p-3-1-憑證處理
-      question: 憑證處理是什麼？
+      question: 整合憑證為何不應進入模型上下文？
       path: knowledge/d3/3-1/ccar-p-3-1-憑證處理.md
     - id: ccar-p-3-1-多租戶隔離
-      question: 多租戶隔離是什麼？
+      question: 工具與後端 API 的權限邊界如何分層？
       path: knowledge/d3/3-1/ccar-p-3-1-多租戶隔離.md
   - id: ccar-p-3-2
     kind: objective
@@ -216,16 +222,16 @@ tree:
     objective: '3.2'
     children:
     - id: ccar-p-3-2-驗證不等於授權
-      question: 如何驗證不等於授權？
+      question: 身分驗證與授權在工具呼叫中如何分工？
       path: knowledge/d3/3-2/ccar-p-3-2-驗證不等於授權.md
     - id: ccar-p-3-2-能力過度擴張
-      question: 能力過度擴張是什麼？
+      question: 多租戶資料隔離應在哪些層實作？
       path: knowledge/d3/3-2/ccar-p-3-2-能力過度擴張.md
     - id: ccar-p-3-2-憑證處理
-      question: 憑證處理是什麼？
+      question: 如何使用短效憑證與工作負載身分？
       path: knowledge/d3/3-2/ccar-p-3-2-憑證處理.md
     - id: ccar-p-3-2-多租戶隔離
-      question: 多租戶隔離是什麼？
+      question: 如何驗證跨租戶存取控制有效？
       path: knowledge/d3/3-2/ccar-p-3-2-多租戶隔離.md
   - id: ccar-p-3-3
     kind: objective
@@ -247,13 +253,13 @@ tree:
     objective: '3.4'
     children:
     - id: ccar-p-3-4-三種訊號
-      question: 三種訊號是什麼？
+      question: 整合診斷需要哪三類可觀測訊號？
       path: knowledge/d3/3-4/ccar-p-3-4-三種訊號.md
     - id: ccar-p-3-4-追蹤資訊結構描述
-      question: 追蹤資訊結構描述是什麼？
+      question: 跨系統追蹤紀錄應包含哪些欄位？
       path: knowledge/d3/3-4/ccar-p-3-4-追蹤資訊結構描述.md
     - id: ccar-p-3-4-請求識別碼
-      question: 請求識別碼是什麼？
+      question: 如何在整合層傳遞請求識別碼？
       path: knowledge/d3/3-4/ccar-p-3-4-請求識別碼.md
   - id: ccar-p-3-5
     kind: objective
@@ -278,19 +284,19 @@ tree:
     objective: '3.6'
     children:
     - id: ccar-p-3-6-直接使用-apisdk
-      question: 直接使用 API／SDK是什麼？
+      question: 何時選擇 API／SDK 直接整合？
       path: knowledge/d3/3-6/ccar-p-3-6-直接使用-apisdk.md
     - id: ccar-p-3-6-mcp
-      question: MCP是什麼？
+      question: MCP 適合解決哪類工具整合問題？
       path: knowledge/d3/3-6/ccar-p-3-6-mcp.md
     - id: ccar-p-3-6-cli
-      question: CLI是什麼？
+      question: CLI 適合哪類開發者自動化？
       path: knowledge/d3/3-6/ccar-p-3-6-cli.md
     - id: ccar-p-3-6-代理對代理
-      question: 代理對代理是什麼？
+      question: 代理對代理通訊需要哪些任務契約？
       path: knowledge/d3/3-6/ccar-p-3-6-代理對代理.md
     - id: ccar-p-3-6-漸進式能力探索
-      question: 漸進式能力探索是什麼？
+      question: 何時應採用漸進式能力探索？
       path: knowledge/d3/3-6/ccar-p-3-6-漸進式能力探索.md
   - id: ccar-p-3-7
     kind: objective
@@ -298,19 +304,19 @@ tree:
     objective: '3.7'
     children:
     - id: ccar-p-3-7-直接使用-apisdk
-      question: 直接使用 API／SDK是什麼？
+      question: 如何比較 API、MCP、CLI 與代理協定的傳輸特性？
       path: knowledge/d3/3-7/ccar-p-3-7-直接使用-apisdk.md
     - id: ccar-p-3-7-mcp
-      question: MCP是什麼？
+      question: 大型工具目錄如何設計能力發現流程？
       path: knowledge/d3/3-7/ccar-p-3-7-mcp.md
     - id: ccar-p-3-7-cli
-      question: CLI是什麼？
+      question: 如何為非互動 CLI 設計安全的執行邊界？
       path: knowledge/d3/3-7/ccar-p-3-7-cli.md
     - id: ccar-p-3-7-代理對代理
-      question: 代理對代理是什麼？
+      question: 代理間委派如何處理逾時與重試？
       path: knowledge/d3/3-7/ccar-p-3-7-代理對代理.md
     - id: ccar-p-3-7-漸進式能力探索
-      question: 漸進式能力探索是什麼？
+      question: 如何評估能力探索的上下文與延遲代價？
       path: knowledge/d3/3-7/ccar-p-3-7-漸進式能力探索.md
 - id: ccar-p-d4
   kind: exam_domain
@@ -322,16 +328,16 @@ tree:
     objective: '4.1'
     children:
     - id: ccar-p-4-1-離線評估
-      question: 離線評估是什麼？
+      question: 生產前評估應衡量哪些品質與風險指標？
       path: knowledge/d4/4-1/ccar-p-4-1-離線評估.md
     - id: ccar-p-4-1-資料集
-      question: 資料集是什麼？
+      question: 如何定義評估的通過門檻與護欄？
       path: knowledge/d4/4-1/ccar-p-4-1-資料集.md
     - id: ccar-p-4-1-線上實驗
-      question: 線上實驗是什麼？
+      question: 何時需要在發布前做回歸評估？
       path: knowledge/d4/4-1/ccar-p-4-1-線上實驗.md
     - id: ccar-p-4-1-ab-測試
-      question: A/B 測試是什麼？
+      question: 如何判定評估結果足以阻擋發布？
       path: knowledge/d4/4-1/ccar-p-4-1-ab-測試.md
   - id: ccar-p-4-2
     kind: objective
@@ -339,16 +345,16 @@ tree:
     objective: '4.2'
     children:
     - id: ccar-p-4-2-離線評估
-      question: 離線評估是什麼？
+      question: 代表性評估資料集應包含哪些案例？
       path: knowledge/d4/4-2/ccar-p-4-2-離線評估.md
     - id: ccar-p-4-2-資料集
-      question: 資料集是什麼？
+      question: 如何避免提示詞範例污染保留評估集？
       path: knowledge/d4/4-2/ccar-p-4-2-資料集.md
     - id: ccar-p-4-2-線上實驗
-      question: 線上實驗是什麼？
+      question: 評分規準如何提高人工判斷的一致性？
       path: knowledge/d4/4-2/ccar-p-4-2-線上實驗.md
     - id: ccar-p-4-2-ab-測試
-      question: A/B 測試是什麼？
+      question: 何時應使用程式評分器、LLM 評分器或人工審查？
       path: knowledge/d4/4-2/ccar-p-4-2-ab-測試.md
   - id: ccar-p-4-3
     kind: objective
@@ -356,16 +362,16 @@ tree:
     objective: '4.3'
     children:
     - id: ccar-p-4-3-離線評估
-      question: 離線評估是什麼？
+      question: 安全發布的分階段實驗流程是什麼？
       path: knowledge/d4/4-3/ccar-p-4-3-離線評估.md
     - id: ccar-p-4-3-資料集
-      question: 資料集是什麼？
+      question: Shadow traffic 在發布前驗證什麼？
       path: knowledge/d4/4-3/ccar-p-4-3-資料集.md
     - id: ccar-p-4-3-線上實驗
-      question: 線上實驗是什麼？
+      question: Canary 發布需要哪些中止與回復條件？
       path: knowledge/d4/4-3/ccar-p-4-3-線上實驗.md
     - id: ccar-p-4-3-ab-測試
-      question: A/B 測試是什麼？
+      question: 如何以 A/B 測試驗證迭代是否改善？
       path: knowledge/d4/4-3/ccar-p-4-3-ab-測試.md
   - id: ccar-p-4-4
     kind: objective
@@ -373,16 +379,16 @@ tree:
     objective: '4.4'
     children:
     - id: ccar-p-4-4-離線評估
-      question: 離線評估是什麼？
+      question: 如何依失敗類型切分評估結果？
       path: knowledge/d4/4-4/ccar-p-4-4-離線評估.md
     - id: ccar-p-4-4-資料集
-      question: 資料集是什麼？
+      question: 歷史正式環境事件如何成為回歸案例？
       path: knowledge/d4/4-4/ccar-p-4-4-資料集.md
     - id: ccar-p-4-4-線上實驗
-      question: 線上實驗是什麼？
+      question: 如何區分模型、檢索與工具造成的失敗？
       path: knowledge/d4/4-4/ccar-p-4-4-線上實驗.md
     - id: ccar-p-4-4-ab-測試
-      question: A/B 測試是什麼？
+      question: 長尾錯誤為何不能被平均指標掩蓋？
       path: knowledge/d4/4-4/ccar-p-4-4-ab-測試.md
   - id: ccar-p-4-5
     kind: objective
@@ -390,7 +396,7 @@ tree:
     objective: '4.5'
     children:
     - id: ccar-p-4-5-成本效能最佳化
-      question: . 成本效能最佳化是什麼？
+      question: 如何在品質、延遲與成本間做最佳化？
       path: knowledge/d4/4-5/ccar-p-4-5-成本效能最佳化.md
   - id: ccar-p-4-6
     kind: objective
@@ -398,13 +404,13 @@ tree:
     objective: '4.6'
     children:
     - id: ccar-p-4-6-三種訊號
-      question: 三種訊號是什麼？
+      question: 正式環境監控應蒐集哪些訊號？
       path: knowledge/d4/4-6/ccar-p-4-6-三種訊號.md
     - id: ccar-p-4-6-追蹤資訊結構描述
-      question: 追蹤資訊結構描述是什麼？
+      question: 生產追蹤紀錄應保留哪些關聯欄位？
       path: knowledge/d4/4-6/ccar-p-4-6-追蹤資訊結構描述.md
     - id: ccar-p-4-6-請求識別碼
-      question: 請求識別碼是什麼？
+      question: 如何用請求識別碼串連事件調查？
       path: knowledge/d4/4-6/ccar-p-4-6-請求識別碼.md
 - id: ccar-p-d5
   kind: exam_domain
@@ -464,7 +470,7 @@ tree:
     objective: '5.4'
     children:
     - id: ccar-p-5-4-合規控制對應
-      question: . 合規控制對應是什麼？
+      question: 如何將合規要求對應到技術控制？
       path: knowledge/d5/5-4/ccar-p-5-4-合規控制對應.md
   - id: ccar-p-5-5
     kind: objective
@@ -481,7 +487,7 @@ tree:
       question: 回饋迴圈是什麼？
       path: knowledge/d5/5-5/ccar-p-5-5-回饋迴圈.md
     - id: ccar-p-5-5-透明度與可解釋性
-      question: . 透明度與可解釋性是什麼？
+      question: 透明度與可解釋性應如何呈現？
       path: knowledge/d5/5-5/ccar-p-5-5-透明度與可解釋性.md
 - id: ccar-p-d6
   kind: exam_domain
@@ -496,7 +502,7 @@ tree:
       question: 業務成果是什麼？
       path: knowledge/d6/6-1/ccar-p-6-1-業務成果.md
     - id: ccar-p-6-1-工作流程
-      question: 工作流程是什麼？
+      question: 如何從利害關係人訪談還原現行工作流程？
       path: knowledge/d6/6-1/ccar-p-6-1-工作流程.md
     - id: ccar-p-6-1-風險與限制
       question: 風險與限制是什麼？
@@ -536,7 +542,7 @@ tree:
       question: 迭代、重新設計架構或退役是什麼？
       path: knowledge/d6/6-3/ccar-p-6-3-迭代重新設計架構或退役.md
     - id: ccar-p-6-3-slislosla
-      question: SLI／SLO／SLA是什麼？
+      question: SLI／SLO／SLA 是什麼？
       path: knowledge/d6/6-3/ccar-p-6-3-slislosla.md
     - id: ccar-p-6-3-ai-專屬指標
       question: AI 專屬指標是什麼？
@@ -594,7 +600,7 @@ tree:
       question: 權限與沙箱是不同控制是什麼？
       path: knowledge/d7/7-1/ccar-p-7-1-權限與沙箱是不同控制.md
     - id: ccar-p-7-1-共用知識skills外掛與-mcp
-      question: 共用知識、Skills、外掛與 MCP是什麼？
+      question: 共用知識、Skills、外掛與 MCP 如何分工？
       path: knowledge/d7/7-1/ccar-p-7-1-共用知識skills外掛與-mcp.md
     - id: ccar-p-7-1-mcp-與-skill-發布與分發的治理
       question: MCP 與 Skill 發布與分發的治理是什麼？

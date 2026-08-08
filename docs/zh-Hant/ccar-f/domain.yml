@@ -32,10 +32,10 @@ tree:
       question: 以結構化停止原因控制迴圈是什麼？
       path: knowledge/d1/1-1/ccar-f-1-1-以結構化停止原因控制迴圈.md
     - id: ccar-f-1-1-常見失敗模式
-      question: 這個主題有哪些常見失敗模式？
+      question: 代理迴圈有哪些常見失敗模式？
       path: knowledge/d1/1-1/ccar-f-1-1-常見失敗模式.md
     - id: ccar-f-1-1-情境判斷
-      question: 情境判斷是什麼？
+      question: 如何診斷代理迴圈的重複工具呼叫？
       path: knowledge/d1/1-1/ccar-f-1-1-情境判斷.md
   - id: ccar-f-1-2
     kind: objective
@@ -102,7 +102,7 @@ tree:
     objective: '1.6'
     children:
     - id: ccar-f-1-6-三種主要模式
-      question: 三種主要模式是什麼？
+      question: 任務拆解的三種主要模式如何選擇？
       path: knowledge/d1/1-6/ccar-f-1-6-三種主要模式.md
     - id: ccar-f-1-6-分解粒度
       question: 分解粒度是什麼？
@@ -147,7 +147,7 @@ tree:
       question: 工具粒度是什麼？
       path: knowledge/d2/2-1/ccar-f-2-1-工具粒度.md
     - id: ccar-f-2-1-常見失敗模式
-      question: 這個主題有哪些常見失敗模式？
+      question: 工具設計有哪些常見失敗模式？
       path: knowledge/d2/2-1/ccar-f-2-1-常見失敗模式.md
   - id: ccar-f-2-2
     kind: objective
@@ -198,7 +198,7 @@ tree:
       question: 信任與治理是什麼？
       path: knowledge/d2/2-4/ccar-f-2-4-信任與治理.md
     - id: ccar-f-2-4-輸出與上下文
-      question: 輸出與上下文是什麼？
+      question: 如何控制 MCP 工具輸出的上下文成本？
       path: knowledge/d2/2-4/ccar-f-2-4-輸出與上下文.md
   - id: ccar-f-2-5
     kind: objective
@@ -259,7 +259,7 @@ tree:
     objective: '3.3'
     children:
     - id: ccar-f-3-3-適用情境
-      question: 適用情境是什麼？
+      question: 何時應使用路徑限定規則？
       path: knowledge/d3/3-3/ccar-f-3-3-適用情境.md
     - id: ccar-f-3-3-目錄指示還是萬用字元規則
       question: 目錄指示還是萬用字元規則是什麼？
@@ -273,13 +273,13 @@ tree:
     objective: '3.4'
     children:
     - id: ccar-f-3-4-規劃模式的價值
-      question: 如何規劃模式的價值？
+      question: 規劃模式在何種情況最有價值？
       path: knowledge/d3/3-4/ccar-f-3-4-規劃模式的價值.md
     - id: ccar-f-3-4-直接執行的適用範圍
       question: 直接執行的適用範圍是什麼？
       path: knowledge/d3/3-4/ccar-f-3-4-直接執行的適用範圍.md
     - id: ccar-f-3-4-規劃仍需驗證
-      question: 如何規劃仍需驗證？
+      question: 為何規劃模式完成後仍要驗證？
       path: knowledge/d3/3-4/ccar-f-3-4-規劃仍需驗證.md
   - id: ccar-f-3-5
     kind: objective
@@ -329,7 +329,7 @@ tree:
       question: 提示詞的結構是什麼？
       path: knowledge/d4/4-1/ccar-f-4-1-提示詞的結構.md
     - id: ccar-f-4-1-量測
-      question: 量測是什麼？
+      question: 如何量測提示詞分類品質？
       path: knowledge/d4/4-1/ccar-f-4-1-量測.md
   - id: ccar-f-4-2
     kind: objective
@@ -337,7 +337,7 @@ tree:
     objective: '4.2'
     children:
     - id: ccar-f-4-2-少樣本提示解決什麼問題
-      question: 少樣本提示解決什麼問題是什麼？
+      question: 少樣本提示能解決哪些問題？
       path: knowledge/d4/4-2/ccar-f-4-2-少樣本提示解決什麼問題.md
     - id: ccar-f-4-2-範例的組成
       question: 範例的組成是什麼？
@@ -351,7 +351,7 @@ tree:
     objective: '4.3'
     children:
     - id: ccar-f-4-3-兩種互補能力
-      question: 兩種互補能力是什麼？
+      question: JSON 輸出與嚴格工具使用如何分工？
       path: knowledge/d4/4-3/ccar-f-4-3-兩種互補能力.md
     - id: ccar-f-4-3-結構描述合規不等於真實性
       question: 結構描述合規不等於真實性是什麼？
@@ -397,7 +397,7 @@ tree:
       question: 容量與生命週期是什麼？
       path: knowledge/d4/4-5/ccar-f-4-5-容量與生命週期.md
     - id: ccar-f-4-5-平台可用性
-      question: 平台可用性是什麼？
+      question: 如何確認 Message Batches 的平台可用性？
       path: knowledge/d4/4-5/ccar-f-4-5-平台可用性.md
   - id: ccar-f-4-6
     kind: objective
@@ -424,7 +424,7 @@ tree:
     objective: '5.1'
     children:
     - id: ccar-f-5-1-上下文視窗是工作記憶
-      question: 上下文視窗是工作記憶是什麼？
+      question: 為何上下文視窗可視為工作記憶？
       path: knowledge/d5/5-1/ccar-f-5-1-上下文視窗是工作記憶.md
     - id: ccar-f-5-1-四種資料層
       question: 四種資料層是什麼？
@@ -487,7 +487,7 @@ tree:
       question: 如何保存架構圖與決策？
       path: knowledge/d5/5-4/ccar-f-5-4-保存架構圖與決策.md
     - id: ccar-f-5-4-失效管理
-      question: 失效管理是什麼？
+      question: 何時需要讓程式碼分析結果失效？
       path: knowledge/d5/5-4/ccar-f-5-4-失效管理.md
   - id: ccar-f-5-5
     kind: objective
@@ -517,72 +517,3 @@ tree:
     - id: ccar-f-5-6-區分知識狀態
       question: 如何區分知識狀態？
       path: knowledge/d5/5-6/ccar-f-5-6-區分知識狀態.md
-- id: ccar-f-supplemental
-  kind: topic
-  title: 補充與備考
-  children:
-  - id: ccar-f-06-platform-courses
-    kind: topic
-    title: 官方平台課程補充
-    children:
-    - id: ccar-f-06-platform-courses-學習成果
-      question: 完成這個主題後應該能做到什麼？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-學習成果.md
-    - id: ccar-f-06-platform-courses-共用的-claude-應用層
-      question: 共用的 Claude 應用層是什麼？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-共用的-claude-應用層.md
-    - id: ccar-f-06-platform-courses-google-cloud-上的-claude
-      question: Google Cloud 上的 Claude是什麼？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-google-cloud-上的-claude.md
-    - id: ccar-f-06-platform-courses-交付方式
-      question: 交付方式是什麼？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-交付方式.md
-    - id: ccar-f-06-platform-courses-課程能力範圍
-      question: 課程能力範圍是什麼？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-課程能力範圍.md
-    - id: ccar-f-06-platform-courses-vertex-ai-架構考量
-      question: Vertex AI 架構考量是什麼？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-vertex-ai-架構考量.md
-    - id: ccar-f-06-platform-courses-aws-上的-claude
-      question: AWS 上的 Claude是什麼？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-aws-上的-claude.md
-    - id: ccar-f-06-platform-courses-三種容易混淆的-aws-路由
-      question: 三種容易混淆的 AWS 路由是什麼？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-三種容易混淆的-aws-路由.md
-    - id: ccar-f-06-platform-courses-驗證與授權
-      question: 如何驗證與授權？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-驗證與授權.md
-    - id: ccar-f-06-platform-courses-跨區域推論
-      question: 跨區域推論是什麼？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-跨區域推論.md
-    - id: ccar-f-06-platform-courses-課程能力範圍-2
-      question: 課程能力範圍是什麼？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-課程能力範圍-2.md
-    - id: ccar-f-06-platform-courses-交付路由決策
-      question: 交付路由決策是什麼？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-交付路由決策.md
-    - id: ccar-f-06-platform-courses-常見失敗模式
-      question: 這個主題有哪些常見失敗模式？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-常見失敗模式.md
-    - id: ccar-f-06-platform-courses-本章摘要
-      question: 這個主題最重要的結論是什麼？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-本章摘要.md
-    - id: ccar-f-06-platform-courses-官方來源
-      question: 這個主題可參考哪些公開官方來源？
-      path: knowledge/supplemental/06-platform-courses/ccar-f-06-platform-courses-官方來源.md
-  - id: ccar-f-07-official-preparation
-    kind: topic
-    title: 官方備考補充
-    children:
-    - id: ccar-f-07-official-preparation-第-7-節如何準備考試
-      question: 第 7 節：如何準備考試是什麼？
-      path: knowledge/supplemental/07-official-preparation/ccar-f-07-official-preparation-第-7-節如何準備考試.md
-    - id: ccar-f-07-official-preparation-官方練習的能力範圍
-      question: 官方練習的能力範圍是什麼？
-      path: knowledge/supplemental/07-official-preparation/ccar-f-07-official-preparation-官方練習的能力範圍.md
-    - id: ccar-f-07-official-preparation-題官方樣題的判斷原則
-      question: 題官方樣題的判斷原則是什麼？
-      path: knowledge/supplemental/07-official-preparation/ccar-f-07-official-preparation-題官方樣題的判斷原則.md
-    - id: ccar-f-07-official-preparation-第-17-節可能出現的技術與概念
-      question: 第 17 節：可能出現的技術與概念是什麼？
-      path: knowledge/supplemental/07-official-preparation/ccar-f-07-official-preparation-第-17-節可能出現的技術與概念.md

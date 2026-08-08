@@ -7,7 +7,7 @@
 - 分支：`main`
 - 標準啟動與 smoke test：`./init.sh`
 - 教材事實來源：`docs/zh-Hant/curriculum.yml`、各 domain 的 `domain.yml` 與 `knowledge/` Markdown。
-- 已發布 domain：Claude Basic（284 題）、CCAR-F（130 題／30 objectives）、CCAR-P（147 題／37 objectives）。
+- 已發布 domain：Claude Basic（284 題）、CCAR-F（111 題／30 objectives）、CCAR-P（149 題／37 objectives），共 544 題。
 - Planned 且不可見：CCAO-F、CCDV-F。
 - 網站：全新樹狀問答、答案 lazy loading、全文搜尋、深連結、手動已掌握與聚合進度。
 - EPUB、長篇 `BOOK.md` reader、舊章節教材與舊 coverage table 已依使用者要求移除。
@@ -25,6 +25,18 @@
 - 使用新的 `claudeKnowledgeCurriculumV1` localStorage key；舊進度、書籤與網址不遷移。
 - 重寫 README、AUTHORING、AGENTS、CLAUDE、init 和網站驗證器；移除 EPUB 與相關腳本／產物。
 
+## 工作階段 007：全量知識點品質重編
+
+- 依使用者要求，三個獨立代理分別逐點審編 Claude Basic、CCAR-F、CCAR-P；內容僅引用公開
+  官方文件，不宣稱或推測未公開 Partner Academy lesson。
+- Basic 將六門課改為主題子樹，重寫舊大綱殘段、導覽題與泛用完成標準，保留 284 個知識點。
+- CCAR-F 保留 5 個考綱 domain／30 objectives，移除 19 個重複或非教材的 supplemental／備考頁，
+  目前為 111 點；Bedrock 敘述改為仍受支援的 `InvokeModel`／`Converse` 原生 API。
+- CCAR-P 保留 7 個考綱 domain／37 objectives，將 1.5 拆為多代理分解、交接契約與委派邊界三點，
+  並分流重寫 D2–D4 的跨 objective 複製內容，現為 149 點。
+- 新增三份逐點 audit，並由 compiler 強制每個發布點有 `approved` 紀錄、至少 100 字正文、無遺留
+  導覽題、完全重複題／答案及明顯格式破損。MCP 以已發佈的 2025-11-25 規格為準；2026-07-28 僅為 RC。
+
 ## 已執行驗證
 
 - `python3 scripts/build_curriculum.py`
@@ -37,6 +49,8 @@
 - Playwright headless Chromium：首頁 3 cards、CCAR-F 問題展開、手動掌握、重載持久化、問題深連結、
   搜尋、desktop objective 預設收合、390px 行動版無水平溢位。
 - `git diff --check`
+- 工作階段 007 另通過：三份 audit 的完整對映、答案最短長度掃描（Basic 100、CCAR-F 102、CCAR-P 102）、
+  完全重複題／答案掃描、`python3 scripts/package_site.py` 與 `python3 scripts/validate_site.py --dist dist`。
 
 ## 已知限制與下一步
 

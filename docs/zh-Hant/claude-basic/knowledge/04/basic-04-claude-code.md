@@ -1,4 +1,4 @@
-# Claude Code是什麼？
+# Claude Code 是什麼？
 
 Claude Code 是代理式程式開發工具，可讀程式碼庫、編輯檔案、執行命令並整合開發工具。
 基本安全工作流：

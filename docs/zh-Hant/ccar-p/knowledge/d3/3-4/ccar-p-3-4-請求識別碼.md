@@ -1,5 +1,5 @@
-# 請求識別碼是什麼？
+# 如何在整合層傳遞請求識別碼？
 
-保存 Claude `request-id` 以支援診斷。Claude 平台於 AWS 還可能有 AWS 請求 ID；
-CloudTrail 查詢使用 AWS ID，Anthropic 支援使用 Anthropic ID。關聯層應
-同時保留。
+入口為每個任務建立關聯 ID，並把它隨模型、檢索、工具與後端呼叫傳遞及記錄。Claude 回應的
+`request-id` 可與應用程式追蹤 ID 關聯；若經 AWS 等平台，應同時保存平台的請求 ID。這使支援與
+事故調查能由一個使用者症狀追到正確的跨服務事件。

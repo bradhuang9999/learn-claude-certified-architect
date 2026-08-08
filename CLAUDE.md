@@ -5,7 +5,9 @@
 - 教材事實來源為 `docs/zh-Hant/` 的 domain YAML 與知識點 Markdown。
 - `docs/zh-Hant/curriculum.yml` 是語系 manifest；每個 domain 的 `domain.yml` 是獨立目錄。
 - `scripts/build_curriculum.py` 驗證 YAML、問題 H1、檔案目標與 CCAR-F／CCAR-P objective
-  計數，並產生 `curriculum.json`。
+  計數、逐點品質稽核、短答與完全重複，並產生 `curriculum.json`。
+- 每個發布 domain 的 `docs/zh-Hant/audits/<domain>.yml` 必須逐點對應目前的 YAML，記錄公開
+  來源、稽核日期與 `approved` 狀態；不以此推測未公開 Partner Academy lesson。
 - 網站是純靜態應用，讀取產生的 JSON；不在瀏覽器解析 YAML。
 - 目前只有 `zh-Hant`；簡中／英文必須完成整個 domain 才能發布。CCAO-F／CCDV-F 在沒有
   公開指南與教材前維持 planned 並不可見。

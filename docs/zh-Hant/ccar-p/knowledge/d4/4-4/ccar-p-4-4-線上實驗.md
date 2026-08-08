@@ -1,14 +1,5 @@
-# 線上實驗是什麼？
+# 如何區分模型、檢索與工具造成的失敗？
 
-安全順序可為：
-
-```text
-offline regression
-→ shadow traffic
-→ internal／allowlisted users
-→ canary
-→ controlled A/B
-→ staged rollout
-```
-
-每階段有中止門檻和回復。高風險安全回歸問題不應等待統計顯著才停止。
+記錄模型與提示詞版本、檢索文件與排序、工具輸入輸出、政策決策與最終結果，才能把失敗定位到
+正確層。先檢查外部資料與工具是否正確，再調模型行為；缺乏端到端追蹤時，團隊容易用提示詞修補
+實際上是索引或 API 的問題。

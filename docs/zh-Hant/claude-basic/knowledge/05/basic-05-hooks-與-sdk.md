@@ -1,8 +1,5 @@
-# Hooks 與 SDK是什麼？
+# Hooks 與 Claude Code SDK 分別適合解決什麼問題？
 
-11. Introducing hooks
-12. Defining hooks
-13. Implementing a hook
-14. Gotchas around hooks
-15. Useful hooks
-16. The Claude Code SDK
+Hooks 是在特定工具或生命週期事件前後執行的自動化檢查或動作，適合落實可重複的政策，例如在寫檔後執行格式化或在敏感命令前阻擋。Claude Code SDK 則讓應用程式以程式方式編排 Claude Code 工作階段，適合需要自訂介面、狀態管理或系統整合的情境。
+
+兩者都不是安全邊界：Hook 的條件、逾時、失敗行為與可繞過性都要測試；SDK 呼叫同樣必須限制權限、驗證輸入和記錄可稽核事件。若只是一次性手動工作，先用清楚指令與測試通常較簡單。

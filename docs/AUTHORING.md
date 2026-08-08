@@ -10,6 +10,8 @@
 - 問題文字必須與 `domain.yml` 的 `question` 相同。
 - 正文以自然繁體中文說明概念、條件、選型與失敗模式；必要產品名、API、協定與英文
   考試術語保留英文，首次出現附中文意義。
+- 每一個答案至少要有清楚定義，並交代一項可用來判斷或行動的資訊：適用條件、選型取捨、
+  失敗風險或簡短例子。正文（不含 H1）至少 100 個可見字元；這是下限，不以篇幅取代清楚度。
 - 不要使用章節導覽、上一頁／下一頁、重複學習目標或 EPUB 專用文字。
 - 若一段內容能拆成兩個可獨立回想的問題，就拆開；不可把多個無關概念塞進同一答案。
 - 圖、Mermaid、表格與程式碼前後必須有文字說明，讓答案離開視覺元件仍可理解。
@@ -19,6 +21,9 @@
 - CCAR-F 與 CCAR-P 的樹狀 objective 以當期公開 Exam Guide 為範圍邊界；編譯器檢查
   分別有 30 與 37 個 objective。
 - `domain.yml` 的 guide 欄位記錄指南名稱、版本與網址；不要求逐知識點 source-id。
+- 每個發布 domain 必須有 `docs/zh-Hant/audits/<domain>.yml`：逐點列出 `id`、`approved`
+  狀態與具體 `review_note`，並記錄本輪採用的公開官方來源與稽核日期。這是內容品質的
+  可追溯紀錄，不等同於私有課程的來源索引。
 - 技術內容仍應依公開 Anthropic、Claude Platform、Claude Code、MCP、Engineering、
   Research、Cookbook 與 SDK 文件撰寫。
 - Partner Academy 未公開的 lesson body 不得被描述成已翻譯或引用。

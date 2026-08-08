@@ -1,4 +1,4 @@
-# 選擇原則是什麼？
+# 如何在 Chat、Cowork 與 Claude Code 間選擇？
 
 - 單次知識工作：先用 Chat。
 - 長期累積背景：使用 Project。

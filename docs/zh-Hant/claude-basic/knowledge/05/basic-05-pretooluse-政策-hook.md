@@ -1,4 +1,4 @@
-# PreToolUse 政策 Hook是什麼？
+# PreToolUse 政策 Hook 是什麼？
 
 1. 從標準輸入解析事件 JSON。
 2. 確認工具名稱與輸入。

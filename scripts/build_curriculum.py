@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CURRICULUM = ROOT / "docs" / "zh-Hant"
 MANIFEST = CURRICULUM / "curriculum.yml"
 OUTPUT = CURRICULUM / "curriculum.json"
+AUDITS = CURRICULUM / "audits"
 
 
 def load_yaml(path: Path) -> dict:
@@ -31,6 +32,21 @@ def h1(path: Path) -> str:
         if line.startswith("# "):
             return line[2:].strip()
     raise ValueError(f"{path.relative_to(ROOT)} has no H1 question")
+
+
+def answer_text(path: Path) -> str:
+    """Return the answer body, without the question H1, for quality checks."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for index, line in enumerate(lines):
+        if line.startswith("# "):
+            return "\n".join(lines[index + 1 :]).strip()
+    raise ValueError(f"{path.relative_to(ROOT)} has no H1 question")
+
+
+def normalized_answer(markdown: str) -> str:
+    """Normalise enough to catch accidental copied answers, not conceptual overlap."""
+    text = markdown_to_text(markdown).lower()
+    return re.sub(r"[\s\W_]+", "", text, flags=re.UNICODE)
 
 
 def flatten(nodes: list[dict], domain_dir: Path, seen: set[str], errors: list[str], objective_ids: list[str]) -> list[dict]:
@@ -71,6 +87,80 @@ def flatten(nodes: list[dict], domain_dir: Path, seen: set[str], errors: list[st
     return output
 
 
+def points_in(nodes: list[dict]) -> list[dict]:
+    output: list[dict] = []
+    for node in nodes:
+        if "path" in node:
+            output.append(node)
+        output.extend(points_in(node.get("children", [])))
+    return output
+
+
+def validate_quality_audit(domain_id: str, catalog: dict, domain_dir: Path, errors: list[str]) -> None:
+    """Require an explicit, per-point editorial approval for every published domain."""
+    audit_path = AUDITS / f"{domain_id}.yml"
+    if not audit_path.is_file():
+        errors.append(f"{domain_id}: missing per-point quality audit {audit_path.relative_to(ROOT)}")
+        return
+    audit = load_yaml(audit_path)
+    if audit.get("schema_version") != 1 or audit.get("domain") != domain_id:
+        errors.append(f"{audit_path.relative_to(ROOT)}: invalid schema_version or domain")
+    reviewed_at = audit.get("reviewed_at")
+    if not isinstance(reviewed_at, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", reviewed_at):
+        errors.append(f"{audit_path.relative_to(ROOT)}: reviewed_at must be YYYY-MM-DD")
+    sources = audit.get("public_sources")
+    if not isinstance(sources, list) or not sources or not all(isinstance(source, dict) and isinstance(source.get("url"), str) and source["url"].startswith("https://") for source in sources):
+        errors.append(f"{audit_path.relative_to(ROOT)}: public_sources must contain at least one HTTPS public source")
+    entries = audit.get("points")
+    if not isinstance(entries, list):
+        errors.append(f"{audit_path.relative_to(ROOT)}: points must be a list")
+        return
+    point_ids = {point["id"] for point in points_in(catalog["tree"])}
+    approved: dict[str, dict] = {}
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
+            errors.append(f"{audit_path.relative_to(ROOT)}: invalid audit point entry")
+            continue
+        point_id = entry["id"]
+        if point_id in approved:
+            errors.append(f"{audit_path.relative_to(ROOT)}: duplicate audit id {point_id}")
+        approved[point_id] = entry
+        if entry.get("status") != "approved":
+            errors.append(f"{audit_path.relative_to(ROOT)}: {point_id} is not approved")
+        note = entry.get("review_note")
+        if not isinstance(note, str) or len(note.strip()) < 12:
+            errors.append(f"{audit_path.relative_to(ROOT)}: {point_id} needs a substantive review_note")
+    if point_ids != set(approved):
+        errors.append(f"{audit_path.relative_to(ROOT)}: audit ids must exactly match current knowledge points")
+
+
+def validate_point_quality(domain_id: str, catalog: dict, domain_dir: Path, errors: list[str]) -> None:
+    """Catch objective-breaking mechanical regressions before editorial review."""
+    answers: dict[str, list[str]] = {}
+    questions: dict[str, list[str]] = {}
+    banned = ("課程介紹", "本單元完成標準", "學習成果", "章末摘要")
+    for point in points_in(catalog["tree"]):
+        point_id, question = point["id"], str(point.get("question", ""))
+        if any(term in question for term in banned):
+            errors.append(f"{domain_id}: {point_id} has a legacy navigation question")
+        if question.startswith(".") or re.search(r"[A-Za-z0-9]是什麼", question):
+            errors.append(f"{domain_id}: {point_id} has malformed question spacing or punctuation")
+        questions.setdefault(question, []).append(point_id)
+        path = domain_dir / point["path"]
+        answer = answer_text(path)
+        if len(markdown_to_text(answer)) < 100:
+            errors.append(f"{domain_id}: {point_id} answer is under 100 characters")
+        normalized = normalized_answer(answer)
+        if normalized:
+            answers.setdefault(normalized, []).append(point_id)
+    for question, ids in questions.items():
+        if len(ids) > 1:
+            errors.append(f"{domain_id}: duplicate question {question!r}: {', '.join(ids)}")
+    for ids in answers.values():
+        if len(ids) > 1:
+            errors.append(f"{domain_id}: duplicate answer body: {', '.join(ids)}")
+
+
 def build() -> tuple[dict, list[str]]:
     errors: list[str] = []
     manifest = load_yaml(MANIFEST)
@@ -108,6 +198,9 @@ def build() -> tuple[dict, list[str]]:
             errors.append(f"ccar-f: expected 30 objectives, found {len(objectives)}")
         if domain_id == "ccar-p" and len(objectives) != 37:
             errors.append(f"ccar-p: expected 37 objectives, found {len(objectives)}")
+        if catalog.get("status") == "published":
+            validate_point_quality(domain_id, catalog, catalog_path.parent, errors)
+            validate_quality_audit(domain_id, catalog, catalog_path.parent, errors)
         catalogs.append(catalog)
     published = [catalog for catalog in catalogs if catalog.get("status") == "published"]
     data = {

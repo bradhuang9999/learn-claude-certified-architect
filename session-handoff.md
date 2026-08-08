@@ -3,14 +3,16 @@
 ## 已驗證
 
 - `./init.sh`、curriculum compiler、網站驗證、JavaScript 檢查與發布包驗證已通過。
-- 發布中的教材位於 `docs/zh-Hant/`：Claude Basic 284 題、CCAR-F 130 題／30 objectives、
-  CCAR-P 147 題／37 objectives，共 561 題。
+- 發布中的教材位於 `docs/zh-Hant/`：Claude Basic 284 題、CCAR-F 111 題／30 objectives、
+  CCAR-P 149 題／37 objectives，共 544 題。每個 domain 均有逐點 `audits/<domain>.yml`。
 - `docs/zh-Hant/curriculum.yml` 是語系 manifest；每個 domain 的 `domain.yml` 管理樹狀目錄；
   `curriculum.json` 為可重現的瀏覽器索引。
 - CCAO-F、CCDV-F 的 planned catalogs 存在但不會出現在網站、搜尋或進度。
 - 網站已完全重製為手風琴問答、搜尋、深連結與手動掌握進度；localStorage key 為
   `claudeKnowledgeCurriculumV1`，不相容舊網站資料。
 - EPUB、舊長篇教材、BOOK.md、COVERAGE.md 與 EPUB build script 已移除。
+- compiler 會阻擋未稽核、少於 100 字的答案、遺留導航題、完全重複題／答案與明顯 H1 格式錯誤。
+  技術內容只採公開官方文件；MCP 目前穩定基準為 2025-11-25，2026-07-28 為 RC。
 
 ## 操作命令
 

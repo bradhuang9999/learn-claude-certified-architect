@@ -1,4 +1,4 @@
-# 範圍是什麼？
+# Claude Code 中 Skill 的指示範圍是什麼？
 
 Claude Code 常見概念範圍：
 
