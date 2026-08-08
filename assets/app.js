@@ -156,7 +156,7 @@
         while (index < lines.length && !lines[index].startsWith("```")) code.push(lines[index++]);
         index++;
         if (language === "mermaid") out.push(`<pre class="mermaid">${esc(code.join("\n"))}</pre>`);
-        else out.push(`<pre class="code-block"><code>${esc(code.join("\n"))}</code></pre>`);
+        else out.push(`<div class="code-block"><span class="code-language">${esc(language || "code")}</span><button class="copy-code" type="button" data-action="copy-code">複製</button><pre><code>${esc(code.join("\n"))}</code></pre></div>`);
         continue;
       }
       if (/^\s*[-*+]\s+/.test(line)) {
@@ -244,6 +244,20 @@
     } catch { toast("無法自動複製，請從網址列複製連結"); }
   }
 
+  async function copyCode(button) {
+    const code = button.closest(".code-block")?.querySelector("code")?.textContent || "";
+    try {
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(code);
+      else {
+        const input = document.createElement("textarea"); input.value = code; input.style.position = "fixed"; input.style.opacity = "0";
+        document.body.append(input); input.select(); const copied = document.execCommand("copy"); input.remove();
+        if (!copied) throw new Error("copy failed");
+      }
+      button.textContent = "已複製";
+      setTimeout(() => { button.textContent = "複製"; }, 1300);
+    } catch { toast("無法自動複製程式碼"); }
+  }
+
   function setFontSize(scale) {
     if (![0.9, 1, 1.12, 1.25].includes(scale)) return;
     app.state.fontScale = scale;
@@ -261,6 +275,7 @@
         if (action.dataset.action === "close-overlay") closeOverlay();
         if (action.dataset.action === "toggle-mastered") toggleMastered(action.dataset.pointId);
         if (action.dataset.action === "copy-point-link") copyPointLink(action.dataset.pointId);
+        if (action.dataset.action === "copy-code") copyCode(action);
         return;
       }
       const details = event.target.closest("details[data-point]");
