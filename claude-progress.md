@@ -110,9 +110,40 @@
 - 程式碼區塊採回既有閱讀頁的樣式：深色面板、語言標籤與右上角複製按鈕；內層 `<code>` 明確使用
   透明底與高對比字色，避免再誤繼承行內程式碼的淺底而無法閱讀。
 
+## 工作階段 013：CCAR-F／CCAR-P 教學故事樹
+
+- 依使用者決策將藍圖方法由逐 Objective 技術設計收斂為兩份 domain 級 Markdown 故事樹；只保留
+  Domain 主線、Objective 導讀、依序概念群、原子問題與必要的綜合判斷。
+- 建立 `curriculum-blueprints/zh-Hant/ccar-f.md` 與 `ccar-p.md`。CCAR-F 以單一代理迴圈為起點，
+  走到工具、Claude Code、結構化輸出與可靠性；CCAR-P 從業務問題一路走到架構、整合、評估、
+  治理、生命週期及團隊營運。
+- 移除先前未提交的 CCAR-F 1.1–1.7 細版草稿，避免同時存在兩套藍圖流程。正式 `domain.yml`
+  與知識點 Markdown 均未修改。
+- 程式比對確認故事樹完整包含 CCAR-F 30／30 與 CCAR-P 37／37 objectives，各出現一次，且巢狀
+  清單沒有奇數層縮排。
+- 使用者指出「概念群」不能只是現有問題的分類標籤後，改以 `ref/docs-ori/` 原始長文的 H2 順序
+  恢復故事節拍；原文提供導入、因果與收束，Exam Guide／正式 `domain.yml` 仍決定範圍。
+- 修訂版 CCAR-F 目前為 346 行／187 個候選問題，CCAR-P 為 412 行／218 個候選問題；新增問題是藍圖
+  候選，不代表已發布知識點或通過內容審查。目前功能維持 `in_progress`，等待使用者走讀。
+- 使用者再指出「三種多代理拓撲」等中層細節仍遺失，因此藍圖規則補為：原文每個具有獨立判斷
+  價值的 H2 必須對應一個樹中問題，只有解釋同一問題的 H3／案例才留在答案。CCAR-F Domain 1
+  已補回三種拆解模式、扇出／扇入、三種拓撲、交接驗證、狀態分層、檢查點與優雅降級。
+- 完成一次原始長文章節走查：CCAR-F 18 章／121 個實質 H2、CCAR-P 24 章／139 個實質 H2；補回
+  五種工作流程模式、MCP 正式環境、評估資料集、OpenTelemetry Span 階層、延遲最佳化順序、
+  憲法式分類器、安全保證生命週期、NIST AI RMF、需求分類與團隊安全預設等遺漏的判斷框架。
+
 ## 已知限制與下一步
 
 - 目前只有繁體中文；簡體中文與英文需各自完成整個 domain 後再加入語系 manifest。
 - CCAO-F、CCDV-F 只有 hidden planned catalog，尚無公開 Study Guide 或教材內容。
 - 內容仍是依公開文件重建，不是 Partner Academy 私有 lesson 翻譯。
 - Lab、端到端練習與情境題／模擬考仍未開始；下一優先級為 `exam-f-hands-on`，但開始前需再次確認環境成本。
+- 兩份故事樹尚待使用者內容 review；核准前不應用它們重排正式 YAML 或重寫知識點 Markdown。
+
+## 工作階段 014：封存舊教材並重建 CCAR-F
+
+- 依使用者決策，舊 `docs/zh-Hant/` 教材已移除；重建工作只使用故事樹與 `ref/docs-ori/`，不保留舊版封存。
+- 以已提交的 CCAR-F 故事樹為順序骨幹、`ref/docs-ori/CCAR-F/` 為敘事與細節來源，三位 `gpt-5.6-luna` 起草者在 `/tmp` 撰寫草稿；主審以題目順序、H1、100 字下限與完全重複答案檢查後才落入正式目錄。
+- 新 `docs/zh-Hant/ccar-f/` 有 187 個知識點、5 個 exam domains、30 個 objectives 與概念群節點；草稿曾抓到 Domain 2 的重複題與 Domain 4 的泛用答案，均在暫存區退回修正後才採用。
+- 已建立 CCAR-F 新版逐點品質 audit 與初學者順序走讀；`python3 scripts/build_curriculum.py` 與 `--check` 在單一已發布 CCAR-F manifest 下通過。
+- 重建期間依使用者決策不支援網站：Basic、CCAR-P、Glossary 與完整 manifest 尚未建立，故 `validate_site.py`／`init.sh` 預期暫時失敗；不得將此狀態標為完成。

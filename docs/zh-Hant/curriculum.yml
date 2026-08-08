@@ -1,13 +1,5 @@
 schema_version: 1
 default_locale: zh-Hant
 domains:
-- id: claude-basic
-  path: claude-basic/domain.yml
-- id: ccar-f
-  path: ccar-f/domain.yml
-- id: ccar-p
-  path: ccar-p/domain.yml
-- id: ccao-f
-  path: ccao-f/domain.yml
-- id: ccdv-f
-  path: ccdv-f/domain.yml
+  - id: ccar-f
+    path: ccar-f/domain.yml

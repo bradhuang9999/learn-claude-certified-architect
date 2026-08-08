@@ -16,6 +16,30 @@
   },
   "features": [
     {
+      "id": "ccar-f-p-rebuild-from-story-trees",
+      "priority": 1,
+      "area": "curriculum-architecture",
+      "title": "依故事樹重建 CCAR-F 與 CCAR-P 教材",
+      "user_visible_behavior": "使用者可閱讀由故事樹與原始長文重建的 CCAR-F／CCAR-P 樹狀知識點教材，而非沿用舊版原子題目編排。",
+      "status": "in_progress",
+      "verification": [
+        "建立 CCAR-F 與 CCAR-P 各一份 Markdown 巢狀故事樹。",
+        "故事樹完整列出 CCAR-F 30 個與 CCAR-P 37 個 objectives，沒有遺漏或重複。",
+        "每個 objective 以導讀、依序概念群與原子問題表達教學脈絡，不加入逐題 ownership 或技術審查欄位。",
+        "本輪不修改正式 domain.yml 或知識點 Markdown。"
+      ],
+      "evidence": [
+        "2026-08-08：建立 curriculum-blueprints/zh-Hant/ccar-f.md 與 ccar-p.md，分別以巢狀清單呈現完整教學故事。",
+        "2026-08-08：程式比對正式 domain.yml，確認 CCAR-F 30／30、CCAR-P 37／37 objectives 各出現一次，無遺漏、額外項目、重複或奇數層縮排。",
+        "2026-08-08：移除未提交的逐 objective 細版草稿，README 改為只要求故事完整、順序自然、無明顯重複或缺少轉折；正式教材未修改。",
+        "2026-08-08：依 ref/docs-ori 原始長文的 H2 故事節拍重整兩棵樹，補回行動－環境落差、業務價值支柱、端到端回饋迴路、模型選型三角、縱深防禦與探索－設計分界等因果節點。",
+        "2026-08-08：走查 CCAR-F 18 章／121 個實質 H2 與 CCAR-P 24 章／139 個實質 H2；修訂後故事樹為 CCAR-F 187、CCAR-P 218 個不重複候選問題，並通過 30／37 objectives、巢狀縮排、問題重複與 init 檢查。",
+        "2026-08-09：舊教材已移除；三位 gpt-5.6-luna 只以故事樹與 ref/docs-ori 起草 CCAR-F，主審退回 Domain 2 重複題與 Domain 4 泛用答案後，生成 187 個正式知識點、5 個 domain、30 個 objectives、品質 audit 與初學者走讀。",
+        "2026-08-09：python3 scripts/build_curriculum.py 與 --check 在新單一 CCAR-F manifest 下通過（1 published domain、187 knowledge points）；完整網站驗證待 CCAR-P、Basic 與 Glossary 重建後恢復。"
+      ],
+      "notes": "2026-08-09：使用者核准以故事樹＋ref/docs-ori 為唯一撰寫基準，並移除舊 docs/zh-Hant 教材。CCAR-F 已重建為 187 題並通過 domain compiler；CCAR-P、Basic、Glossary 與網站完整恢復仍未完成。"
+    },
+    {
       "id": "multi-domain-home-and-reading-controls",
       "priority": 1,
       "status": "passing",

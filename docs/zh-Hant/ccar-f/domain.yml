@@ -3,7 +3,7 @@ id: ccar-f
 locale: zh-Hant
 status: published
 title: CCAR-F
-description: Claude Certified Architect – Foundations 的考綱知識點。建議先完成 Claude Basic，或已能理解提示詞、Claude API 訊息、工具使用與 MCP 的基礎概念；此為學習建議，不是官方報考資格。
+description: 從可運作的代理迴圈，走向可控制、可驗證的代理系統。這是依公開考綱與文件重建的繁體中文教材，不是官方課程翻譯或通過保證。
 guide:
   title: Claude Certified Architect – Foundations Exam Guide
   version: v1.0
@@ -12,508 +12,1063 @@ tree:
 - id: ccar-f-d1
   kind: exam_domain
   title: 代理式架構與編排
-  official_title: Domain 1：Agentic Architecture & Orchestration
   children:
   - id: ccar-f-1-1
     kind: objective
     title: 設計並實作代理迴圈
     objective: '1.1'
     children:
-    - id: ccar-f-1-1-工作流程與代理的控制權差異
-      question: 工作流程與代理的控制權差異是什麼？
-      path: knowledge/d1/1-1/ccar-f-1-1-工作流程與代理的控制權差異.md
-    - id: ccar-f-1-1-增強型-llm-與四階段迴圈
-      question: 代理迴圈的四個階段是什麼？
-      path: knowledge/d1/1-1/ccar-f-1-1-增強型-llm-與四階段迴圈.md
-    - id: ccar-f-1-1-代理迴圈停止理由
-      question: 代理迴圈必須在哪四種情況停止？
-      path: knowledge/d1/1-1/ccar-f-1-1-代理迴圈停止理由.md
-    - id: ccar-f-1-1-以結構化停止原因控制迴圈
-      question: 以結構化停止原因控制迴圈是什麼？
-      path: knowledge/d1/1-1/ccar-f-1-1-以結構化停止原因控制迴圈.md
-    - id: ccar-f-1-1-常見失敗模式
-      question: 代理迴圈有哪些常見失敗模式？
-      path: knowledge/d1/1-1/ccar-f-1-1-常見失敗模式.md
-    - id: ccar-f-1-1-情境判斷
-      question: 如何診斷代理迴圈的重複工具呼叫？
-      path: knowledge/d1/1-1/ccar-f-1-1-情境判斷.md
-  - id: ccar-f-1-2
-    kind: objective
-    title: 以協調代理–子代理模式編排多代理
-    objective: '1.2'
-    children:
-    - id: ccar-f-1-2-協調代理的責任
-      question: 協調代理的責任是什麼？
-      path: knowledge/d1/1-2/ccar-f-1-2-協調代理的責任.md
-    - id: ccar-f-1-2-何時值得使用多代理
-      question: 何時值得使用多代理？
-      path: knowledge/d1/1-2/ccar-f-1-2-何時值得使用多代理.md
-    - id: ccar-f-1-2-動態分解與覆蓋範圍
-      question: 動態任務分解如何避免遺漏範圍？
-      path: knowledge/d1/1-2/ccar-f-1-2-動態分解與覆蓋範圍.md
-    - id: ccar-f-1-2-合併與衝突
-      question: 多代理結果如何合併並處理衝突？
-      path: knowledge/d1/1-2/ccar-f-1-2-合併與衝突.md
-  - id: ccar-f-1-3
-    kind: objective
-    title: 設定子代理呼叫、上下文傳遞與建立方式
-    objective: '1.3'
-    children:
-    - id: ccar-f-1-3-一份完整的委派契約
-      question: 一份完整的委派契約是什麼？
-      path: knowledge/d1/1-3/ccar-f-1-3-一份完整的委派契約.md
-    - id: ccar-f-1-3-上下文傳遞的最小充分原則
-      question: 上下文傳遞的最小充分原則是什麼？
-      path: knowledge/d1/1-3/ccar-f-1-3-上下文傳遞的最小充分原則.md
-    - id: ccar-f-1-3-依序或平行建立子代理
-      question: 子代理何時應依序執行，何時可平行執行？
-      path: knowledge/d1/1-3/ccar-f-1-3-依序或平行建立子代理.md
-    - id: ccar-f-1-3-工作階段分支的用途
-      question: 工作階段分支適合解決什麼問題？
-      path: knowledge/d1/1-3/ccar-f-1-3-工作階段分支的用途.md
-  - id: ccar-f-1-4
-    kind: objective
-    title: 以強制執行與交接實作多步驟工作流程
-    objective: '1.4'
-    children:
-    - id: ccar-f-1-4-提示詞指引不等於保證
-      question: 為何提示詞指引不等於程式保證？
-      path: knowledge/d1/1-4/ccar-f-1-4-提示詞指引不等於保證.md
-    - id: ccar-f-1-4-混合架構
-      question: 代理流程的混合控制架構如何設計？
-      path: knowledge/d1/1-4/ccar-f-1-4-混合架構.md
-    - id: ccar-f-1-4-自足的人工交接
-      question: 什麼資訊能讓人工交接自足？
-      path: knowledge/d1/1-4/ccar-f-1-4-自足的人工交接.md
-  - id: ccar-f-1-5
-    kind: objective
-    title: 使用 Hooks 攔截工具與正規化資料
-    objective: '1.5'
-    children:
-    - id: ccar-f-1-5-hook-在架構中的角色
-      question: Hook 在代理架構中應負責什麼？
-      path: knowledge/d1/1-5/ccar-f-1-5-hook-在架構中的角色.md
-    - id: ccar-f-1-5-hook提示詞與工具本身如何分工
-      question: Hook、提示詞與工具各應承擔哪些規則？
-      path: knowledge/d1/1-5/ccar-f-1-5-hook提示詞與工具本身如何分工.md
+    - id: ccar-f-1-1-a
+      kind: topic
+      title: 概念群 A：從語言模型走向代理
+      children:
+      - id: ccar-f-1-1-01
+        question: 聊天機器人、固定工作流程與代理的根本差異是什麼？
+        path: knowledge/d1/1-1/01.md
+      - id: ccar-f-1-1-02
+        question: 什麼是模型與外部環境之間的行動－環境落差？
+        path: knowledge/d1/1-1/02.md
+      - id: ccar-f-1-1-03
+        question: 為什麼使用工具不一定代表系統具有代理性？
+        path: knowledge/d1/1-1/03.md
+    - id: ccar-f-1-1-b
+      kind: topic
+      title: 概念群 B：用工具建立行動與觀察
+      children:
+      - id: ccar-f-1-1-04
+        question: 工具定義、工具請求與工具結果如何形成一次完整互動？
+        path: knowledge/d1/1-1/04.md
+      - id: ccar-f-1-1-05
+        question: 模型與應用程式在用戶端工具呼叫中如何分工？
+        path: knowledge/d1/1-1/05.md
+      - id: ccar-f-1-1-06
+        question: 為什麼完整的工具請求與結果必須加入對話歷史？
+        path: knowledge/d1/1-1/06.md
+    - id: ccar-f-1-1-c
+      kind: topic
+      title: 概念群 C：形成代理回饋迴圈
+      children:
+      - id: ccar-f-1-1-07
+        question: 代理迴圈的感知、推理、行動與觀察如何互相銜接？
+        path: knowledge/d1/1-1/07.md
+      - id: ccar-f-1-1-08
+        question: 工具結果如何改變模型下一輪的決策？
+        path: knowledge/d1/1-1/08.md
+    - id: ccar-f-1-1-d
+      kind: topic
+      title: 概念群 D：控制迴圈停止
+      children:
+      - id: ccar-f-1-1-09
+        question: '`stop_reason` 如何決定繼續使用工具或交付答案？'
+        path: knowledge/d1/1-1/09.md
+      - id: ccar-f-1-1-10
+        question: 預算、錯誤門檻與外部取消如何形成安全護欄？
+        path: knowledge/d1/1-1/10.md
+      - id: ccar-f-1-1-11
+        question: 如何診斷代理迴圈的重複工具呼叫？
+        path: knowledge/d1/1-1/11.md
+    - id: ccar-f-1-1-e
+      kind: topic
+      title: 綜合判斷
+      children:
+      - id: ccar-f-1-1-12
+        question: 如何判斷一項任務應使用固定工作流程還是代理迴圈？
+        path: knowledge/d1/1-1/12.md
   - id: ccar-f-1-6
     kind: objective
     title: 為複雜工作流程設計任務拆解
     objective: '1.6'
     children:
-    - id: ccar-f-1-6-三種主要模式
-      question: 任務拆解的三種主要模式如何選擇？
-      path: knowledge/d1/1-6/ccar-f-1-6-三種主要模式.md
-    - id: ccar-f-1-6-分解粒度
-      question: 如何選擇任務拆解粒度？
-      path: knowledge/d1/1-6/ccar-f-1-6-分解粒度.md
-    - id: ccar-f-1-6-目標漂移與無限分解
-      question: 目標漂移與無限分解是什麼？
-      path: knowledge/d1/1-6/ccar-f-1-6-目標漂移與無限分解.md
+    - id: ccar-f-1-6-a
+      kind: topic
+      title: 概念群 A：先建立值得拆解的工作單位
+      children:
+      - id: ccar-f-1-6-01
+        question: 為什麼複雜任務需要拆解？
+        path: knowledge/d1/1-6/01.md
+      - id: ccar-f-1-6-02
+        question: 如何從目標、相依性與可平行性分析任務結構？
+        path: knowledge/d1/1-6/02.md
+      - id: ccar-f-1-6-03
+        question: 良好子任務應具備哪些可執行與可驗證條件？
+        path: knowledge/d1/1-6/03.md
+      - id: ccar-f-1-6-04
+        question: 如何避免單體任務與過度拆解兩種極端？
+        path: knowledge/d1/1-6/04.md
+    - id: ccar-f-1-6-b
+      kind: topic
+      title: 概念群 B：選擇拆解方式
+      children:
+      - id: ccar-f-1-6-05
+        question: 階層、循序與平行三種拆解模式如何選擇？
+        path: knowledge/d1/1-6/05.md
+      - id: ccar-f-1-6-06
+        question: 何時使用固定提示鏈，何時需要自適應拆解？
+        path: knowledge/d1/1-6/06.md
+      - id: ccar-f-1-6-07
+        question: 如何選擇可獨立驗證的任務粒度？
+        path: knowledge/d1/1-6/07.md
+    - id: ccar-f-1-6-c
+      kind: topic
+      title: 概念群 C：從局部建立全貌
+      children:
+      - id: ccar-f-1-6-08
+        question: 平行工作如何完成扇出、獨立性檢查與扇入聚合？
+        path: knowledge/d1/1-6/08.md
+      - id: ccar-f-1-6-09
+        question: 大型程式碼審查如何銜接逐檔分析與跨檔案整合？
+        path: knowledge/d1/1-6/09.md
+      - id: ccar-f-1-6-10
+        question: 面對舊系統時，如何從結構地圖建立可調整的調查計畫？
+        path: knowledge/d1/1-6/10.md
+    - id: ccar-f-1-6-d
+      kind: topic
+      title: 概念群 D：限制重新規劃
+      children:
+      - id: ccar-f-1-6-11
+        question: 面對歧義或不完整規格時，何時應自行前進，何時應詢問？
+        path: knowledge/d1/1-6/11.md
+      - id: ccar-f-1-6-12
+        question: 如何避免目標漂移與無限分解？
+        path: knowledge/d1/1-6/12.md
+  - id: ccar-f-1-2
+    kind: objective
+    title: 以協調代理–子代理模式編排多代理
+    objective: '1.2'
+    children:
+    - id: ccar-f-1-2-a
+      kind: topic
+      title: 概念群 A：多代理的適用條件
+      children:
+      - id: ccar-f-1-2-01
+        question: 何時值得使用多代理？
+        path: knowledge/d1/1-2/01.md
+      - id: ccar-f-1-2-02
+        question: 多代理增加哪些成本與失敗風險？
+        path: knowledge/d1/1-2/02.md
+    - id: ccar-f-1-2-b
+      kind: topic
+      title: 概念群 B：先讓拓撲配合任務資料流
+      children:
+      - id: ccar-f-1-2-03
+        question: 中心輻射、管線與點對點三種多代理拓撲有何差異？
+        path: knowledge/d1/1-2/03.md
+      - id: ccar-f-1-2-04
+        question: 如何依階層、資料相依、延遲、韌性與稽核需求選擇拓撲？
+        path: knowledge/d1/1-2/04.md
+      - id: ccar-f-1-2-05
+        question: 為什麼協調代理–子代理模式屬於中心輻射拓撲？
+        path: knowledge/d1/1-2/05.md
+    - id: ccar-f-1-2-c
+      kind: topic
+      title: 概念群 C：設計中心輻射式分工
+      children:
+      - id: ccar-f-1-2-06
+        question: 協調代理與子代理各自負責什麼？
+        path: knowledge/d1/1-2/06.md
+      - id: ccar-f-1-2-07
+        question: 協調代理如何依任務複雜度選擇子代理？
+        path: knowledge/d1/1-2/07.md
+      - id: ccar-f-1-2-08
+        question: 如何分配研究範圍以避免遺漏與重複？
+        path: knowledge/d1/1-2/08.md
+    - id: ccar-f-1-2-d
+      kind: topic
+      title: 概念群 D：聚合與補缺
+      children:
+      - id: ccar-f-1-2-09
+        question: 多代理結果如何合併並處理衝突？
+        path: knowledge/d1/1-2/09.md
+      - id: ccar-f-1-2-10
+        question: 協調代理如何根據缺口重新委派工作？
+        path: knowledge/d1/1-2/10.md
+  - id: ccar-f-1-3
+    kind: objective
+    title: 設定子代理呼叫、上下文傳遞與建立方式
+    objective: '1.3'
+    children:
+    - id: ccar-f-1-3-a
+      kind: topic
+      title: 概念群 A：定義子代理
+      children:
+      - id: ccar-f-1-3-01
+        question: 子代理定義必須說明哪些角色、工具與限制？
+        path: knowledge/d1/1-3/01.md
+      - id: ccar-f-1-3-02
+        question: 如何使用 Agent（考綱稱 Task）工具建立子代理？
+        path: knowledge/d1/1-3/02.md
+    - id: ccar-f-1-3-b
+      kind: topic
+      title: 概念群 B：傳遞足夠脈絡
+      children:
+      - id: ccar-f-1-3-03
+        question: 一份完整的委派契約應包含什麼？
+        path: knowledge/d1/1-3/03.md
+      - id: ccar-f-1-3-04
+        question: 上下文傳遞的最小充分原則是什麼？
+        path: knowledge/d1/1-3/04.md
+      - id: ccar-f-1-3-05
+        question: 如何保留完整發現、結構化中繼資料與來源歸屬？
+        path: knowledge/d1/1-3/05.md
+    - id: ccar-f-1-3-c
+      kind: topic
+      title: 概念群 C：讓交接可驗證
+      children:
+      - id: ccar-f-1-3-06
+        question: 代理間訊息結構描述如何避免缺漏、格式不一致與隱含假設？
+        path: knowledge/d1/1-3/06.md
+      - id: ccar-f-1-3-07
+        question: 傳送端如何確認接收端已取得繼續工作所需的內容？
+        path: knowledge/d1/1-3/07.md
+      - id: ccar-f-1-3-08
+        question: 子代理如何以結構化狀態回報成功、部分成功或失敗？
+        path: knowledge/d1/1-3/08.md
+    - id: ccar-f-1-3-d
+      kind: topic
+      title: 概念群 D：安排建立方式
+      children:
+      - id: ccar-f-1-3-09
+        question: 子代理何時應依序建立，何時可在同一回合平行建立？
+        path: knowledge/d1/1-3/09.md
+  - id: ccar-f-1-4
+    kind: objective
+    title: 以強制執行與交接實作多步驟工作流程
+    objective: '1.4'
+    children:
+    - id: ccar-f-1-4-a
+      kind: topic
+      title: 概念群 A：從提示指引走向強制控制
+      children:
+      - id: ccar-f-1-4-01
+        question: 為何提示詞指引不等於程式保證？
+        path: knowledge/d1/1-4/01.md
+      - id: ccar-f-1-4-02
+        question: 先決條件閘門如何阻擋條件未滿足的工具呼叫？
+        path: knowledge/d1/1-4/02.md
+    - id: ccar-f-1-4-b
+      kind: topic
+      title: 概念群 B：追蹤多事項流程
+      children:
+      - id: ccar-f-1-4-03
+        question: 如何分別追蹤多事項請求的先決條件與處理狀態？
+        path: knowledge/d1/1-4/03.md
+    - id: ccar-f-1-4-c
+      kind: topic
+      title: 概念群 C：交給人工繼續決策
+      children:
+      - id: ccar-f-1-4-04
+        question: 什麼資訊能讓人工在沒有完整對話逐字稿時仍可接手？
+        path: knowledge/d1/1-4/04.md
+    - id: ccar-f-1-4-d
+      kind: topic
+      title: 綜合判斷
+      children:
+      - id: ccar-f-1-4-05
+        question: 高風險多步驟流程如何組合提示、程式閘門與執行後驗證？
+        path: knowledge/d1/1-4/05.md
+  - id: ccar-f-1-5
+    kind: objective
+    title: 使用 Hooks 攔截工具與正規化資料
+    objective: '1.5'
+    children:
+    - id: ccar-f-1-5-a
+      kind: topic
+      title: 概念群 A：理解攔截時機
+      children:
+      - id: ccar-f-1-5-01
+        question: Hook 在代理架構中應負責什麼？
+        path: knowledge/d1/1-5/01.md
+      - id: ccar-f-1-5-02
+        question: 工具執行前與執行後的 Hook 各能控制什麼？
+        path: knowledge/d1/1-5/02.md
+    - id: ccar-f-1-5-b
+      kind: topic
+      title: 概念群 B：整理工具結果
+      children:
+      - id: ccar-f-1-5-03
+        question: 如何在工具結果進入模型上下文前正規化異質資料？
+        path: knowledge/d1/1-5/03.md
+      - id: ccar-f-1-5-04
+        question: 正規化時如何保留錯誤、來源與欄位語意？
+        path: knowledge/d1/1-5/04.md
+    - id: ccar-f-1-5-c
+      kind: topic
+      title: 概念群 C：分配控制責任
+      children:
+      - id: ccar-f-1-5-05
+        question: Hook、提示詞與工具後端各應承擔哪些規則？
+        path: knowledge/d1/1-5/05.md
   - id: ccar-f-1-7
     kind: objective
     title: 管理工作階段狀態、恢復與分支
     objective: '1.7'
     children:
-    - id: ccar-f-1-7-工作階段不只是聊天紀錄
-      question: 為何工作階段不只是聊天紀錄？
-      path: knowledge/d1/1-7/ccar-f-1-7-工作階段不只是聊天紀錄.md
-    - id: ccar-f-1-7-恢復重新開始與分支
-      question: 恢復、重新開始與分支是什麼？
-      path: knowledge/d1/1-7/ccar-f-1-7-恢復重新開始與分支.md
-    - id: ccar-f-1-7-過期上下文與冪等性
-      question: 過期上下文與冪等性是什麼？
-      path: knowledge/d1/1-7/ccar-f-1-7-過期上下文與冪等性.md
+    - id: ccar-f-1-7-a
+      kind: topic
+      title: 概念群 A：先決定狀態放在哪裡
+      children:
+      - id: ccar-f-1-7-01
+        question: 上下文內狀態與外部記憶如何分工？
+        path: knowledge/d1/1-7/01.md
+      - id: ccar-f-1-7-02
+        question: 哪些熱狀態、冷狀態與可重建狀態值得保存？
+        path: knowledge/d1/1-7/02.md
+      - id: ccar-f-1-7-03
+        question: 工作階段保存了什麼，又沒有保存什麼？
+        path: knowledge/d1/1-7/03.md
+    - id: ccar-f-1-7-b
+      kind: topic
+      title: 概念群 B：建立可恢復狀態
+      children:
+      - id: ccar-f-1-7-04
+        question: 檢查點應保存哪些已完成步驟、輸入與累積結果？
+        path: knowledge/d1/1-7/04.md
+      - id: ccar-f-1-7-05
+        question: 檢查點應放在哪些階段邊界？
+        path: knowledge/d1/1-7/05.md
+      - id: ccar-f-1-7-06
+        question: Claude Code 與 Agent SDK 如何識別並恢復工作階段？
+        path: knowledge/d1/1-7/06.md
+    - id: ccar-f-1-7-c
+      kind: topic
+      title: 概念群 C：選擇延續方式
+      children:
+      - id: ccar-f-1-7-07
+        question: 何時應恢復、重新開始或建立分支？
+        path: knowledge/d1/1-7/07.md
+      - id: ccar-f-1-7-08
+        question: 工作階段分支複製什麼，又隔離什麼？
+        path: knowledge/d1/1-7/08.md
+    - id: ccar-f-1-7-d
+      kind: topic
+      title: 概念群 D：安全恢復與降級
+      children:
+      - id: ccar-f-1-7-09
+        question: 恢復時如何指出已變更的檔案並重新分析？
+        path: knowledge/d1/1-7/09.md
+      - id: ccar-f-1-7-10
+        question: 如何避免過期工具結果與重複副作用？
+        path: knowledge/d1/1-7/10.md
+      - id: ccar-f-1-7-11
+        question: 狀態不完整時如何優雅降級，而不是完全失敗？
+        path: knowledge/d1/1-7/11.md
 - id: ccar-f-d2
   kind: exam_domain
   title: 工具設計與 MCP 整合
-  official_title: Domain 2：Tool Design & MCP Integration
   children:
   - id: ccar-f-2-1
     kind: objective
     title: 設計描述清楚、邊界明確的工具介面
     objective: '2.1'
     children:
-    - id: ccar-f-2-1-模型實際看到什麼
-      question: 模型在工具呼叫前實際看到哪些資訊？
-      path: knowledge/d2/2-1/ccar-f-2-1-模型實際看到什麼.md
-    - id: ccar-f-2-1-一份良好說明的組成
-      question: 良好工具說明必須包含什麼？
-      path: knowledge/d2/2-1/ccar-f-2-1-一份良好說明的組成.md
-    - id: ccar-f-2-1-結構描述也是行為設計
-      question: 為何工具的結構描述也是行為設計？
-      path: knowledge/d2/2-1/ccar-f-2-1-結構描述也是行為設計.md
-    - id: ccar-f-2-1-工具粒度
-      question: 工具粒度是什麼？
-      path: knowledge/d2/2-1/ccar-f-2-1-工具粒度.md
-    - id: ccar-f-2-1-常見失敗模式
-      question: 工具設計有哪些常見失敗模式？
-      path: knowledge/d2/2-1/ccar-f-2-1-常見失敗模式.md
+    - id: ccar-f-2-1-a
+      kind: topic
+      title: 概念群 A：以描述驅動正確路由
+      children:
+      - id: ccar-f-2-1-01
+        question: 模型在工具呼叫前實際看到哪些資訊？
+        path: knowledge/d2/2-1/01.md
+      - id: ccar-f-2-1-02
+        question: 良好工具說明必須包含什麼？
+        path: knowledge/d2/2-1/02.md
+    - id: ccar-f-2-1-b
+      kind: topic
+      title: 概念群 B：用結構描述限制輸入
+      children:
+      - id: ccar-f-2-1-03
+        question: 為何工具的結構描述也是行為設計？
+        path: knowledge/d2/2-1/03.md
+      - id: ccar-f-2-1-04
+        question: 必填、選填、列舉與參數約束應如何設計？
+        path: knowledge/d2/2-1/04.md
+      - id: ccar-f-2-1-05
+        question: 嚴格工具使用能保證什麼，又不能保證什麼？
+        path: knowledge/d2/2-1/05.md
+    - id: ccar-f-2-1-c
+      kind: topic
+      title: 概念群 C：設計適當邊界
+      children:
+      - id: ccar-f-2-1-06
+        question: 工具粒度應如何選擇？
+        path: knowledge/d2/2-1/06.md
+      - id: ccar-f-2-1-07
+        question: 工具設計有哪些常見失敗模式？
+        path: knowledge/d2/2-1/07.md
   - id: ccar-f-2-2
     kind: objective
     title: 為 MCP 工具實作結構化錯誤
     objective: '2.2'
     children:
-    - id: ccar-f-2-2-三種結果必須分開
-      question: 為何必須區分三種工具結果？
-      path: knowledge/d2/2-2/ccar-f-2-2-三種結果必須分開.md
-    - id: ccar-f-2-2-錯誤分類
-      question: 如何將工具錯誤分級？
-      path: knowledge/d2/2-2/ccar-f-2-2-錯誤分類.md
-    - id: ccar-f-2-2-錯誤內容的設計原則
-      question: 錯誤內容的設計原則是什麼？
-      path: knowledge/d2/2-2/ccar-f-2-2-錯誤內容的設計原則.md
-    - id: ccar-f-2-2-協定錯誤與工具執行錯誤
-      question: 協定錯誤與工具執行錯誤是什麼？
-      path: knowledge/d2/2-2/ccar-f-2-2-協定錯誤與工具執行錯誤.md
+    - id: ccar-f-2-2-a
+      kind: topic
+      title: 概念群 A：區分結果類型
+      children:
+      - id: ccar-f-2-2-01
+        question: 為何必須區分成功、業務失敗與系統錯誤？
+        path: knowledge/d2/2-2/01.md
+      - id: ccar-f-2-2-02
+        question: 協定錯誤與工具執行錯誤有何差異？
+        path: knowledge/d2/2-2/02.md
+    - id: ccar-f-2-2-b
+      kind: topic
+      title: 概念群 B：讓錯誤可以被處理
+      children:
+      - id: ccar-f-2-2-03
+        question: 如何將工具錯誤分級？
+        path: knowledge/d2/2-2/03.md
+      - id: ccar-f-2-2-04
+        question: 錯誤內容應提供哪些可行動資訊？
+        path: knowledge/d2/2-2/04.md
+      - id: ccar-f-2-2-05
+        question: 如何區分可重試、不可重試與部分成功的工具結果？
+        path: knowledge/d2/2-2/05.md
   - id: ccar-f-2-3
     kind: objective
     title: 合理分配工具並設定工具選擇
     objective: '2.3'
     children:
-    - id: ccar-f-2-3-最小權限同時改善安全與準確度
-      question: 為何最小權限能同時改善安全與準確度？
-      path: knowledge/d2/2-3/ccar-f-2-3-最小權限同時改善安全與準確度.md
-    - id: ccar-f-2-3-tool_choice-的決策
-      question: '`tool_choice` 的決策是什麼？'
-      path: knowledge/d2/2-3/ccar-f-2-3-tool_choice-的決策.md
-    - id: ccar-f-2-3-大型工具集與漸進式能力探索
-      question: 大型工具集如何採用漸進式能力探索？
-      path: knowledge/d2/2-3/ccar-f-2-3-大型工具集與漸進式能力探索.md
+    - id: ccar-f-2-3-a
+      kind: topic
+      title: 概念群 A：縮小能力範圍
+      children:
+      - id: ccar-f-2-3-01
+        question: 為何最小權限能同時改善安全與準確度？
+        path: knowledge/d2/2-3/01.md
+    - id: ccar-f-2-3-b
+      kind: topic
+      title: 概念群 B：控制工具選擇
+      children:
+      - id: ccar-f-2-3-02
+        question: '`tool_choice` 應如何選擇？'
+        path: knowledge/d2/2-3/02.md
+      - id: ccar-f-2-3-03
+        question: 大型工具集如何採用漸進式能力探索？
+        path: knowledge/d2/2-3/03.md
   - id: ccar-f-2-4
     kind: objective
     title: 將 MCP 伺服器整合進 Claude Code 與代理工作流程
     objective: '2.4'
     children:
-    - id: ccar-f-2-4-mcp-的三種主要原語
-      question: MCP 的三種主要原語是什麼？
-      path: knowledge/d2/2-4/ccar-f-2-4-mcp-的三種主要原語.md
-    - id: ccar-f-2-4-傳輸方式選擇
-      question: MCP 伺服器應如何選擇傳輸方式？
-      path: knowledge/d2/2-4/ccar-f-2-4-傳輸方式選擇.md
-    - id: ccar-f-2-4-claude-code-的三種範圍
-      question: Claude Code 的 MCP 設定範圍如何選擇？
-      path: knowledge/d2/2-4/ccar-f-2-4-claude-code-的三種範圍.md
-    - id: ccar-f-2-4-信任與治理
-      question: MCP 整合如何實施信任與治理？
-      path: knowledge/d2/2-4/ccar-f-2-4-信任與治理.md
-    - id: ccar-f-2-4-輸出與上下文
-      question: 如何控制 MCP 工具輸出的上下文成本？
-      path: knowledge/d2/2-4/ccar-f-2-4-輸出與上下文.md
+    - id: ccar-f-2-4-a
+      kind: topic
+      title: 概念群 A：理解 MCP 解決的問題
+      children:
+      - id: ccar-f-2-4-01
+        question: MCP 為什麼存在？
+        path: knowledge/d2/2-4/01.md
+      - id: ccar-f-2-4-02
+        question: MCP 的三種主要原語是什麼？
+        path: knowledge/d2/2-4/02.md
+      - id: ccar-f-2-4-03
+        question: Tools、Resources 與 Prompts 的控制權有何差異？
+        path: knowledge/d2/2-4/03.md
+    - id: ccar-f-2-4-b
+      kind: topic
+      title: 概念群 B：選擇連線與設定
+      children:
+      - id: ccar-f-2-4-04
+        question: MCP Host、Client 與 Server 如何形成一次完整互動？
+        path: knowledge/d2/2-4/04.md
+      - id: ccar-f-2-4-05
+        question: MCP 伺服器應如何選擇傳輸方式？
+        path: knowledge/d2/2-4/05.md
+      - id: ccar-f-2-4-06
+        question: Claude Code 的 MCP 設定範圍如何選擇？
+        path: knowledge/d2/2-4/06.md
+    - id: ccar-f-2-4-c
+      kind: topic
+      title: 概念群 C：理解進階協定能力
+      children:
+      - id: ccar-f-2-4-07
+        question: Sampling 如何讓 MCP Server 經由 Client 請求模型能力？
+        path: knowledge/d2/2-4/07.md
+      - id: ccar-f-2-4-08
+        question: Notifications、Roots 與進度回報各自解決什麼問題？
+        path: knowledge/d2/2-4/08.md
+    - id: ccar-f-2-4-d
+      kind: topic
+      title: 概念群 D：進入正式環境
+      children:
+      - id: ccar-f-2-4-09
+        question: MCP 正式環境如何處理認證、協定版本與連線可靠性？
+        path: knowledge/d2/2-4/09.md
+      - id: ccar-f-2-4-10
+        question: MCP 整合如何實施信任與治理？
+        path: knowledge/d2/2-4/10.md
+      - id: ccar-f-2-4-11
+        question: 如何控制 MCP 工具輸出的上下文成本？
+        path: knowledge/d2/2-4/11.md
   - id: ccar-f-2-5
     kind: objective
     title: 有效選擇 Claude Code 內建工具
     objective: '2.5'
     children:
-    - id: ccar-f-2-5-搜尋與讀取
-      question: 何時應使用搜尋與讀取工具？
-      path: knowledge/d2/2-5/ccar-f-2-5-搜尋與讀取.md
-    - id: ccar-f-2-5-修改工具
-      question: 何時應使用修改工具？
-      path: knowledge/d2/2-5/ccar-f-2-5-修改工具.md
-    - id: ccar-f-2-5-代理與-mcp-工具
-      question: Claude Code 的 Agent 與 MCP 工具如何分工？
-      path: knowledge/d2/2-5/ccar-f-2-5-代理與-mcp-工具.md
+    - id: ccar-f-2-5-a
+      kind: topic
+      title: 概念群 A：理解 Claude Code 的執行環境
+      children:
+      - id: ccar-f-2-5-01
+        question: Claude Code 為什麼是代理，而不只是聊天介面？
+        path: knowledge/d2/2-5/01.md
+      - id: ccar-f-2-5-02
+        question: Claude Code 如何管理工具、上下文與權限模式？
+        path: knowledge/d2/2-5/02.md
+    - id: ccar-f-2-5-b
+      kind: topic
+      title: 概念群 B：探索與修改
+      children:
+      - id: ccar-f-2-5-03
+        question: 何時應使用搜尋與讀取工具？
+        path: knowledge/d2/2-5/03.md
+      - id: ccar-f-2-5-04
+        question: 何時應使用修改工具？
+        path: knowledge/d2/2-5/04.md
+    - id: ccar-f-2-5-c
+      kind: topic
+      title: 概念群 C：擴張能力
+      children:
+      - id: ccar-f-2-5-05
+        question: Claude Code 的 Agent 與 MCP 工具如何分工？
+        path: knowledge/d2/2-5/05.md
+      - id: ccar-f-2-5-06
+        question: 何時使用內建工具，何時建立自訂工具或 MCP Server？
+        path: knowledge/d2/2-5/06.md
 - id: ccar-f-d3
   kind: exam_domain
   title: Claude Code 設定與工作流程
-  official_title: Domain 3：Claude Code Configuration & Workflows
   children:
   - id: ccar-f-3-1
     kind: objective
     title: 設定 `CLAUDE.md` 層級、範圍與模組化
     objective: '3.1'
     children:
-    - id: ccar-f-3-1-指示層級
-      question: CLAUDE.md 的指示層級如何運作？
-      path: knowledge/d3/3-1/ccar-f-3-1-指示層級.md
-    - id: ccar-f-3-1-指示屬於上下文不是強制執行
-      question: 為何 CLAUDE.md 指示不是強制執行？
-      path: knowledge/d3/3-1/ccar-f-3-1-指示屬於上下文不是強制執行.md
-    - id: ccar-f-3-1-import-與規則的差異
-      question: '`@import` 與規則的差異是什麼？'
-      path: knowledge/d3/3-1/ccar-f-3-1-import-與規則的差異.md
-    - id: ccar-f-3-1-診斷載入問題
-      question: 如何診斷 CLAUDE.md 的載入問題？
-      path: knowledge/d3/3-1/ccar-f-3-1-診斷載入問題.md
+    - id: ccar-f-3-1-a
+      kind: topic
+      title: 概念群 A：載入與組織指示
+      children:
+      - id: ccar-f-3-1-01
+        question: '`CLAUDE.md` 的指示層級如何運作？'
+        path: knowledge/d3/3-1/01.md
+      - id: ccar-f-3-1-02
+        question: 多層 `CLAUDE.md` 發生衝突時如何判斷優先順序？
+        path: knowledge/d3/3-1/02.md
+      - id: ccar-f-3-1-03
+        question: '`@import` 與規則有何差異？'
+        path: knowledge/d3/3-1/03.md
+      - id: ccar-f-3-1-04
+        question: '`CLAUDE.md` 應保存哪些穩定、可行動的團隊指示？'
+        path: knowledge/d3/3-1/04.md
+    - id: ccar-f-3-1-b
+      kind: topic
+      title: 概念群 B：邊界與診斷
+      children:
+      - id: ccar-f-3-1-05
+        question: 為何 `CLAUDE.md` 指示不是強制執行？
+        path: knowledge/d3/3-1/05.md
+      - id: ccar-f-3-1-06
+        question: 如何診斷 `CLAUDE.md` 的載入問題？
+        path: knowledge/d3/3-1/06.md
   - id: ccar-f-3-2
     kind: objective
     title: 建立可重用的 Skills 與命令
     objective: '3.2'
     children:
-    - id: ccar-f-3-2-skills-的角色
-      question: Skills 在 Claude Code 中扮演什麼角色？
-      path: knowledge/d3/3-2/ccar-f-3-2-skills-的角色.md
-    - id: ccar-f-3-2-核心前置中繼資料
-      question: Skill 的核心前置中繼資料有哪些？
-      path: knowledge/d3/3-2/ccar-f-3-2-核心前置中繼資料.md
-    - id: ccar-f-3-2-何時使用-context-fork
-      question: '何時使用 `context: fork`？'
-      path: knowledge/d3/3-2/ccar-f-3-2-何時使用-context-fork.md
-    - id: ccar-f-3-2-cli-與-agent-sdk-的差異
-      question: CLI 與 Agent SDK 的差異是什麼？
-      path: knowledge/d3/3-2/ccar-f-3-2-cli-與-agent-sdk-的差異.md
+    - id: ccar-f-3-2-a
+      kind: topic
+      title: 概念群 A：區分命令與 Skills
+      children:
+      - id: ccar-f-3-2-01
+        question: 自訂命令適合封裝什麼工作？
+        path: knowledge/d3/3-2/01.md
+      - id: ccar-f-3-2-02
+        question: Skills 在 Claude Code 中扮演什麼角色？
+        path: knowledge/d3/3-2/02.md
+      - id: ccar-f-3-2-03
+        question: 何時應使用命令，何時應使用 Skill？
+        path: knowledge/d3/3-2/03.md
+    - id: ccar-f-3-2-b
+      kind: topic
+      title: 概念群 B：定義可重用能力
+      children:
+      - id: ccar-f-3-2-04
+        question: Skill 的核心前置中繼資料有哪些？
+        path: knowledge/d3/3-2/04.md
+      - id: ccar-f-3-2-05
+        question: 如何在團隊中版本化並發布命令與 Skills？
+        path: knowledge/d3/3-2/05.md
+    - id: ccar-f-3-2-c
+      kind: topic
+      title: 概念群 C：選擇執行脈絡
+      children:
+      - id: ccar-f-3-2-06
+        question: '何時使用 `context: fork`？'
+        path: knowledge/d3/3-2/06.md
+      - id: ccar-f-3-2-07
+        question: CLI 與 Agent SDK 的適用情境有何差異？
+        path: knowledge/d3/3-2/07.md
   - id: ccar-f-3-3
     kind: objective
     title: 使用路徑限定規則條件式載入慣例
     objective: '3.3'
     children:
-    - id: ccar-f-3-3-適用情境
-      question: 何時應使用路徑限定規則？
-      path: knowledge/d3/3-3/ccar-f-3-3-適用情境.md
-    - id: ccar-f-3-3-目錄指示還是萬用字元規則
-      question: 何時選用目錄指示，何時選用萬用字元規則？
-      path: knowledge/d3/3-3/ccar-f-3-3-目錄指示還是萬用字元規則.md
-    - id: ccar-f-3-3-路徑規則不是安全邊界
-      question: 為何路徑規則不是安全邊界？
-      path: knowledge/d3/3-3/ccar-f-3-3-路徑規則不是安全邊界.md
+    - id: ccar-f-3-3-a
+      kind: topic
+      title: 概念群 A：選擇規則範圍
+      children:
+      - id: ccar-f-3-3-01
+        question: 何時應使用路徑限定規則？
+        path: knowledge/d3/3-3/01.md
+      - id: ccar-f-3-3-02
+        question: 何時選用目錄指示，何時選用萬用字元規則？
+        path: knowledge/d3/3-3/02.md
+      - id: ccar-f-3-3-03
+        question: 如何排除不應載入上下文的檔案與內容？
+        path: knowledge/d3/3-3/03.md
+    - id: ccar-f-3-3-b
+      kind: topic
+      title: 概念群 B：理解限制
+      children:
+      - id: ccar-f-3-3-04
+        question: 為何路徑規則不是安全邊界？
+        path: knowledge/d3/3-3/04.md
   - id: ccar-f-3-4
     kind: objective
     title: 決定規劃模式或直接執行
     objective: '3.4'
     children:
-    - id: ccar-f-3-4-規劃模式的價值
-      question: 規劃模式在何種情況最有價值？
-      path: knowledge/d3/3-4/ccar-f-3-4-規劃模式的價值.md
-    - id: ccar-f-3-4-直接執行的適用範圍
-      question: 直接執行的適用範圍是什麼？
-      path: knowledge/d3/3-4/ccar-f-3-4-直接執行的適用範圍.md
-    - id: ccar-f-3-4-規劃仍需驗證
-      question: 為何規劃模式完成後仍要驗證？
-      path: knowledge/d3/3-4/ccar-f-3-4-規劃仍需驗證.md
+    - id: ccar-f-3-4-a
+      kind: topic
+      title: 概念群 A：選擇工作模式
+      children:
+      - id: ccar-f-3-4-01
+        question: 規劃模式在何種情況最有價值？
+        path: knowledge/d3/3-4/01.md
+      - id: ccar-f-3-4-02
+        question: 直接執行的適用範圍是什麼？
+        path: knowledge/d3/3-4/02.md
+    - id: ccar-f-3-4-b
+      kind: topic
+      title: 概念群 B：核准後仍要驗證
+      children:
+      - id: ccar-f-3-4-03
+        question: 為何規劃模式完成後仍要驗證？
+        path: knowledge/d3/3-4/03.md
   - id: ccar-f-3-5
     kind: objective
     title: 以反覆改進漸進改善
     objective: '3.5'
     children:
-    - id: ccar-f-3-5-有證據的迭代
-      question: 如何以證據驅動迭代改善？
-      path: knowledge/d3/3-5/ccar-f-3-5-有證據的迭代.md
-    - id: ccar-f-3-5-保留已通過行為
-      question: 如何在迭代時保留已通過的行為？
-      path: knowledge/d3/3-5/ccar-f-3-5-保留已通過行為.md
+    - id: ccar-f-3-5-a
+      kind: topic
+      title: 概念群 A：證據驅動修改
+      children:
+      - id: ccar-f-3-5-01
+        question: 如何以證據驅動迭代改善？
+        path: knowledge/d3/3-5/01.md
+    - id: ccar-f-3-5-b
+      kind: topic
+      title: 概念群 B：避免回歸
+      children:
+      - id: ccar-f-3-5-02
+        question: 如何在迭代時保留已通過的行為？
+        path: knowledge/d3/3-5/02.md
   - id: ccar-f-3-6
     kind: objective
     title: 將 Claude Code 整合進 CI/CD
     objective: '3.6'
     children:
-    - id: ccar-f-3-6-非互動模式
-      question: CI/CD 中如何以非互動模式執行 Claude Code？
-      path: knowledge/d3/3-6/ccar-f-3-6-非互動模式.md
-    - id: ccar-f-3-6-權限與資料最小化
-      question: CI/CD 中如何落實權限與資料最小化？
-      path: knowledge/d3/3-6/ccar-f-3-6-權限與資料最小化.md
-    - id: ccar-f-3-6-審查準則與偽陽性
-      question: 審查準則與偽陽性是什麼？
-      path: knowledge/d3/3-6/ccar-f-3-6-審查準則與偽陽性.md
-    - id: ccar-f-3-6-失敗處理政策
-      question: 失敗處理政策是什麼？
-      path: knowledge/d3/3-6/ccar-f-3-6-失敗處理政策.md
+    - id: ccar-f-3-6-a
+      kind: topic
+      title: 概念群 A：建立非互動流程
+      children:
+      - id: ccar-f-3-6-01
+        question: CI/CD 中如何以非互動模式執行 Claude Code？
+        path: knowledge/d3/3-6/01.md
+      - id: ccar-f-3-6-02
+        question: CI/CD 中如何落實權限與資料最小化？
+        path: knowledge/d3/3-6/02.md
+    - id: ccar-f-3-6-b
+      kind: topic
+      title: 概念群 B：控制品質與失敗
+      children:
+      - id: ccar-f-3-6-03
+        question: 如何設定審查準則並處理偽陽性？
+        path: knowledge/d3/3-6/03.md
+      - id: ccar-f-3-6-04
+        question: CI/CD 中的失敗處理政策應包含什麼？
+        path: knowledge/d3/3-6/04.md
 - id: ccar-f-d4
   kind: exam_domain
   title: 提示工程與結構化輸出
-  official_title: Domain 4：Prompt Engineering & Structured Output
   children:
   - id: ccar-f-4-1
     kind: objective
     title: 以明確準則提高精確率、降低偽陽性
     objective: '4.1'
     children:
-    - id: ccar-f-4-1-先定義成功再改提示詞
-      question: 如何先定義成功，再改提示詞？
-      path: knowledge/d4/4-1/ccar-f-4-1-先定義成功再改提示詞.md
-    - id: ccar-f-4-1-精確率召回率與業務成本
-      question: 精確率、召回率與業務成本是什麼？
-      path: knowledge/d4/4-1/ccar-f-4-1-精確率召回率與業務成本.md
-    - id: ccar-f-4-1-提示詞的結構
-      question: 可靠提示詞應如何分段組織？
-      path: knowledge/d4/4-1/ccar-f-4-1-提示詞的結構.md
-    - id: ccar-f-4-1-量測
-      question: 如何量測提示詞分類品質？
-      path: knowledge/d4/4-1/ccar-f-4-1-量測.md
+    - id: ccar-f-4-1-a
+      kind: topic
+      title: 概念群 A：定義成功
+      children:
+      - id: ccar-f-4-1-01
+        question: 如何先定義成功，再改提示詞？
+        path: knowledge/d4/4-1/01.md
+      - id: ccar-f-4-1-02
+        question: 精確率、召回率與業務成本如何共同影響門檻？
+        path: knowledge/d4/4-1/02.md
+    - id: ccar-f-4-1-b
+      kind: topic
+      title: 概念群 B：讓提示結構清楚可解析
+      children:
+      - id: ccar-f-4-1-03
+        question: 如何把任務、上下文、限制與輸出格式寫得清楚具體？
+        path: knowledge/d4/4-1/03.md
+      - id: ccar-f-4-1-04
+        question: 可靠提示詞應如何分段組織？
+        path: knowledge/d4/4-1/04.md
+      - id: ccar-f-4-1-05
+        question: 系統提示、角色設定與任務資料如何分工？
+        path: knowledge/d4/4-1/05.md
+      - id: ccar-f-4-1-06
+        question: XML 標籤與文件標記如何組織複雜或多文件提示？
+        path: knowledge/d4/4-1/06.md
+    - id: ccar-f-4-1-c
+      kind: topic
+      title: 概念群 C：量測結果
+      children:
+      - id: ccar-f-4-1-07
+        question: 如何建立能代表真實分布的提示詞評估資料集？
+        path: knowledge/d4/4-1/07.md
+      - id: ccar-f-4-1-08
+        question: 如何用評分規準讓人工與自動評估保持一致？
+        path: knowledge/d4/4-1/08.md
+      - id: ccar-f-4-1-09
+        question: 如何量測提示詞分類品質？
+        path: knowledge/d4/4-1/09.md
   - id: ccar-f-4-2
     kind: objective
     title: 使用少樣本提升一致性與品質
     objective: '4.2'
     children:
-    - id: ccar-f-4-2-少樣本提示解決什麼問題
-      question: 少樣本提示能解決哪些問題？
-      path: knowledge/d4/4-2/ccar-f-4-2-少樣本提示解決什麼問題.md
-    - id: ccar-f-4-2-範例的組成
-      question: 少樣本範例應包含哪些部分？
-      path: knowledge/d4/4-2/ccar-f-4-2-範例的組成.md
-    - id: ccar-f-4-2-避免範例資訊滲漏
-      question: 如何避免範例資訊滲漏？
-      path: knowledge/d4/4-2/ccar-f-4-2-避免範例資訊滲漏.md
+    - id: ccar-f-4-2-a
+      kind: topic
+      title: 概念群 A：判斷是否需要範例
+      children:
+      - id: ccar-f-4-2-01
+        question: 少樣本提示能解決哪些問題？
+        path: knowledge/d4/4-2/01.md
+    - id: ccar-f-4-2-b
+      kind: topic
+      title: 概念群 B：選擇安全範例
+      children:
+      - id: ccar-f-4-2-02
+        question: 少樣本範例應包含哪些部分？
+        path: knowledge/d4/4-2/02.md
+      - id: ccar-f-4-2-03
+        question: 如何避免範例資訊滲漏？
+        path: knowledge/d4/4-2/03.md
+    - id: ccar-f-4-2-c
+      kind: topic
+      title: 概念群 C：不要混淆其他輸出引導方法
+      children:
+      - id: ccar-f-4-2-04
+        question: 少樣本、延伸思考與多輪互動各自適合解決什麼問題？
+        path: knowledge/d4/4-2/04.md
+      - id: ccar-f-4-2-05
+        question: 為什麼不能把已棄用的預填或不可調整的取樣參數當成目前控制手段？
+        path: knowledge/d4/4-2/05.md
   - id: ccar-f-4-3
     kind: objective
     title: 用 JSON Schema 強制結構化輸出
     objective: '4.3'
     children:
-    - id: ccar-f-4-3-兩種互補能力
-      question: JSON 輸出與嚴格工具使用如何分工？
-      path: knowledge/d4/4-3/ccar-f-4-3-兩種互補能力.md
-    - id: ccar-f-4-3-結構描述合規不等於真實性
-      question: 為何結構描述合規不等於事實正確？
-      path: knowledge/d4/4-3/ccar-f-4-3-結構描述合規不等於真實性.md
-    - id: ccar-f-4-3-必填選填與可為空值
-      question: 必填、選填與可為空值是什麼？
-      path: knowledge/d4/4-3/ccar-f-4-3-必填選填與可為空值.md
-    - id: ccar-f-4-3-證據與來源可追溯性
-      question: 證據與來源可追溯性是什麼？
-      path: knowledge/d4/4-3/ccar-f-4-3-證據與來源可追溯性.md
-    - id: ccar-f-4-3-重要限制
-      question: 結構化輸出有哪些重要限制？
-      path: knowledge/d4/4-3/ccar-f-4-3-重要限制.md
+    - id: ccar-f-4-3-a
+      kind: topic
+      title: 概念群 A：選擇結構化機制
+      children:
+      - id: ccar-f-4-3-01
+        question: JSON 輸出與嚴格工具使用如何分工？
+        path: knowledge/d4/4-3/01.md
+      - id: ccar-f-4-3-02
+        question: 必填、選填與可為空值應如何設計？
+        path: knowledge/d4/4-3/02.md
+    - id: ccar-f-4-3-b
+      kind: topic
+      title: 概念群 B：理解結構的邊界
+      children:
+      - id: ccar-f-4-3-03
+        question: 為何結構描述合規不等於事實正確？
+        path: knowledge/d4/4-3/03.md
+      - id: ccar-f-4-3-04
+        question: 如何在輸出中保存證據與來源可追溯性？
+        path: knowledge/d4/4-3/04.md
+      - id: ccar-f-4-3-05
+        question: 結構化輸出有哪些重要限制？
+        path: knowledge/d4/4-3/05.md
   - id: ccar-f-4-4
     kind: objective
     title: 實作驗證、重試與回饋迴圈
     objective: '4.4'
     children:
-    - id: ccar-f-4-4-分層驗證
-      question: 結構化輸出應如何進行分層驗證？
-      path: knowledge/d4/4-4/ccar-f-4-4-分層驗證.md
-    - id: ccar-f-4-4-針對性重試
-      question: 如何設計針對性重試？
-      path: knowledge/d4/4-4/ccar-f-4-4-針對性重試.md
-    - id: ccar-f-4-4-哪些錯誤不可靠重試
-      question: 哪些錯誤不可靠重試？
-      path: knowledge/d4/4-4/ccar-f-4-4-哪些錯誤不可靠重試.md
-    - id: ccar-f-4-4-避免驗證器與生成器共同失效
-      question: 如何避免驗證器與生成器共同失效？
-      path: knowledge/d4/4-4/ccar-f-4-4-避免驗證器與生成器共同失效.md
+    - id: ccar-f-4-4-a
+      kind: topic
+      title: 概念群 A：分層驗證
+      children:
+      - id: ccar-f-4-4-01
+        question: 結構化輸出應如何進行分層驗證？
+        path: knowledge/d4/4-4/01.md
+    - id: ccar-f-4-4-b
+      kind: topic
+      title: 概念群 B：有條件地重試
+      children:
+      - id: ccar-f-4-4-02
+        question: 如何設計針對性重試？
+        path: knowledge/d4/4-4/02.md
+      - id: ccar-f-4-4-03
+        question: 哪些錯誤不適合重試？
+        path: knowledge/d4/4-4/03.md
+    - id: ccar-f-4-4-c
+      kind: topic
+      title: 概念群 C：避免共同盲點
+      children:
+      - id: ccar-f-4-4-04
+        question: 如何避免驗證器與生成器共同失效？
+        path: knowledge/d4/4-4/04.md
   - id: ccar-f-4-5
     kind: objective
     title: 設計高效率批次處理
     objective: '4.5'
     children:
-    - id: ccar-f-4-5-message-batches-的適用情境
-      question: Message Batches 的適用情境是什麼？
-      path: knowledge/d4/4-5/ccar-f-4-5-message-batches-的適用情境.md
-    - id: ccar-f-4-5-請求關聯
-      question: 請求關聯是什麼？
-      path: knowledge/d4/4-5/ccar-f-4-5-請求關聯.md
-    - id: ccar-f-4-5-容量與生命週期
-      question: Message Batches 的容量與結果生命週期如何影響設計？
-      path: knowledge/d4/4-5/ccar-f-4-5-容量與生命週期.md
-    - id: ccar-f-4-5-平台可用性
-      question: 如何確認 Message Batches 的平台可用性？
-      path: knowledge/d4/4-5/ccar-f-4-5-平台可用性.md
+    - id: ccar-f-4-5-a
+      kind: topic
+      title: 概念群 A：判斷是否適合批次
+      children:
+      - id: ccar-f-4-5-01
+        question: Message Batches 的適用情境是什麼？
+        path: knowledge/d4/4-5/01.md
+      - id: ccar-f-4-5-02
+        question: 如何維持批次請求與結果的關聯？
+        path: knowledge/d4/4-5/02.md
+    - id: ccar-f-4-5-b
+      kind: topic
+      title: 概念群 B：管理生命週期
+      children:
+      - id: ccar-f-4-5-03
+        question: Message Batches 的容量與結果生命週期如何影響設計？
+        path: knowledge/d4/4-5/03.md
+      - id: ccar-f-4-5-04
+        question: 如何確認 Message Batches 的平台可用性？
+        path: knowledge/d4/4-5/04.md
   - id: ccar-f-4-6
     kind: objective
     title: 設計多實例與多輪審查
     objective: '4.6'
     children:
-    - id: ccar-f-4-6-多實例審查
-      question: 多實例審查是什麼？
-      path: knowledge/d4/4-6/ccar-f-4-6-多實例審查.md
-    - id: ccar-f-4-6-多輪審查
-      question: 多輪審查是什麼？
-      path: knowledge/d4/4-6/ccar-f-4-6-多輪審查.md
-    - id: ccar-f-4-6-人工審查門檻
-      question: 人工審查門檻是什麼？
-      path: knowledge/d4/4-6/ccar-f-4-6-人工審查門檻.md
+    - id: ccar-f-4-6-a
+      kind: topic
+      title: 概念群 A：增加模型審查
+      children:
+      - id: ccar-f-4-6-01
+        question: 多實例審查是什麼？
+        path: knowledge/d4/4-6/01.md
+      - id: ccar-f-4-6-02
+        question: 多輪審查是什麼？
+        path: knowledge/d4/4-6/02.md
+    - id: ccar-f-4-6-b
+      kind: topic
+      title: 概念群 B：保留人工責任
+      children:
+      - id: ccar-f-4-6-03
+        question: 如何設定人工審查門檻？
+        path: knowledge/d4/4-6/03.md
 - id: ccar-f-d5
   kind: exam_domain
   title: 上下文管理與可靠性
-  official_title: Domain 5：Context Management & Reliability
   children:
   - id: ccar-f-5-1
     kind: objective
     title: 在長互動中保存關鍵對話上下文
     objective: '5.1'
     children:
-    - id: ccar-f-5-1-上下文視窗是工作記憶
-      question: 為何上下文視窗可視為工作記憶？
-      path: knowledge/d5/5-1/ccar-f-5-1-上下文視窗是工作記憶.md
-    - id: ccar-f-5-1-四種資料層
-      question: 長時間代理的四種資料層如何分工？
-      path: knowledge/d5/5-1/ccar-f-5-1-四種資料層.md
-    - id: ccar-f-5-1-上下文壓縮
-      question: 何時應使用上下文壓縮？
-      path: knowledge/d5/5-1/ccar-f-5-1-上下文壓縮.md
-    - id: ccar-f-5-1-結構化筆記
-      question: 結構化筆記是什麼？
-      path: knowledge/d5/5-1/ccar-f-5-1-結構化筆記.md
-    - id: ccar-f-5-1-提示詞快取的角色
-      question: 提示詞快取的角色是什麼？
-      path: knowledge/d5/5-1/ccar-f-5-1-提示詞快取的角色.md
+    - id: ccar-f-5-1-a
+      kind: topic
+      title: 概念群 A：理解有限工作記憶
+      children:
+      - id: ccar-f-5-1-01
+        question: 為何上下文視窗可視為工作記憶？
+        path: knowledge/d5/5-1/01.md
+      - id: ccar-f-5-1-02
+        question: 上下文長度如何影響成本、延遲與注意力？
+        path: knowledge/d5/5-1/02.md
+      - id: ccar-f-5-1-03
+        question: 長時間代理的四種資料層如何分工？
+        path: knowledge/d5/5-1/03.md
+    - id: ccar-f-5-1-b
+      kind: topic
+      title: 概念群 B：避免壓縮遺失關鍵事實
+      children:
+      - id: ccar-f-5-1-04
+        question: 何時應使用上下文壓縮？
+        path: knowledge/d5/5-1/04.md
+      - id: ccar-f-5-1-05
+        question: 為什麼一般摘要可能遺失長任務仍需要的事實？
+        path: knowledge/d5/5-1/05.md
+      - id: ccar-f-5-1-06
+        question: 結構化筆記應保存什麼？
+        path: knowledge/d5/5-1/06.md
+      - id: ccar-f-5-1-07
+        question: Scratchpad 與持久事實區塊如何分工？
+        path: knowledge/d5/5-1/07.md
+      - id: ccar-f-5-1-08
+        question: 何時應透過記憶工具保存跨工作階段資料？
+        path: knowledge/d5/5-1/08.md
+    - id: ccar-f-5-1-c
+      kind: topic
+      title: 概念群 C：控制重複與膨脹
+      children:
+      - id: ccar-f-5-1-09
+        question: 提示詞快取在上下文管理中扮演什麼角色？
+        path: knowledge/d5/5-1/09.md
+      - id: ccar-f-5-1-10
+        question: 如何修剪大型工具輸出而不遺失必要證據？
+        path: knowledge/d5/5-1/10.md
   - id: ccar-f-5-2
     kind: objective
     title: 設計升級處理與歧義處理
     objective: '5.2'
     children:
-    - id: ccar-f-5-2-先區分可自行解決與必須詢問
-      question: 如何先區分可自行解決與必須詢問？
-      path: knowledge/d5/5-2/ccar-f-5-2-先區分可自行解決與必須詢問.md
-    - id: ccar-f-5-2-明確升級處理觸發條件
-      question: 明確升級處理觸發條件是什麼？
-      path: knowledge/d5/5-2/ccar-f-5-2-明確升級處理觸發條件.md
-    - id: ccar-f-5-2-問一個可行動的問題
-      question: 問一個可行動的問題是什麼？
-      path: knowledge/d5/5-2/ccar-f-5-2-問一個可行動的問題.md
-    - id: ccar-f-5-2-人類交接
-      question: 人類交接是什麼？
-      path: knowledge/d5/5-2/ccar-f-5-2-人類交接.md
+    - id: ccar-f-5-2-a
+      kind: topic
+      title: 概念群 A：判斷是否需要詢問
+      children:
+      - id: ccar-f-5-2-01
+        question: 如何區分可自行解決與必須詢問的情況？
+        path: knowledge/d5/5-2/01.md
+      - id: ccar-f-5-2-02
+        question: 如何提出一個可行動的澄清問題？
+        path: knowledge/d5/5-2/02.md
+      - id: ccar-f-5-2-03
+        question: 為什麼空值、無結果與工具失敗必須具有不同語意？
+        path: knowledge/d5/5-2/03.md
+    - id: ccar-f-5-2-b
+      kind: topic
+      title: 概念群 B：升級與交接
+      children:
+      - id: ccar-f-5-2-04
+        question: 明確升級處理觸發條件是什麼？
+        path: knowledge/d5/5-2/04.md
+      - id: ccar-f-5-2-05
+        question: 人類交接應包含什麼？
+        path: knowledge/d5/5-2/05.md
+      - id: ccar-f-5-2-06
+        question: 如何避免交接或錯誤被吞掉而形成靜默失敗？
+        path: knowledge/d5/5-2/06.md
   - id: ccar-f-5-3
     kind: objective
     title: 在多代理系統中傳遞錯誤
     objective: '5.3'
     children:
-    - id: ccar-f-5-3-錯誤是編排資料
-      question: 為何錯誤應被視為編排資料？
-      path: knowledge/d5/5-3/ccar-f-5-3-錯誤是編排資料.md
-    - id: ccar-f-5-3-本機復原與全域復原
-      question: 本機復原與全域復原是什麼？
-      path: knowledge/d5/5-3/ccar-f-5-3-本機復原與全域復原.md
-    - id: ccar-f-5-3-部分成功
-      question: 部分成功是什麼？
-      path: knowledge/d5/5-3/ccar-f-5-3-部分成功.md
-    - id: ccar-f-5-3-重試風暴
-      question: 重試風暴是什麼？
-      path: knowledge/d5/5-3/ccar-f-5-3-重試風暴.md
+    - id: ccar-f-5-3-a
+      kind: topic
+      title: 概念群 A：傳遞與分類狀態
+      children:
+      - id: ccar-f-5-3-01
+        question: 為何錯誤應被視為編排資料？
+        path: knowledge/d5/5-3/01.md
+      - id: ccar-f-5-3-02
+        question: 多代理錯誤應在什麼位置被偵測與捕捉？
+        path: knowledge/d5/5-3/02.md
+      - id: ccar-f-5-3-03
+        question: 部分成功應如何表達？
+        path: knowledge/d5/5-3/03.md
+    - id: ccar-f-5-3-b
+      kind: topic
+      title: 概念群 B：控制復原範圍
+      children:
+      - id: ccar-f-5-3-04
+        question: 本機復原與全域復原有何差異？
+        path: knowledge/d5/5-3/04.md
+      - id: ccar-f-5-3-05
+        question: 何時應重試、替代代理、降級或停止整體工作？
+        path: knowledge/d5/5-3/05.md
+      - id: ccar-f-5-3-06
+        question: 如何避免重試風暴？
+        path: knowledge/d5/5-3/06.md
   - id: ccar-f-5-4
     kind: objective
     title: 在大型程式碼庫探索中管理上下文
     objective: '5.4'
     children:
-    - id: ccar-f-5-4-先建立全貌再深入細節
-      question: 如何先建立全貌，再深入細節？
-      path: knowledge/d5/5-4/ccar-f-5-4-先建立全貌再深入細節.md
-    - id: ccar-f-5-4-本機與整合上下文分離
-      question: 本機與整合上下文分離是什麼？
-      path: knowledge/d5/5-4/ccar-f-5-4-本機與整合上下文分離.md
-    - id: ccar-f-5-4-保存架構圖與決策
-      question: 如何保存架構圖與決策？
-      path: knowledge/d5/5-4/ccar-f-5-4-保存架構圖與決策.md
-    - id: ccar-f-5-4-失效管理
-      question: 何時需要讓程式碼分析結果失效？
-      path: knowledge/d5/5-4/ccar-f-5-4-失效管理.md
+    - id: ccar-f-5-4-a
+      kind: topic
+      title: 概念群 A：建立探索地圖
+      children:
+      - id: ccar-f-5-4-01
+        question: 如何先建立全貌，再深入細節？
+        path: knowledge/d5/5-4/01.md
+      - id: ccar-f-5-4-02
+        question: 何時應把探索工作委派給具有隔離上下文的子代理？
+        path: knowledge/d5/5-4/02.md
+      - id: ccar-f-5-4-03
+        question: 本機與整合上下文為何需要分離？
+        path: knowledge/d5/5-4/03.md
+    - id: ccar-f-5-4-b
+      kind: topic
+      title: 概念群 B：保存與更新理解
+      children:
+      - id: ccar-f-5-4-04
+        question: 如何保存架構圖與決策？
+        path: knowledge/d5/5-4/04.md
+      - id: ccar-f-5-4-05
+        question: 何時需要讓程式碼分析結果失效？
+        path: knowledge/d5/5-4/05.md
   - id: ccar-f-5-5
     kind: objective
     title: 設計人工審查與信心校準
     objective: '5.5'
     children:
-    - id: ccar-f-5-5-自報信心的限制
-      question: 自報信心的限制是什麼？
-      path: knowledge/d5/5-5/ccar-f-5-5-自報信心的限制.md
-    - id: ccar-f-5-5-校準工作流程
-      question: 如何校準人工審查與模型路由？
-      path: knowledge/d5/5-5/ccar-f-5-5-校準工作流程.md
-    - id: ccar-f-5-5-人類審查的容量
-      question: 人類審查的容量是什麼？
-      path: knowledge/d5/5-5/ccar-f-5-5-人類審查的容量.md
+    - id: ccar-f-5-5-a
+      kind: topic
+      title: 概念群 A：校準信心
+      children:
+      - id: ccar-f-5-5-01
+        question: 模型自報信心有哪些限制？
+        path: knowledge/d5/5-5/01.md
+      - id: ccar-f-5-5-02
+        question: 每欄位信心與整體回答信心有何差異？
+        path: knowledge/d5/5-5/02.md
+      - id: ccar-f-5-5-03
+        question: 如何校準人工審查與模型路由？
+        path: knowledge/d5/5-5/03.md
+    - id: ccar-f-5-5-b
+      kind: topic
+      title: 概念群 B：管理審查容量
+      children:
+      - id: ccar-f-5-5-04
+        question: 如何用分層抽樣兼顧高風險案例與一般品質監測？
+        path: knowledge/d5/5-5/04.md
+      - id: ccar-f-5-5-05
+        question: 如何把人類審查容量納入門檻設計？
+        path: knowledge/d5/5-5/05.md
   - id: ccar-f-5-6
     kind: objective
     title: 保存來源可追溯性並處理多來源不確定性
     objective: '5.6'
     children:
-    - id: ccar-f-5-6-主張層級的來源追蹤
-      question: 主張層級的來源追蹤是什麼？
-      path: knowledge/d5/5-6/ccar-f-5-6-主張層級的來源追蹤.md
-    - id: ccar-f-5-6-來源衝突
-      question: 遇到來源衝突時應如何處理？
-      path: knowledge/d5/5-6/ccar-f-5-6-來源衝突.md
-    - id: ccar-f-5-6-區分知識狀態
-      question: 如何區分知識狀態？
-      path: knowledge/d5/5-6/ccar-f-5-6-區分知識狀態.md
+    - id: ccar-f-5-6-a
+      kind: topic
+      title: 概念群 A：追蹤主張來源
+      children:
+      - id: ccar-f-5-6-01
+        question: 主張層級的來源追蹤是什麼？
+        path: knowledge/d5/5-6/01.md
+    - id: ccar-f-5-6-b
+      kind: topic
+      title: 概念群 B：處理衝突與未知
+      children:
+      - id: ccar-f-5-6-02
+        question: 遇到來源衝突時應如何處理？
+        path: knowledge/d5/5-6/02.md
+      - id: ccar-f-5-6-03
+        question: 如何區分已知、推論、衝突與未知？
+        path: knowledge/d5/5-6/03.md

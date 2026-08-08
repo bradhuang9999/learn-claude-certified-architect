@@ -1,346 +1,565 @@
 schema_version: 1
 domain: ccar-f
-persona: 具一般軟體常識、首次學 Claude 的初學者
-walked_at: '2026-08-08'
-entry_point:
-  recommendation: 建議先完成 Claude Basic，或已理解提示詞、Claude API 訊息、工具使用與 MCP 基礎概念。
-  caveat: 此為教材學習建議，不是官方報考資格或官方課程要求。
-sequence_findings:
-  - Domain 1 先建立工作流程、代理、迴圈、子代理與安全控制的共同語彙。
-  - Domain 2 才介紹工具契約與 MCP，避免在代理迴圈之前假定讀者理解工具實作。
-  - Domain 3 建立在 Claude Code、MCP 與工具概念之上；Domain 4 和 5 將其延伸至可靠性與評估。
-  - 首次出現的英文操作術語已以中文意義或具體行為說明；保留必要的 API 識別字。
+reader_assumption: 讀者具備一般軟體開發常識，並已先閱讀此教材內較前面的概念群。
 points:
-  - id: ccar-f-1-1-工作流程與代理的控制權差異
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-1-增強型-llm-與四階段迴圈
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-1-代理迴圈停止理由
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-1-以結構化停止原因控制迴圈
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-1-常見失敗模式
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-1-情境判斷
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-2-協調代理的責任
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-2-何時值得使用多代理
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-2-動態分解與覆蓋範圍
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-2-合併與衝突
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-3-一份完整的委派契約
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-3-上下文傳遞的最小充分原則
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-3-依序或平行建立子代理
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-3-工作階段分支的用途
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-4-提示詞指引不等於保證
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-4-混合架構
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-4-自足的人工交接
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-5-hook-在架構中的角色
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-5-hook提示詞與工具本身如何分工
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-6-三種主要模式
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-6-分解粒度
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-6-目標漂移與無限分解
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-7-工作階段不只是聊天紀錄
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-7-恢復重新開始與分支
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-1-7-過期上下文與冪等性
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-1-模型實際看到什麼
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-1-一份良好說明的組成
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-1-結構描述也是行為設計
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-1-工具粒度
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-1-常見失敗模式
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-2-三種結果必須分開
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-2-錯誤分類
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-2-錯誤內容的設計原則
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-2-協定錯誤與工具執行錯誤
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-3-最小權限同時改善安全與準確度
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-3-tool_choice-的決策
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-3-大型工具集與漸進式能力探索
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-4-mcp-的三種主要原語
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-4-傳輸方式選擇
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-4-claude-code-的三種範圍
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-4-信任與治理
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-4-輸出與上下文
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-5-搜尋與讀取
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-5-修改工具
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-2-5-代理與-mcp-工具
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-1-指示層級
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-1-指示屬於上下文不是強制執行
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-1-import-與規則的差異
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-1-診斷載入問題
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-2-skills-的角色
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-2-核心前置中繼資料
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-2-何時使用-context-fork
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-2-cli-與-agent-sdk-的差異
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-3-適用情境
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-3-目錄指示還是萬用字元規則
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-3-路徑規則不是安全邊界
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-4-規劃模式的價值
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-4-直接執行的適用範圍
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-4-規劃仍需驗證
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-5-有證據的迭代
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-5-保留已通過行為
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-6-非互動模式
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-6-權限與資料最小化
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-6-審查準則與偽陽性
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-3-6-失敗處理政策
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-1-先定義成功再改提示詞
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-1-精確率召回率與業務成本
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-1-提示詞的結構
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-1-量測
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-2-少樣本提示解決什麼問題
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-2-範例的組成
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-2-避免範例資訊滲漏
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-3-兩種互補能力
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-3-結構描述合規不等於真實性
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-3-必填選填與可為空值
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-3-證據與來源可追溯性
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-3-重要限制
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-4-分層驗證
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-4-針對性重試
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-4-哪些錯誤不可靠重試
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-4-避免驗證器與生成器共同失效
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-5-message-batches-的適用情境
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-5-請求關聯
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-5-容量與生命週期
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-5-平台可用性
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-6-多實例審查
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-6-多輪審查
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-4-6-人工審查門檻
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-1-上下文視窗是工作記憶
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-1-四種資料層
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-1-上下文壓縮
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-1-結構化筆記
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-1-提示詞快取的角色
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-2-先區分可自行解決與必須詢問
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-2-明確升級處理觸發條件
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-2-問一個可行動的問題
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-2-人類交接
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-3-錯誤是編排資料
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-3-本機復原與全域復原
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-3-部分成功
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-3-重試風暴
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-4-先建立全貌再深入細節
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-4-本機與整合上下文分離
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-4-保存架構圖與決策
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-4-失效管理
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-5-自報信心的限制
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-5-校準工作流程
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-5-人類審查的容量
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-6-主張層級的來源追蹤
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-6-來源衝突
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
-  - id: ccar-f-5-6-區分知識狀態
-    result: pass
-    note: 題目可在既有順序下理解；回答直接界定概念並提供選擇條件、風險或例子。
+- id: ccar-f-1-1-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：從語言模型走向代理」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-1-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：從語言模型走向代理」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-1-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：從語言模型走向代理」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-1-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：用工具建立行動與觀察」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-1-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：用工具建立行動與觀察」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-1-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：用工具建立行動與觀察」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-1-07
+  result: pass
+  beginner_note: 此題位於「概念群 C：形成代理回饋迴圈」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-1-08
+  result: pass
+  beginner_note: 此題位於「概念群 C：形成代理回饋迴圈」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-1-09
+  result: pass
+  beginner_note: 此題位於「概念群 D：控制迴圈停止」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-1-10
+  result: pass
+  beginner_note: 此題位於「概念群 D：控制迴圈停止」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-1-11
+  result: pass
+  beginner_note: 此題位於「概念群 D：控制迴圈停止」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-1-12
+  result: pass
+  beginner_note: 此題位於「綜合判斷」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-6-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：先建立值得拆解的工作單位」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-6-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：先建立值得拆解的工作單位」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-6-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：先建立值得拆解的工作單位」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-6-04
+  result: pass
+  beginner_note: 此題位於「概念群 A：先建立值得拆解的工作單位」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-6-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：選擇拆解方式」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-6-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：選擇拆解方式」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-6-07
+  result: pass
+  beginner_note: 此題位於「概念群 B：選擇拆解方式」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-6-08
+  result: pass
+  beginner_note: 此題位於「概念群 C：從局部建立全貌」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-6-09
+  result: pass
+  beginner_note: 此題位於「概念群 C：從局部建立全貌」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-6-10
+  result: pass
+  beginner_note: 此題位於「概念群 C：從局部建立全貌」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-6-11
+  result: pass
+  beginner_note: 此題位於「概念群 D：限制重新規劃」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-6-12
+  result: pass
+  beginner_note: 此題位於「概念群 D：限制重新規劃」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-2-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：多代理的適用條件」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-2-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：多代理的適用條件」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-2-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：先讓拓撲配合任務資料流」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-2-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：先讓拓撲配合任務資料流」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-2-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：先讓拓撲配合任務資料流」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-2-06
+  result: pass
+  beginner_note: 此題位於「概念群 C：設計中心輻射式分工」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-2-07
+  result: pass
+  beginner_note: 此題位於「概念群 C：設計中心輻射式分工」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-2-08
+  result: pass
+  beginner_note: 此題位於「概念群 C：設計中心輻射式分工」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-2-09
+  result: pass
+  beginner_note: 此題位於「概念群 D：聚合與補缺」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-2-10
+  result: pass
+  beginner_note: 此題位於「概念群 D：聚合與補缺」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-3-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：定義子代理」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-3-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：定義子代理」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-3-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：傳遞足夠脈絡」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-3-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：傳遞足夠脈絡」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-3-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：傳遞足夠脈絡」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-3-06
+  result: pass
+  beginner_note: 此題位於「概念群 C：讓交接可驗證」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-3-07
+  result: pass
+  beginner_note: 此題位於「概念群 C：讓交接可驗證」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-3-08
+  result: pass
+  beginner_note: 此題位於「概念群 C：讓交接可驗證」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-3-09
+  result: pass
+  beginner_note: 此題位於「概念群 D：安排建立方式」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-4-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：從提示指引走向強制控制」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-4-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：從提示指引走向強制控制」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-4-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：追蹤多事項流程」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-4-04
+  result: pass
+  beginner_note: 此題位於「概念群 C：交給人工繼續決策」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-4-05
+  result: pass
+  beginner_note: 此題位於「綜合判斷」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-5-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：理解攔截時機」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-5-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：理解攔截時機」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-5-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：整理工具結果」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-5-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：整理工具結果」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-5-05
+  result: pass
+  beginner_note: 此題位於「概念群 C：分配控制責任」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-7-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：先決定狀態放在哪裡」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-7-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：先決定狀態放在哪裡」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-7-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：先決定狀態放在哪裡」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-7-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：建立可恢復狀態」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-7-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：建立可恢復狀態」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-7-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：建立可恢復狀態」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-7-07
+  result: pass
+  beginner_note: 此題位於「概念群 C：選擇延續方式」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-7-08
+  result: pass
+  beginner_note: 此題位於「概念群 C：選擇延續方式」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-7-09
+  result: pass
+  beginner_note: 此題位於「概念群 D：安全恢復與降級」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-7-10
+  result: pass
+  beginner_note: 此題位於「概念群 D：安全恢復與降級」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-1-7-11
+  result: pass
+  beginner_note: 此題位於「概念群 D：安全恢復與降級」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-1-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：以描述驅動正確路由」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-1-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：以描述驅動正確路由」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-1-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：用結構描述限制輸入」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-1-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：用結構描述限制輸入」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-1-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：用結構描述限制輸入」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-1-06
+  result: pass
+  beginner_note: 此題位於「概念群 C：設計適當邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-1-07
+  result: pass
+  beginner_note: 此題位於「概念群 C：設計適當邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-2-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：區分結果類型」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-2-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：區分結果類型」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-2-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：讓錯誤可以被處理」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-2-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：讓錯誤可以被處理」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-2-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：讓錯誤可以被處理」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-3-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：縮小能力範圍」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-3-02
+  result: pass
+  beginner_note: 此題位於「概念群 B：控制工具選擇」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-3-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：控制工具選擇」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-4-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：理解 MCP 解決的問題」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-4-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：理解 MCP 解決的問題」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-4-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：理解 MCP 解決的問題」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-4-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：選擇連線與設定」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-4-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：選擇連線與設定」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-4-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：選擇連線與設定」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-4-07
+  result: pass
+  beginner_note: 此題位於「概念群 C：理解進階協定能力」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-4-08
+  result: pass
+  beginner_note: 此題位於「概念群 C：理解進階協定能力」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-4-09
+  result: pass
+  beginner_note: 此題位於「概念群 D：進入正式環境」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-4-10
+  result: pass
+  beginner_note: 此題位於「概念群 D：進入正式環境」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-4-11
+  result: pass
+  beginner_note: 此題位於「概念群 D：進入正式環境」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-5-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：理解 Claude Code 的執行環境」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-5-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：理解 Claude Code 的執行環境」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-5-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：探索與修改」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-5-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：探索與修改」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-5-05
+  result: pass
+  beginner_note: 此題位於「概念群 C：擴張能力」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-2-5-06
+  result: pass
+  beginner_note: 此題位於「概念群 C：擴張能力」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-1-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：載入與組織指示」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-1-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：載入與組織指示」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-1-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：載入與組織指示」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-1-04
+  result: pass
+  beginner_note: 此題位於「概念群 A：載入與組織指示」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-1-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：邊界與診斷」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-1-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：邊界與診斷」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-2-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：區分命令與 Skills」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-2-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：區分命令與 Skills」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-2-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：區分命令與 Skills」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-2-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：定義可重用能力」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-2-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：定義可重用能力」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-2-06
+  result: pass
+  beginner_note: 此題位於「概念群 C：選擇執行脈絡」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-2-07
+  result: pass
+  beginner_note: 此題位於「概念群 C：選擇執行脈絡」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-3-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：選擇規則範圍」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-3-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：選擇規則範圍」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-3-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：選擇規則範圍」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-3-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：理解限制」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-4-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：選擇工作模式」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-4-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：選擇工作模式」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-4-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：核准後仍要驗證」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-5-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：證據驅動修改」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-5-02
+  result: pass
+  beginner_note: 此題位於「概念群 B：避免回歸」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-6-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立非互動流程」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-6-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立非互動流程」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-6-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：控制品質與失敗」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-3-6-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：控制品質與失敗」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-1-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：定義成功」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-1-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：定義成功」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-1-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：讓提示結構清楚可解析」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-1-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：讓提示結構清楚可解析」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-1-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：讓提示結構清楚可解析」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-1-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：讓提示結構清楚可解析」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-1-07
+  result: pass
+  beginner_note: 此題位於「概念群 C：量測結果」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-1-08
+  result: pass
+  beginner_note: 此題位於「概念群 C：量測結果」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-1-09
+  result: pass
+  beginner_note: 此題位於「概念群 C：量測結果」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-2-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：判斷是否需要範例」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-2-02
+  result: pass
+  beginner_note: 此題位於「概念群 B：選擇安全範例」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-2-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：選擇安全範例」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-2-04
+  result: pass
+  beginner_note: 此題位於「概念群 C：不要混淆其他輸出引導方法」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-2-05
+  result: pass
+  beginner_note: 此題位於「概念群 C：不要混淆其他輸出引導方法」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-3-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：選擇結構化機制」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-3-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：選擇結構化機制」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-3-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：理解結構的邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-3-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：理解結構的邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-3-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：理解結構的邊界」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-4-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：分層驗證」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-4-02
+  result: pass
+  beginner_note: 此題位於「概念群 B：有條件地重試」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-4-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：有條件地重試」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-4-04
+  result: pass
+  beginner_note: 此題位於「概念群 C：避免共同盲點」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-5-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：判斷是否適合批次」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-5-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：判斷是否適合批次」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-5-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：管理生命週期」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-5-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：管理生命週期」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-6-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：增加模型審查」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-6-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：增加模型審查」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-4-6-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：保留人工責任」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-1-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：理解有限工作記憶」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-1-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：理解有限工作記憶」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-1-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：理解有限工作記憶」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-1-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：避免壓縮遺失關鍵事實」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-1-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：避免壓縮遺失關鍵事實」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-1-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：避免壓縮遺失關鍵事實」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-1-07
+  result: pass
+  beginner_note: 此題位於「概念群 B：避免壓縮遺失關鍵事實」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-1-08
+  result: pass
+  beginner_note: 此題位於「概念群 B：避免壓縮遺失關鍵事實」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-1-09
+  result: pass
+  beginner_note: 此題位於「概念群 C：控制重複與膨脹」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-1-10
+  result: pass
+  beginner_note: 此題位於「概念群 C：控制重複與膨脹」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-2-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：判斷是否需要詢問」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-2-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：判斷是否需要詢問」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-2-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：判斷是否需要詢問」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-2-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：升級與交接」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-2-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：升級與交接」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-2-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：升級與交接」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-3-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：傳遞與分類狀態」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-3-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：傳遞與分類狀態」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-3-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：傳遞與分類狀態」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-3-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：控制復原範圍」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-3-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：控制復原範圍」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-3-06
+  result: pass
+  beginner_note: 此題位於「概念群 B：控制復原範圍」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-4-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立探索地圖」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-4-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立探索地圖」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-4-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：建立探索地圖」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-4-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：保存與更新理解」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-4-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：保存與更新理解」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-5-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：校準信心」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-5-02
+  result: pass
+  beginner_note: 此題位於「概念群 A：校準信心」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-5-03
+  result: pass
+  beginner_note: 此題位於「概念群 A：校準信心」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-5-04
+  result: pass
+  beginner_note: 此題位於「概念群 B：管理審查容量」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-5-05
+  result: pass
+  beginner_note: 此題位於「概念群 B：管理審查容量」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-6-01
+  result: pass
+  beginner_note: 此題位於「概念群 A：追蹤主張來源」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-6-02
+  result: pass
+  beginner_note: 此題位於「概念群 B：處理衝突與未知」之下，承接同 objective 前面的問題並引入下一個判斷。
+- id: ccar-f-5-6-03
+  result: pass
+  beginner_note: 此題位於「概念群 B：處理衝突與未知」之下，承接同 objective 前面的問題並引入下一個判斷。

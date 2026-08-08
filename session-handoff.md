@@ -25,6 +25,13 @@
   緊湊上方工具列，保留這個基調以避免新頁面和既有網站脫節。
 - 程式碼區塊沿用既有閱讀頁：`.code-block` 包含語言標籤、右上角複製按鈕與深色面板；必須保留
   `.code-block pre code` 的透明底覆寫，否則行內 `code` 的淺底會讓區塊內容無法閱讀。
+- `curriculum-blueprints/` 是正式教材產生前的非出版設計工件。目前以 `zh-Hant/ccar-f.md` 與
+  `zh-Hant/ccar-p.md` 兩棵簡潔故事樹取代逐 Objective 細版設計；兩份檔案完整涵蓋 30／37 個
+  objectives。故事樹已依 `ref/docs-ori/` 的原始長文節拍重整，原文只提供敘事、Exam Guide 仍是
+  範圍邊界。原文中具有獨立判斷價值的 H2 必須在樹中有對應問題，不能因精簡故事而遺失；目前
+  已完成 18／24 章的 H2 層走查，故事樹目前有 187／218 個候選問題。
+- 依使用者決策，舊 `docs/zh-Hant/` 教材已移除；CCAR-F 只依故事樹與 `ref/docs-ori/CCAR-F/` 重建為 187 題、5 domains、30 objectives。
+  起草草稿位於 `/tmp/ccar-f-drafts/`，不屬出版物；主審已擋下並修正 Domain 2 重複題與 Domain 4 共用答案。
 
 ## 操作命令
 
@@ -40,3 +47,5 @@
 - 請勿讓 CCAO-F、CCDV-F 的 planned domain 顯示為已發布。
 - objective coverage 仍不代表 exam readiness；尚未完成 CCAR-F hands-on、CCAR-P 端到端練習和情境評量。
 - 下一項功能是 `exam-f-hands-on`；依既有使用者決策，開始前仍須確認實作環境成本。
+- 重建期間使用者選擇暫不支援網站：Basic、CCAR-P、Glossary 與完整 manifest 尚未重建，故
+  `validate_site.py`／`./init.sh` 會暫時失敗；不得把這個中間狀態當成完成。下一步是以相同流程重建 CCAR-P。

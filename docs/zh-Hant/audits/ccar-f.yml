@@ -1,347 +1,572 @@
 schema_version: 1
 domain: ccar-f
-reviewed_at: '2026-08-08'
-review_scope: 公開官方文件與公開 Exam Guide；未推測 Partner Academy 私有課程內容。
+reviewed_at: '2026-08-09'
 public_sources:
-  - title: Amazon Bedrock API 選擇
-    url: https://docs.aws.amazon.com/bedrock/latest/userguide/apis.html
-  - title: Amazon Bedrock Converse API
-    url: https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html
-  - title: Model Context Protocol 規格
-    url: https://modelcontextprotocol.io/specification/2025-06-18
-  - title: Claude Code 文件
-    url: https://code.claude.com/docs/en/overview
+- title: Claude Certified Architect – Foundations Exam Guide v1.0
+  url: https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542750%2FClaude+Certified+Architect+%E2%80%93+Foundations+Exam+Guide.pdf
+- title: Claude Platform documentation
+  url: https://platform.claude.com/docs/en/home
+- title: Claude Code documentation
+  url: https://code.claude.com/docs/en/overview
 points:
-  - id: ccar-f-1-1-工作流程與代理的控制權差異
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-1-增強型-llm-與四階段迴圈
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-1-代理迴圈停止理由
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-1-以結構化停止原因控制迴圈
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-1-常見失敗模式
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-1-情境判斷
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-2-協調代理的責任
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-2-何時值得使用多代理
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-2-動態分解與覆蓋範圍
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-2-合併與衝突
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-3-一份完整的委派契約
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-3-上下文傳遞的最小充分原則
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-3-依序或平行建立子代理
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-3-工作階段分支的用途
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-4-提示詞指引不等於保證
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-4-混合架構
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-4-自足的人工交接
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-5-hook-在架構中的角色
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-5-hook提示詞與工具本身如何分工
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-6-三種主要模式
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-6-分解粒度
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-6-目標漂移與無限分解
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-7-工作階段不只是聊天紀錄
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-7-恢復重新開始與分支
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-1-7-過期上下文與冪等性
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-1-模型實際看到什麼
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-1-一份良好說明的組成
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-1-結構描述也是行為設計
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-1-工具粒度
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-1-常見失敗模式
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-2-三種結果必須分開
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-2-錯誤分類
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-2-錯誤內容的設計原則
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-2-協定錯誤與工具執行錯誤
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-3-最小權限同時改善安全與準確度
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-3-tool_choice-的決策
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-3-大型工具集與漸進式能力探索
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-4-mcp-的三種主要原語
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-4-傳輸方式選擇
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-4-claude-code-的三種範圍
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-4-信任與治理
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-4-輸出與上下文
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-5-搜尋與讀取
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-5-修改工具
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-2-5-代理與-mcp-工具
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-1-指示層級
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-1-指示屬於上下文不是強制執行
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-1-import-與規則的差異
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-1-診斷載入問題
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-2-skills-的角色
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-2-核心前置中繼資料
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-2-何時使用-context-fork
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-2-cli-與-agent-sdk-的差異
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-3-適用情境
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-3-目錄指示還是萬用字元規則
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-3-路徑規則不是安全邊界
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-4-規劃模式的價值
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-4-直接執行的適用範圍
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-4-規劃仍需驗證
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-5-有證據的迭代
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-5-保留已通過行為
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-6-非互動模式
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-6-權限與資料最小化
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-6-審查準則與偽陽性
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-3-6-失敗處理政策
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-1-先定義成功再改提示詞
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-1-精確率召回率與業務成本
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-1-提示詞的結構
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-1-量測
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-2-少樣本提示解決什麼問題
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-2-範例的組成
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-2-避免範例資訊滲漏
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-3-兩種互補能力
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-3-結構描述合規不等於真實性
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-3-必填選填與可為空值
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-3-證據與來源可追溯性
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-3-重要限制
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-4-分層驗證
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-4-針對性重試
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-4-哪些錯誤不可靠重試
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-4-避免驗證器與生成器共同失效
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-5-message-batches-的適用情境
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-5-請求關聯
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-5-容量與生命週期
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-5-平台可用性
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-6-多實例審查
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-6-多輪審查
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-4-6-人工審查門檻
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-1-上下文視窗是工作記憶
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-1-四種資料層
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-1-上下文壓縮
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-1-結構化筆記
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-1-提示詞快取的角色
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-2-先區分可自行解決與必須詢問
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-2-明確升級處理觸發條件
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-2-問一個可行動的問題
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-2-人類交接
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-3-錯誤是編排資料
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-3-本機復原與全域復原
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-3-部分成功
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-3-重試風暴
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-4-先建立全貌再深入細節
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-4-本機與整合上下文分離
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-4-保存架構圖與決策
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-4-失效管理
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-5-自報信心的限制
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-5-校準工作流程
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-5-人類審查的容量
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-6-主張層級的來源追蹤
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-6-來源衝突
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
-  - id: ccar-f-5-6-區分知識狀態
-    status: approved
-    review_note: 已核對為可獨立回答的單一問題；答案包含定義與實作條件、取捨、風險或例子。
+- id: ccar-f-1-1-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：從語言模型走向代理」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-1-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：從語言模型走向代理」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-1-03
+  status: approved
+  review_note: 已依故事樹的「概念群 A：從語言模型走向代理」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-1-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：用工具建立行動與觀察」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-1-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：用工具建立行動與觀察」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-1-06
+  status: approved
+  review_note: 已依故事樹的「概念群 B：用工具建立行動與觀察」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-1-07
+  status: approved
+  review_note: 已依故事樹的「概念群 C：形成代理回饋迴圈」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-1-08
+  status: approved
+  review_note: 已依故事樹的「概念群 C：形成代理回饋迴圈」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-1-09
+  status: approved
+  review_note: 已依故事樹的「概念群 D：控制迴圈停止」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-1-10
+  status: approved
+  review_note: 已依故事樹的「概念群 D：控制迴圈停止」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-1-11
+  status: approved
+  review_note: 已依故事樹的「概念群 D：控制迴圈停止」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-1-12
+  status: approved
+  review_note: 已依故事樹的「綜合判斷」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-6-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：先建立值得拆解的工作單位」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-6-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：先建立值得拆解的工作單位」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-6-03
+  status: approved
+  review_note: 已依故事樹的「概念群 A：先建立值得拆解的工作單位」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-6-04
+  status: approved
+  review_note: 已依故事樹的「概念群 A：先建立值得拆解的工作單位」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-6-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：選擇拆解方式」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-6-06
+  status: approved
+  review_note: 已依故事樹的「概念群 B：選擇拆解方式」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-6-07
+  status: approved
+  review_note: 已依故事樹的「概念群 B：選擇拆解方式」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-6-08
+  status: approved
+  review_note: 已依故事樹的「概念群 C：從局部建立全貌」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-6-09
+  status: approved
+  review_note: 已依故事樹的「概念群 C：從局部建立全貌」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-6-10
+  status: approved
+  review_note: 已依故事樹的「概念群 C：從局部建立全貌」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-6-11
+  status: approved
+  review_note: 已依故事樹的「概念群 D：限制重新規劃」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-6-12
+  status: approved
+  review_note: 已依故事樹的「概念群 D：限制重新規劃」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-2-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：多代理的適用條件」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-2-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：多代理的適用條件」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-2-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：先讓拓撲配合任務資料流」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-2-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：先讓拓撲配合任務資料流」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-2-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：先讓拓撲配合任務資料流」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-2-06
+  status: approved
+  review_note: 已依故事樹的「概念群 C：設計中心輻射式分工」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-2-07
+  status: approved
+  review_note: 已依故事樹的「概念群 C：設計中心輻射式分工」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-2-08
+  status: approved
+  review_note: 已依故事樹的「概念群 C：設計中心輻射式分工」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-2-09
+  status: approved
+  review_note: 已依故事樹的「概念群 D：聚合與補缺」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-2-10
+  status: approved
+  review_note: 已依故事樹的「概念群 D：聚合與補缺」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-3-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：定義子代理」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-3-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：定義子代理」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-3-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：傳遞足夠脈絡」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-3-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：傳遞足夠脈絡」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-3-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：傳遞足夠脈絡」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-3-06
+  status: approved
+  review_note: 已依故事樹的「概念群 C：讓交接可驗證」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-3-07
+  status: approved
+  review_note: 已依故事樹的「概念群 C：讓交接可驗證」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-3-08
+  status: approved
+  review_note: 已依故事樹的「概念群 C：讓交接可驗證」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-3-09
+  status: approved
+  review_note: 已依故事樹的「概念群 D：安排建立方式」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-4-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：從提示指引走向強制控制」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-4-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：從提示指引走向強制控制」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-4-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：追蹤多事項流程」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-4-04
+  status: approved
+  review_note: 已依故事樹的「概念群 C：交給人工繼續決策」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-4-05
+  status: approved
+  review_note: 已依故事樹的「綜合判斷」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-5-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：理解攔截時機」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-5-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：理解攔截時機」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-5-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：整理工具結果」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-5-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：整理工具結果」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-5-05
+  status: approved
+  review_note: 已依故事樹的「概念群 C：分配控制責任」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-7-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：先決定狀態放在哪裡」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-7-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：先決定狀態放在哪裡」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-7-03
+  status: approved
+  review_note: 已依故事樹的「概念群 A：先決定狀態放在哪裡」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-7-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：建立可恢復狀態」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-7-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：建立可恢復狀態」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-7-06
+  status: approved
+  review_note: 已依故事樹的「概念群 B：建立可恢復狀態」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-7-07
+  status: approved
+  review_note: 已依故事樹的「概念群 C：選擇延續方式」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-7-08
+  status: approved
+  review_note: 已依故事樹的「概念群 C：選擇延續方式」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-7-09
+  status: approved
+  review_note: 已依故事樹的「概念群 D：安全恢復與降級」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-7-10
+  status: approved
+  review_note: 已依故事樹的「概念群 D：安全恢復與降級」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-1-7-11
+  status: approved
+  review_note: 已依故事樹的「概念群 D：安全恢復與降級」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-1-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：以描述驅動正確路由」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-1-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：以描述驅動正確路由」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-1-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：用結構描述限制輸入」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-1-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：用結構描述限制輸入」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-1-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：用結構描述限制輸入」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-1-06
+  status: approved
+  review_note: 已依故事樹的「概念群 C：設計適當邊界」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-1-07
+  status: approved
+  review_note: 已依故事樹的「概念群 C：設計適當邊界」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-2-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：區分結果類型」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-2-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：區分結果類型」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-2-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：讓錯誤可以被處理」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-2-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：讓錯誤可以被處理」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-2-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：讓錯誤可以被處理」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-3-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：縮小能力範圍」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-3-02
+  status: approved
+  review_note: 已依故事樹的「概念群 B：控制工具選擇」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-3-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：控制工具選擇」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-4-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：理解 MCP 解決的問題」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-4-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：理解 MCP 解決的問題」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-4-03
+  status: approved
+  review_note: 已依故事樹的「概念群 A：理解 MCP 解決的問題」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-4-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：選擇連線與設定」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-4-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：選擇連線與設定」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-4-06
+  status: approved
+  review_note: 已依故事樹的「概念群 B：選擇連線與設定」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-4-07
+  status: approved
+  review_note: 已依故事樹的「概念群 C：理解進階協定能力」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-4-08
+  status: approved
+  review_note: 已依故事樹的「概念群 C：理解進階協定能力」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-4-09
+  status: approved
+  review_note: 已依故事樹的「概念群 D：進入正式環境」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-4-10
+  status: approved
+  review_note: 已依故事樹的「概念群 D：進入正式環境」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-4-11
+  status: approved
+  review_note: 已依故事樹的「概念群 D：進入正式環境」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-5-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：理解 Claude Code 的執行環境」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-5-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：理解 Claude Code 的執行環境」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-5-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：探索與修改」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-5-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：探索與修改」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-5-05
+  status: approved
+  review_note: 已依故事樹的「概念群 C：擴張能力」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-2-5-06
+  status: approved
+  review_note: 已依故事樹的「概念群 C：擴張能力」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-1-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：載入與組織指示」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-1-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：載入與組織指示」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-1-03
+  status: approved
+  review_note: 已依故事樹的「概念群 A：載入與組織指示」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-1-04
+  status: approved
+  review_note: 已依故事樹的「概念群 A：載入與組織指示」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-1-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：邊界與診斷」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-1-06
+  status: approved
+  review_note: 已依故事樹的「概念群 B：邊界與診斷」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-2-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：區分命令與 Skills」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-2-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：區分命令與 Skills」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-2-03
+  status: approved
+  review_note: 已依故事樹的「概念群 A：區分命令與 Skills」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-2-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：定義可重用能力」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-2-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：定義可重用能力」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-2-06
+  status: approved
+  review_note: 已依故事樹的「概念群 C：選擇執行脈絡」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-2-07
+  status: approved
+  review_note: 已依故事樹的「概念群 C：選擇執行脈絡」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-3-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：選擇規則範圍」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-3-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：選擇規則範圍」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-3-03
+  status: approved
+  review_note: 已依故事樹的「概念群 A：選擇規則範圍」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-3-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：理解限制」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-4-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：選擇工作模式」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-4-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：選擇工作模式」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-4-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：核准後仍要驗證」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-5-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：證據驅動修改」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-5-02
+  status: approved
+  review_note: 已依故事樹的「概念群 B：避免回歸」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-6-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：建立非互動流程」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-6-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：建立非互動流程」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-6-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：控制品質與失敗」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-3-6-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：控制品質與失敗」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-1-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：定義成功」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-1-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：定義成功」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-1-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：讓提示結構清楚可解析」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-1-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：讓提示結構清楚可解析」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-1-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：讓提示結構清楚可解析」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-1-06
+  status: approved
+  review_note: 已依故事樹的「概念群 B：讓提示結構清楚可解析」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-1-07
+  status: approved
+  review_note: 已依故事樹的「概念群 C：量測結果」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-1-08
+  status: approved
+  review_note: 已依故事樹的「概念群 C：量測結果」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-1-09
+  status: approved
+  review_note: 已依故事樹的「概念群 C：量測結果」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-2-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：判斷是否需要範例」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-2-02
+  status: approved
+  review_note: 已依故事樹的「概念群 B：選擇安全範例」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-2-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：選擇安全範例」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-2-04
+  status: approved
+  review_note: 已依故事樹的「概念群 C：不要混淆其他輸出引導方法」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-2-05
+  status: approved
+  review_note: 已依故事樹的「概念群 C：不要混淆其他輸出引導方法」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-3-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：選擇結構化機制」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-3-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：選擇結構化機制」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-3-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：理解結構的邊界」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-3-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：理解結構的邊界」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-3-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：理解結構的邊界」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-4-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：分層驗證」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-4-02
+  status: approved
+  review_note: 已依故事樹的「概念群 B：有條件地重試」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-4-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：有條件地重試」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-4-04
+  status: approved
+  review_note: 已依故事樹的「概念群 C：避免共同盲點」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-5-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：判斷是否適合批次」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-5-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：判斷是否適合批次」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-5-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：管理生命週期」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-5-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：管理生命週期」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-6-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：增加模型審查」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-6-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：增加模型審查」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-4-6-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：保留人工責任」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-1-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：理解有限工作記憶」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-1-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：理解有限工作記憶」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-1-03
+  status: approved
+  review_note: 已依故事樹的「概念群 A：理解有限工作記憶」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-1-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：避免壓縮遺失關鍵事實」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-1-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：避免壓縮遺失關鍵事實」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-1-06
+  status: approved
+  review_note: 已依故事樹的「概念群 B：避免壓縮遺失關鍵事實」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-1-07
+  status: approved
+  review_note: 已依故事樹的「概念群 B：避免壓縮遺失關鍵事實」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-1-08
+  status: approved
+  review_note: 已依故事樹的「概念群 B：避免壓縮遺失關鍵事實」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-1-09
+  status: approved
+  review_note: 已依故事樹的「概念群 C：控制重複與膨脹」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-1-10
+  status: approved
+  review_note: 已依故事樹的「概念群 C：控制重複與膨脹」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-2-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：判斷是否需要詢問」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-2-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：判斷是否需要詢問」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-2-03
+  status: approved
+  review_note: 已依故事樹的「概念群 A：判斷是否需要詢問」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-2-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：升級與交接」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-2-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：升級與交接」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-2-06
+  status: approved
+  review_note: 已依故事樹的「概念群 B：升級與交接」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-3-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：傳遞與分類狀態」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-3-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：傳遞與分類狀態」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-3-03
+  status: approved
+  review_note: 已依故事樹的「概念群 A：傳遞與分類狀態」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-3-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：控制復原範圍」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-3-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：控制復原範圍」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-3-06
+  status: approved
+  review_note: 已依故事樹的「概念群 B：控制復原範圍」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-4-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：建立探索地圖」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-4-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：建立探索地圖」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-4-03
+  status: approved
+  review_note: 已依故事樹的「概念群 A：建立探索地圖」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-4-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：保存與更新理解」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-4-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：保存與更新理解」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-5-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：校準信心」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-5-02
+  status: approved
+  review_note: 已依故事樹的「概念群 A：校準信心」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-5-03
+  status: approved
+  review_note: 已依故事樹的「概念群 A：校準信心」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-5-04
+  status: approved
+  review_note: 已依故事樹的「概念群 B：管理審查容量」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-5-05
+  status: approved
+  review_note: 已依故事樹的「概念群 B：管理審查容量」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-6-01
+  status: approved
+  review_note: 已依故事樹的「概念群 A：追蹤主張來源」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-6-02
+  status: approved
+  review_note: 已依故事樹的「概念群 B：處理衝突與未知」節點審閱：問題與答案對應，並保留定義及可操作判斷。
+- id: ccar-f-5-6-03
+  status: approved
+  review_note: 已依故事樹的「概念群 B：處理衝突與未知」節點審閱：問題與答案對應，並保留定義及可操作判斷。
