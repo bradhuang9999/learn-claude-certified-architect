@@ -1,90 +1,32 @@
-# 中文認證課程編寫與出版規格
+# 知識點教材編寫與出版規格
 
-本規格適用於 CCAR-F 與 CCAR-P。教材以官方 Exam Guide 為範圍邊界，以
-Anthropic、Claude Platform、Claude Code 與 MCP 的公開官方文件為技術內容來源。
-Partner Academy 中無法公開存取的 lesson 不視為已翻譯，也不以推測內容冒充官方教材。
+教材事實來源是 `docs/zh-Hant/`。每個發布中的 domain 必須有自己的 `domain.yml`，
+以樹狀方式列出課程、exam domain、objective、主題與知識點。網站與出版包都由
+`curriculum.json` 讀取；該檔案必須由 `python3 scripts/build_curriculum.py` 產生。
 
-## 本階段範圍
+## 知識點格式
 
-本階段一次完成：
+- 一個 Markdown 檔只回答一個簡短問題，第一個 H1 必須是該問題。
+- 問題文字必須與 `domain.yml` 的 `question` 相同。
+- 正文以自然繁體中文說明概念、條件、選型與失敗模式；必要產品名、API、協定與英文
+  考試術語保留英文，首次出現附中文意義。
+- 不要使用章節導覽、上一頁／下一頁、重複學習目標或 EPUB 專用文字。
+- 若一段內容能拆成兩個可獨立回想的問題，就拆開；不可把多個無關概念塞進同一答案。
+- 圖、Mermaid、表格與程式碼前後必須有文字說明，讓答案離開視覺元件仍可理解。
 
-- CCAR-F 完整中文學習課程；
-- CCAR-P 完整中文學習課程；
-- 每個 exam objective 的來源與章節對照；
-- 統一術語、章節導覽與官方來源。
+## 考綱與來源邊界
 
-本階段暫不包含：
+- CCAR-F 與 CCAR-P 的樹狀 objective 以當期公開 Exam Guide 為範圍邊界；編譯器檢查
+  分別有 30 與 37 個 objective。
+- `domain.yml` 的 guide 欄位記錄指南名稱、版本與網址；不要求逐知識點 source-id。
+- 技術內容仍應依公開 Anthropic、Claude Platform、Claude Code、MCP、Engineering、
+  Research、Cookbook 與 SDK 文件撰寫。
+- Partner Academy 未公開的 lesson body 不得被描述成已翻譯或引用。
+- objective coverage 不是 exam readiness；Lab、題庫與模擬考要另行追蹤。
 
-- 實作 Lab；
-- 自編題庫；
-- 模擬考；
-- 題庫與學習進度網站功能。
+## 發布前
 
-上述項目可在教材本文完成後加入，不影響本文的章節編號與連結。
-
-## 內容來源優先順序
-
-1. 當期官方 CCAR-F／CCAR-P Exam Guide。
-2. Claude Platform 官方文件。
-3. Claude Code 官方文件。
-4. Anthropic Engineering 與 Research。
-5. Model Context Protocol 官方文件與 specification。
-6. Anthropic 官方 Cookbook、SDK reference 與公開範例。
-
-`ref/` 中的 PDF 不參與本階段教材編寫。若日後需要查漏補缺，只能作為次要線索，
-不能覆蓋較新的官方文件。
-
-## 每章最低內容要求
-
-每個 exam objective 的教材必須包含：
-
-1. **學習成果**：讀完後能做出的判斷或說明。
-2. **核心概念**：完整解釋原理，而非只列考綱條目。
-3. **架構或操作流程**：用連續文字解說輸入、處理、輸出及失敗路徑。
-4. **選型與取捨**：說明何時使用、何時不使用，以及成本、延遲、可靠性和風險。
-5. **常見失敗模式**：指出看似合理但不適用的設計。
-6. **情境判斷**：用短案例呈現考試可能要求的架構決策，但不編成模擬題。
-7. **本章摘要**：以適合朗讀的完整句子收束。
-8. **官方來源**：直接連結到支持本章內容的官方頁面。
-
-若只有 task statement、名詞清單或 learning objectives，不視為完整教材。
-
-## 可讀性規範
-
-- 以標準 Markdown 標題建立層級，不用 HTML 模擬標題。
-- 每個檔案只有一個一級標題。
-- 標題應能在離開側邊欄後獨立理解，避免「其他」、「補充」等模糊名稱。
-- 第一次出現的縮寫要同時寫出英文全名與中文意義。
-- 保留考試會出現的英文術語，但以中文句子解釋。
-- 表格之後補一段文字結論；關鍵知識不得只存在表格。
-- 程式碼之前說明目的，之後說明結果；朗讀時即使略過程式碼仍能理解概念。
-- 圖、Mermaid 或 ASCII flow 後面提供等價的文字敘述。
-- 避免大量括號、箭頭串列及只有名詞的 bullet，改用可自然朗讀的完整句子。
-- 每章保持合理長度；過長主題拆成可獨立閱讀的章節。
-- 內部連結使用相對路徑，圖片使用相對資產路徑。
-
-## 網站相容性
-
-網站未來直接讀取相同 Markdown，不另維護網頁版正文。教材須提供：
-
-- 穩定的檔名與章節順序；
-- 認證、domain、objective 的明確層級；
-- 可產生側邊導覽的出版清單；
-- 每章上一章／下一章連結；
-- 官方來源與查核日期；
-- 後續可掛接 glossary、書籤、閱讀進度及搜尋的穩定標題。
-
-出版順序記錄於 [BOOK.md](BOOK.md)。網站側邊欄應由該檔案或其機器可讀版本產生。
-
-## 完成判定
-
-教材只有在下列條件全部滿足後才算完成：
-
-- Exam Guide 的每個 objective 都映射到至少一個中文章節；
-- 每個技術主張可追溯到公開官方來源；
-- 每章達到本規格的最低內容要求；
-- CCAR-F 與 CCAR-P 之間的重複知識以連結或進階延伸處理，不互相矛盾；
-- 所有本地連結有效；
-- 章節順序可完整生成網站導覽；
-- 沒有把課綱摘要標示成完整 lesson 翻譯。
-
+1. 執行 `python3 scripts/build_curriculum.py`。
+2. 執行 `python3 scripts/build_curriculum.py --check` 與 `python3 scripts/validate_site.py`。
+3. 實際以本機 HTTP server 檢查受影響的樹狀展開、深連結、鍵盤操作與行動版。
+4. 執行 `python3 scripts/package_site.py` 和 `python3 scripts/validate_site.py --dist dist`。

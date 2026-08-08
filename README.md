@@ -1,35 +1,31 @@
-# Claude Architect 中文學習網站
+# Claude Knowledge
 
-這是一個純靜態、無前端建置步驟的三階段學習網站。教材正文仍以 `docs/` 中的
-Markdown 為唯一來源，網站會在瀏覽器中解析 `docs/BOOK.md` 建立 Basic、CCAR-F
-與 CCAR-P 導覽。
+這是一個純靜態的繁體中文 Claude 知識點學習系統。教材以「簡短問題 → 可展開答案」
+組成，不再以長篇章節或 EPUB 發布。
 
-## 本機閱讀
+## 教材目錄
 
-瀏覽器基於安全限制，不能直接用 `file://` 讀取 Markdown。請在 repository 根目錄執行：
+- `docs/zh-Hant/curriculum.yml`：語系與 domain manifest。
+- `docs/zh-Hant/<domain>/domain.yml`：每個 domain 的獨立樹狀目錄。
+- `docs/zh-Hant/<domain>/knowledge/`：原子知識點 Markdown；每檔第一個 H1 是問題。
+- `docs/zh-Hant/curriculum.json`：由 compiler 產生、供靜態網站載入的索引。
+
+目前發布 Claude Basic、CCAR-F、CCAR-P。CCAO-F 與 CCDV-F 已有資料骨架，但在沒有
+公開 Study Guide 與教材前不會出現在網站。
+
+## 本機閱讀與驗證
 
 ```bash
+python3 scripts/build_curriculum.py
 python3 -m http.server 8000
 ```
 
-然後開啟 `http://localhost:8000/`。
-
-## 驗證
+開啟 `http://localhost:8000/`。完整驗證：
 
 ```bash
-python3 scripts/validate_site.py
-node --check assets/app.js
-```
-
-## 建立可部署靜態包
-
-下列指令會重新建立 `dist/`，只放入網站 assets 與 `docs/`，不會包含 `ref/` PDF：
-
-```bash
+./init.sh
 python3 scripts/package_site.py
 python3 scripts/validate_site.py --dist dist
-python3 -m http.server 8000 --directory dist
 ```
 
-`dist/` 可直接上傳至任何靜態網站服務。進度、書籤與最後閱讀位置只保存在目前
-瀏覽器的 `localStorage`。
+完成狀態只存在瀏覽器本機，並以「手動標記已掌握」的知識點計算；不會從舊網站遷移。

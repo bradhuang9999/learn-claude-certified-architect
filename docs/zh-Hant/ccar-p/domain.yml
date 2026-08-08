@@ -1,0 +1,673 @@
+schema_version: 1
+id: ccar-p
+locale: zh-Hant
+status: published
+title: CCAR-P
+description: Claude Certified Architect – Professional 的考綱知識點。
+guide:
+  title: Claude Certified Architect – Professional Exam Guide
+  version: v1.0
+  url: https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542810%2FClaude+Certified+Architect+%E2%80%93+Professional+Exam+Guide.pdf
+tree:
+- id: ccar-p-d1
+  kind: exam_domain
+  title: Solution Design & Architecture
+  children:
+  - id: ccar-p-1-1
+    kind: objective
+    title: Objective 1.1
+    objective: '1.1'
+    children:
+    - id: ccar-p-1-1-不要從做一個聊天機器人開始
+      question: 不要從「做一個聊天機器人」開始是什麼？
+      path: knowledge/d1/1-1/ccar-p-1-1-不要從做一個聊天機器人開始.md
+    - id: ccar-p-1-1-將需求拆成工作單元
+      question: 將需求拆成工作單元是什麼？
+      path: knowledge/d1/1-1/ccar-p-1-1-將需求拆成工作單元.md
+    - id: ccar-p-1-1-責任分工圖
+      question: 責任分工圖是什麼？
+      path: knowledge/d1/1-1/ccar-p-1-1-責任分工圖.md
+  - id: ccar-p-1-2
+    kind: objective
+    title: Objective 1.2
+    objective: '1.2'
+    children:
+    - id: ccar-p-1-2-六個必要層次
+      question: 六個必要層次是什麼？
+      path: knowledge/d1/1-2/ccar-p-1-2-六個必要層次.md
+    - id: ccar-p-1-2-正常失敗與審查路徑
+      question: 正常、失敗與審查路徑是什麼？
+      path: knowledge/d1/1-2/ccar-p-1-2-正常失敗與審查路徑.md
+  - id: ccar-p-1-3
+    kind: objective
+    title: Objective 1.3
+    objective: '1.3'
+    children:
+    - id: ccar-p-1-3-增強型呼叫
+      question: 增強型呼叫是什麼？
+      path: knowledge/d1/1-3/ccar-p-1-3-增強型呼叫.md
+    - id: ccar-p-1-3-工作流程
+      question: 工作流程是什麼？
+      path: knowledge/d1/1-3/ccar-p-1-3-工作流程.md
+    - id: ccar-p-1-3-代理
+      question: 代理是什麼？
+      path: knowledge/d1/1-3/ccar-p-1-3-代理.md
+    - id: ccar-p-1-3-多代理
+      question: 多代理是什麼？
+      path: knowledge/d1/1-3/ccar-p-1-3-多代理.md
+  - id: ccar-p-1-4
+    kind: objective
+    title: Objective 1.4
+    objective: '1.4'
+    children:
+    - id: ccar-p-1-4-知識助理
+      question: 知識助理是什麼？
+      path: knowledge/d1/1-4/ccar-p-1-4-知識助理.md
+    - id: ccar-p-1-4-交易型助理
+      question: 交易型助理是什麼？
+      path: knowledge/d1/1-4/ccar-p-1-4-交易型助理.md
+    - id: ccar-p-1-4-文件處理管線
+      question: 文件處理管線是什麼？
+      path: knowledge/d1/1-4/ccar-p-1-4-文件處理管線.md
+    - id: ccar-p-1-4-研究分析代理
+      question: 研究／分析代理是什麼？
+      path: knowledge/d1/1-4/ccar-p-1-4-研究分析代理.md
+    - id: ccar-p-1-4-程式開發開發者工作流程
+      question: 程式開發／開發者工作流程是什麼？
+      path: knowledge/d1/1-4/ccar-p-1-4-程式開發開發者工作流程.md
+    - id: ccar-p-1-4-檢索不能取代即時整合
+      question: 檢索不能取代即時整合是什麼？
+      path: knowledge/d1/1-4/ccar-p-1-4-檢索不能取代即時整合.md
+  - id: ccar-p-1-5
+    kind: objective
+    title: Objective 1.5
+    objective: '1.5'
+    children:
+    - id: ccar-p-1-5-學習成果
+      question: 完成這個主題後應該能做到什麼？
+      path: knowledge/d1/1-5/ccar-p-1-5-學習成果.md
+  - id: ccar-p-1-6
+    kind: objective
+    title: Objective 1.6
+    objective: '1.6'
+    children:
+    - id: ccar-p-1-6-架構決策紀錄adr
+      question: 架構決策紀錄（ADR）是什麼？
+      path: knowledge/d1/1-6/ccar-p-1-6-架構決策紀錄adr.md
+- id: ccar-p-d2
+  kind: exam_domain
+  title: Claude Models, Prompting & Context Engineering
+  children:
+  - id: ccar-p-2-1
+    kind: objective
+    title: Objective 2.1
+    objective: '2.1'
+    children:
+    - id: ccar-p-2-1-評估維度
+      question: 評估維度是什麼？
+      path: knowledge/d2/2-1/ccar-p-2-1-評估維度.md
+    - id: ccar-p-2-1-評估是模型替換控制關卡
+      question: 評估是模型替換控制關卡是什麼？
+      path: knowledge/d2/2-1/ccar-p-2-1-評估是模型替換控制關卡.md
+  - id: ccar-p-2-2
+    kind: objective
+    title: Objective 2.2
+    objective: '2.2'
+    children:
+    - id: ccar-p-2-2-系統提示詞的責任
+      question: 系統提示詞的責任是什麼？
+      path: knowledge/d2/2-2/ccar-p-2-2-系統提示詞的責任.md
+    - id: ccar-p-2-2-零樣本少樣本與推理
+      question: 零樣本、少樣本與推理是什麼？
+      path: knowledge/d2/2-2/ccar-p-2-2-零樣本少樣本與推理.md
+    - id: ccar-p-2-2-上下文預算
+      question: 上下文預算是什麼？
+      path: knowledge/d2/2-2/ccar-p-2-2-上下文預算.md
+    - id: ccar-p-2-2-提示詞快取
+      question: 提示詞快取是什麼？
+      path: knowledge/d2/2-2/ccar-p-2-2-提示詞快取.md
+    - id: ccar-p-2-2-模組化提示詞與-skills
+      question: 模組化提示詞與 Skills是什麼？
+      path: knowledge/d2/2-2/ccar-p-2-2-模組化提示詞與-skills.md
+  - id: ccar-p-2-3
+    kind: objective
+    title: Objective 2.3
+    objective: '2.3'
+    children:
+    - id: ccar-p-2-3-系統提示詞的責任
+      question: 系統提示詞的責任是什麼？
+      path: knowledge/d2/2-3/ccar-p-2-3-系統提示詞的責任.md
+    - id: ccar-p-2-3-零樣本少樣本與推理
+      question: 零樣本、少樣本與推理是什麼？
+      path: knowledge/d2/2-3/ccar-p-2-3-零樣本少樣本與推理.md
+    - id: ccar-p-2-3-上下文預算
+      question: 上下文預算是什麼？
+      path: knowledge/d2/2-3/ccar-p-2-3-上下文預算.md
+    - id: ccar-p-2-3-提示詞快取
+      question: 提示詞快取是什麼？
+      path: knowledge/d2/2-3/ccar-p-2-3-提示詞快取.md
+    - id: ccar-p-2-3-模組化提示詞與-skills
+      question: 模組化提示詞與 Skills是什麼？
+      path: knowledge/d2/2-3/ccar-p-2-3-模組化提示詞與-skills.md
+  - id: ccar-p-2-4
+    kind: objective
+    title: Objective 2.4
+    objective: '2.4'
+    children:
+    - id: ccar-p-2-4-系統提示詞的責任
+      question: 系統提示詞的責任是什麼？
+      path: knowledge/d2/2-4/ccar-p-2-4-系統提示詞的責任.md
+    - id: ccar-p-2-4-零樣本少樣本與推理
+      question: 零樣本、少樣本與推理是什麼？
+      path: knowledge/d2/2-4/ccar-p-2-4-零樣本少樣本與推理.md
+    - id: ccar-p-2-4-上下文預算
+      question: 上下文預算是什麼？
+      path: knowledge/d2/2-4/ccar-p-2-4-上下文預算.md
+    - id: ccar-p-2-4-提示詞快取
+      question: 提示詞快取是什麼？
+      path: knowledge/d2/2-4/ccar-p-2-4-提示詞快取.md
+    - id: ccar-p-2-4-模組化提示詞與-skills
+      question: 模組化提示詞與 Skills是什麼？
+      path: knowledge/d2/2-4/ccar-p-2-4-模組化提示詞與-skills.md
+  - id: ccar-p-2-5
+    kind: objective
+    title: Objective 2.5
+    objective: '2.5'
+    children:
+    - id: ccar-p-2-5-系統提示詞的責任
+      question: 系統提示詞的責任是什麼？
+      path: knowledge/d2/2-5/ccar-p-2-5-系統提示詞的責任.md
+    - id: ccar-p-2-5-零樣本少樣本與推理
+      question: 零樣本、少樣本與推理是什麼？
+      path: knowledge/d2/2-5/ccar-p-2-5-零樣本少樣本與推理.md
+    - id: ccar-p-2-5-上下文預算
+      question: 上下文預算是什麼？
+      path: knowledge/d2/2-5/ccar-p-2-5-上下文預算.md
+    - id: ccar-p-2-5-提示詞快取
+      question: 提示詞快取是什麼？
+      path: knowledge/d2/2-5/ccar-p-2-5-提示詞快取.md
+    - id: ccar-p-2-5-模組化提示詞與-skills
+      question: 模組化提示詞與 Skills是什麼？
+      path: knowledge/d2/2-5/ccar-p-2-5-模組化提示詞與-skills.md
+- id: ccar-p-d3
+  kind: exam_domain
+  title: Integration
+  children:
+  - id: ccar-p-3-1
+    kind: objective
+    title: Objective 3.1
+    objective: '3.1'
+    children:
+    - id: ccar-p-3-1-驗證不等於授權
+      question: 如何驗證不等於授權？
+      path: knowledge/d3/3-1/ccar-p-3-1-驗證不等於授權.md
+    - id: ccar-p-3-1-能力過度擴張
+      question: 能力過度擴張是什麼？
+      path: knowledge/d3/3-1/ccar-p-3-1-能力過度擴張.md
+    - id: ccar-p-3-1-憑證處理
+      question: 憑證處理是什麼？
+      path: knowledge/d3/3-1/ccar-p-3-1-憑證處理.md
+    - id: ccar-p-3-1-多租戶隔離
+      question: 多租戶隔離是什麼？
+      path: knowledge/d3/3-1/ccar-p-3-1-多租戶隔離.md
+  - id: ccar-p-3-2
+    kind: objective
+    title: Objective 3.2
+    objective: '3.2'
+    children:
+    - id: ccar-p-3-2-驗證不等於授權
+      question: 如何驗證不等於授權？
+      path: knowledge/d3/3-2/ccar-p-3-2-驗證不等於授權.md
+    - id: ccar-p-3-2-能力過度擴張
+      question: 能力過度擴張是什麼？
+      path: knowledge/d3/3-2/ccar-p-3-2-能力過度擴張.md
+    - id: ccar-p-3-2-憑證處理
+      question: 憑證處理是什麼？
+      path: knowledge/d3/3-2/ccar-p-3-2-憑證處理.md
+    - id: ccar-p-3-2-多租戶隔離
+      question: 多租戶隔離是什麼？
+      path: knowledge/d3/3-2/ccar-p-3-2-多租戶隔離.md
+  - id: ccar-p-3-3
+    kind: objective
+    title: Objective 3.3
+    objective: '3.3'
+    children:
+    - id: ccar-p-3-3-用量模型
+      question: 如何用量模型？
+      path: knowledge/d3/3-3/ccar-p-3-3-用量模型.md
+    - id: ccar-p-3-3-延遲預算
+      question: 延遲預算是什麼？
+      path: knowledge/d3/3-3/ccar-p-3-3-延遲預算.md
+    - id: ccar-p-3-3-邊界條件
+      question: 邊界條件是什麼？
+      path: knowledge/d3/3-3/ccar-p-3-3-邊界條件.md
+  - id: ccar-p-3-4
+    kind: objective
+    title: Objective 3.4
+    objective: '3.4'
+    children:
+    - id: ccar-p-3-4-三種訊號
+      question: 三種訊號是什麼？
+      path: knowledge/d3/3-4/ccar-p-3-4-三種訊號.md
+    - id: ccar-p-3-4-追蹤資訊結構描述
+      question: 追蹤資訊結構描述是什麼？
+      path: knowledge/d3/3-4/ccar-p-3-4-追蹤資訊結構描述.md
+    - id: ccar-p-3-4-請求識別碼
+      question: 請求識別碼是什麼？
+      path: knowledge/d3/3-4/ccar-p-3-4-請求識別碼.md
+  - id: ccar-p-3-5
+    kind: objective
+    title: Objective 3.5
+    objective: '3.5'
+    children:
+    - id: ccar-p-3-5-資料擷取
+      question: 資料擷取是什麼？
+      path: knowledge/d3/3-5/ccar-p-3-5-資料擷取.md
+    - id: ccar-p-3-5-分塊
+      question: 分塊是什麼？
+      path: knowledge/d3/3-5/ccar-p-3-5-分塊.md
+    - id: ccar-p-3-5-語意bm25-與混合搜尋
+      question: 語意、BM25 與混合搜尋是什麼？
+      path: knowledge/d3/3-5/ccar-p-3-5-語意bm25-與混合搜尋.md
+    - id: ccar-p-3-5-檢索評估
+      question: 檢索評估是什麼？
+      path: knowledge/d3/3-5/ccar-p-3-5-檢索評估.md
+  - id: ccar-p-3-6
+    kind: objective
+    title: Objective 3.6
+    objective: '3.6'
+    children:
+    - id: ccar-p-3-6-直接使用-apisdk
+      question: 直接使用 API／SDK是什麼？
+      path: knowledge/d3/3-6/ccar-p-3-6-直接使用-apisdk.md
+    - id: ccar-p-3-6-mcp
+      question: MCP是什麼？
+      path: knowledge/d3/3-6/ccar-p-3-6-mcp.md
+    - id: ccar-p-3-6-cli
+      question: CLI是什麼？
+      path: knowledge/d3/3-6/ccar-p-3-6-cli.md
+    - id: ccar-p-3-6-代理對代理
+      question: 代理對代理是什麼？
+      path: knowledge/d3/3-6/ccar-p-3-6-代理對代理.md
+    - id: ccar-p-3-6-漸進式能力探索
+      question: 漸進式能力探索是什麼？
+      path: knowledge/d3/3-6/ccar-p-3-6-漸進式能力探索.md
+  - id: ccar-p-3-7
+    kind: objective
+    title: Objective 3.7
+    objective: '3.7'
+    children:
+    - id: ccar-p-3-7-直接使用-apisdk
+      question: 直接使用 API／SDK是什麼？
+      path: knowledge/d3/3-7/ccar-p-3-7-直接使用-apisdk.md
+    - id: ccar-p-3-7-mcp
+      question: MCP是什麼？
+      path: knowledge/d3/3-7/ccar-p-3-7-mcp.md
+    - id: ccar-p-3-7-cli
+      question: CLI是什麼？
+      path: knowledge/d3/3-7/ccar-p-3-7-cli.md
+    - id: ccar-p-3-7-代理對代理
+      question: 代理對代理是什麼？
+      path: knowledge/d3/3-7/ccar-p-3-7-代理對代理.md
+    - id: ccar-p-3-7-漸進式能力探索
+      question: 漸進式能力探索是什麼？
+      path: knowledge/d3/3-7/ccar-p-3-7-漸進式能力探索.md
+- id: ccar-p-d4
+  kind: exam_domain
+  title: Evaluation, Testing & Optimization
+  children:
+  - id: ccar-p-4-1
+    kind: objective
+    title: Objective 4.1
+    objective: '4.1'
+    children:
+    - id: ccar-p-4-1-離線評估
+      question: 離線評估是什麼？
+      path: knowledge/d4/4-1/ccar-p-4-1-離線評估.md
+    - id: ccar-p-4-1-資料集
+      question: 資料集是什麼？
+      path: knowledge/d4/4-1/ccar-p-4-1-資料集.md
+    - id: ccar-p-4-1-線上實驗
+      question: 線上實驗是什麼？
+      path: knowledge/d4/4-1/ccar-p-4-1-線上實驗.md
+    - id: ccar-p-4-1-ab-測試
+      question: A/B 測試是什麼？
+      path: knowledge/d4/4-1/ccar-p-4-1-ab-測試.md
+  - id: ccar-p-4-2
+    kind: objective
+    title: Objective 4.2
+    objective: '4.2'
+    children:
+    - id: ccar-p-4-2-離線評估
+      question: 離線評估是什麼？
+      path: knowledge/d4/4-2/ccar-p-4-2-離線評估.md
+    - id: ccar-p-4-2-資料集
+      question: 資料集是什麼？
+      path: knowledge/d4/4-2/ccar-p-4-2-資料集.md
+    - id: ccar-p-4-2-線上實驗
+      question: 線上實驗是什麼？
+      path: knowledge/d4/4-2/ccar-p-4-2-線上實驗.md
+    - id: ccar-p-4-2-ab-測試
+      question: A/B 測試是什麼？
+      path: knowledge/d4/4-2/ccar-p-4-2-ab-測試.md
+  - id: ccar-p-4-3
+    kind: objective
+    title: Objective 4.3
+    objective: '4.3'
+    children:
+    - id: ccar-p-4-3-離線評估
+      question: 離線評估是什麼？
+      path: knowledge/d4/4-3/ccar-p-4-3-離線評估.md
+    - id: ccar-p-4-3-資料集
+      question: 資料集是什麼？
+      path: knowledge/d4/4-3/ccar-p-4-3-資料集.md
+    - id: ccar-p-4-3-線上實驗
+      question: 線上實驗是什麼？
+      path: knowledge/d4/4-3/ccar-p-4-3-線上實驗.md
+    - id: ccar-p-4-3-ab-測試
+      question: A/B 測試是什麼？
+      path: knowledge/d4/4-3/ccar-p-4-3-ab-測試.md
+  - id: ccar-p-4-4
+    kind: objective
+    title: Objective 4.4
+    objective: '4.4'
+    children:
+    - id: ccar-p-4-4-離線評估
+      question: 離線評估是什麼？
+      path: knowledge/d4/4-4/ccar-p-4-4-離線評估.md
+    - id: ccar-p-4-4-資料集
+      question: 資料集是什麼？
+      path: knowledge/d4/4-4/ccar-p-4-4-資料集.md
+    - id: ccar-p-4-4-線上實驗
+      question: 線上實驗是什麼？
+      path: knowledge/d4/4-4/ccar-p-4-4-線上實驗.md
+    - id: ccar-p-4-4-ab-測試
+      question: A/B 測試是什麼？
+      path: knowledge/d4/4-4/ccar-p-4-4-ab-測試.md
+  - id: ccar-p-4-5
+    kind: objective
+    title: Objective 4.5
+    objective: '4.5'
+    children:
+    - id: ccar-p-4-5-成本效能最佳化
+      question: . 成本效能最佳化是什麼？
+      path: knowledge/d4/4-5/ccar-p-4-5-成本效能最佳化.md
+  - id: ccar-p-4-6
+    kind: objective
+    title: Objective 4.6
+    objective: '4.6'
+    children:
+    - id: ccar-p-4-6-三種訊號
+      question: 三種訊號是什麼？
+      path: knowledge/d4/4-6/ccar-p-4-6-三種訊號.md
+    - id: ccar-p-4-6-追蹤資訊結構描述
+      question: 追蹤資訊結構描述是什麼？
+      path: knowledge/d4/4-6/ccar-p-4-6-追蹤資訊結構描述.md
+    - id: ccar-p-4-6-請求識別碼
+      question: 請求識別碼是什麼？
+      path: knowledge/d4/4-6/ccar-p-4-6-請求識別碼.md
+- id: ccar-p-d5
+  kind: exam_domain
+  title: Governance, Safety & Risk Management
+  children:
+  - id: ccar-p-5-1
+    kind: objective
+    title: Objective 5.1
+    objective: '5.1'
+    children:
+    - id: ccar-p-5-1-輸入篩檢
+      question: 輸入篩檢是什麼？
+      path: knowledge/d5/5-1/ccar-p-5-1-輸入篩檢.md
+    - id: ccar-p-5-1-強化的上下文組裝
+      question: 強化的上下文組裝是什麼？
+      path: knowledge/d5/5-1/ccar-p-5-1-強化的上下文組裝.md
+    - id: ccar-p-5-1-輸出篩檢
+      question: 輸出篩檢是什麼？
+      path: knowledge/d5/5-1/ccar-p-5-1-輸出篩檢.md
+    - id: ccar-p-5-1-工具呼叫授權
+      question: 工具呼叫授權是什麼？
+      path: knowledge/d5/5-1/ccar-p-5-1-工具呼叫授權.md
+    - id: ccar-p-5-1-動作後驗證
+      question: 動作後驗證是什麼？
+      path: knowledge/d5/5-1/ccar-p-5-1-動作後驗證.md
+  - id: ccar-p-5-2
+    kind: objective
+    title: Objective 5.2
+    objective: '5.2'
+    children:
+    - id: ccar-p-5-2-資產
+      question: 資產是什麼？
+      path: knowledge/d5/5-2/ccar-p-5-2-資產.md
+    - id: ccar-p-5-2-威脅行為者與進入點
+      question: 威脅行為者與進入點是什麼？
+      path: knowledge/d5/5-2/ccar-p-5-2-威脅行為者與進入點.md
+    - id: ccar-p-5-2-失敗類型
+      question: 失敗類型是什麼？
+      path: knowledge/d5/5-2/ccar-p-5-2-失敗類型.md
+  - id: ccar-p-5-3
+    kind: objective
+    title: Objective 5.3
+    objective: '5.3'
+    children:
+    - id: ccar-p-5-3-審查位置
+      question: 審查位置是什麼？
+      path: knowledge/d5/5-3/ccar-p-5-3-審查位置.md
+    - id: ccar-p-5-3-路由維度
+      question: 路由維度是什麼？
+      path: knowledge/d5/5-3/ccar-p-5-3-路由維度.md
+    - id: ccar-p-5-3-責任歸屬
+      question: 責任歸屬是什麼？
+      path: knowledge/d5/5-3/ccar-p-5-3-責任歸屬.md
+  - id: ccar-p-5-4
+    kind: objective
+    title: Objective 5.4
+    objective: '5.4'
+    children:
+    - id: ccar-p-5-4-合規控制對應
+      question: . 合規控制對應是什麼？
+      path: knowledge/d5/5-4/ccar-p-5-4-合規控制對應.md
+  - id: ccar-p-5-5
+    kind: objective
+    title: Objective 5.5
+    objective: '5.5'
+    children:
+    - id: ccar-p-5-5-找出會產生差異的節點
+      question: 找出會產生差異的節點是什麼？
+      path: knowledge/d5/5-5/ccar-p-5-5-找出會產生差異的節點.md
+    - id: ccar-p-5-5-公平性不是一個通用數字
+      question: 公平性不是一個通用數字是什麼？
+      path: knowledge/d5/5-5/ccar-p-5-5-公平性不是一個通用數字.md
+    - id: ccar-p-5-5-回饋迴圈
+      question: 回饋迴圈是什麼？
+      path: knowledge/d5/5-5/ccar-p-5-5-回饋迴圈.md
+    - id: ccar-p-5-5-透明度與可解釋性
+      question: . 透明度與可解釋性是什麼？
+      path: knowledge/d5/5-5/ccar-p-5-5-透明度與可解釋性.md
+- id: ccar-p-d6
+  kind: exam_domain
+  title: Stakeholder Communication & Lifecycle Management
+  children:
+  - id: ccar-p-6-1
+    kind: objective
+    title: Objective 6.1
+    objective: '6.1'
+    children:
+    - id: ccar-p-6-1-業務成果
+      question: 業務成果是什麼？
+      path: knowledge/d6/6-1/ccar-p-6-1-業務成果.md
+    - id: ccar-p-6-1-工作流程
+      question: 工作流程是什麼？
+      path: knowledge/d6/6-1/ccar-p-6-1-工作流程.md
+    - id: ccar-p-6-1-風險與限制
+      question: 風險與限制是什麼？
+      path: knowledge/d6/6-1/ccar-p-6-1-風險與限制.md
+    - id: ccar-p-6-1-假設與未知事項
+      question: 假設與未知事項是什麼？
+      path: knowledge/d6/6-1/ccar-p-6-1-假設與未知事項.md
+  - id: ccar-p-6-2
+    kind: objective
+    title: Objective 6.2
+    objective: '6.2'
+    children:
+    - id: ccar-p-6-2-不只展示推薦方案
+      question: 不只展示推薦方案是什麼？
+      path: knowledge/d6/6-2/ccar-p-6-2-不只展示推薦方案.md
+    - id: ccar-p-6-2-轉譯技術指標
+      question: 轉譯技術指標是什麼？
+      path: knowledge/d6/6-2/ccar-p-6-2-轉譯技術指標.md
+    - id: ccar-p-6-2-可逆性
+      question: 可逆性是什麼？
+      path: knowledge/d6/6-2/ccar-p-6-2-可逆性.md
+  - id: ccar-p-6-3
+    kind: objective
+    title: Objective 6.3
+    objective: '6.3'
+    children:
+    - id: ccar-p-6-3-階段
+      question: 階段是什麼？
+      path: knowledge/d6/6-3/ccar-p-6-3-階段.md
+    - id: ccar-p-6-3-回饋來源
+      question: 回饋來源是什麼？
+      path: knowledge/d6/6-3/ccar-p-6-3-回饋來源.md
+    - id: ccar-p-6-3-審查觸發條件
+      question: 審查觸發條件是什麼？
+      path: knowledge/d6/6-3/ccar-p-6-3-審查觸發條件.md
+    - id: ccar-p-6-3-迭代重新設計架構或退役
+      question: 迭代、重新設計架構或退役是什麼？
+      path: knowledge/d6/6-3/ccar-p-6-3-迭代重新設計架構或退役.md
+    - id: ccar-p-6-3-slislosla
+      question: SLI／SLO／SLA是什麼？
+      path: knowledge/d6/6-3/ccar-p-6-3-slislosla.md
+    - id: ccar-p-6-3-ai-專屬指標
+      question: AI 專屬指標是什麼？
+      path: knowledge/d6/6-3/ccar-p-6-3-ai-專屬指標.md
+    - id: ccar-p-6-3-期望設定
+      question: 期望設定是什麼？
+      path: knowledge/d6/6-3/ccar-p-6-3-期望設定.md
+  - id: ccar-p-6-4
+    kind: objective
+    title: Objective 6.4
+    objective: '6.4'
+    children:
+    - id: ccar-p-6-4-最低交接產物
+      question: 最低交接產物是什麼？
+      path: knowledge/d6/6-4/ccar-p-6-4-最低交接產物.md
+    - id: ccar-p-6-4-圖表的責任
+      question: 圖表的責任是什麼？
+      path: knowledge/d6/6-4/ccar-p-6-4-圖表的責任.md
+    - id: ccar-p-6-4-知識移轉
+      question: 知識移轉是什麼？
+      path: knowledge/d6/6-4/ccar-p-6-4-知識移轉.md
+    - id: ccar-p-6-4-結束條件
+      question: 結束條件是什麼？
+      path: knowledge/d6/6-4/ccar-p-6-4-結束條件.md
+  - id: ccar-p-6-5
+    kind: objective
+    title: Objective 6.5
+    objective: '6.5'
+    children:
+    - id: ccar-p-6-5-提案內容
+      question: 提案內容是什麼？
+      path: knowledge/d6/6-5/ccar-p-6-5-提案內容.md
+    - id: ccar-p-6-5-可重用的合作夥伴智慧財產
+      question: 可重用的合作夥伴智慧財產是什麼？
+      path: knowledge/d6/6-5/ccar-p-6-5-可重用的合作夥伴智慧財產.md
+- id: ccar-p-d7
+  kind: exam_domain
+  title: Developer Productivity & Operational Enablement
+  children:
+  - id: ccar-p-7-1
+    kind: objective
+    title: Objective 7.1
+    objective: '7.1'
+    children:
+    - id: ccar-p-7-1-先決定部署邊界
+      question: 如何先決定部署邊界？
+      path: knowledge/d7/7-1/ccar-p-7-1-先決定部署邊界.md
+    - id: ccar-p-7-1-設定層級與責任
+      question: 設定層級與責任是什麼？
+      path: knowledge/d7/7-1/ccar-p-7-1-設定層級與責任.md
+    - id: ccar-p-7-1-受管理設定的用途
+      question: 受管理設定的用途是什麼？
+      path: knowledge/d7/7-1/ccar-p-7-1-受管理設定的用途.md
+    - id: ccar-p-7-1-權限與沙箱是不同控制
+      question: 權限與沙箱是不同控制是什麼？
+      path: knowledge/d7/7-1/ccar-p-7-1-權限與沙箱是不同控制.md
+    - id: ccar-p-7-1-共用知識skills外掛與-mcp
+      question: 共用知識、Skills、外掛與 MCP是什麼？
+      path: knowledge/d7/7-1/ccar-p-7-1-共用知識skills外掛與-mcp.md
+    - id: ccar-p-7-1-mcp-與-skill-發布與分發的治理
+      question: MCP 與 Skill 發布與分發的治理是什麼？
+      path: knowledge/d7/7-1/ccar-p-7-1-mcp-與-skill-發布與分發的治理.md
+    - id: ccar-p-7-1-支出控制
+      question: 支出控制是什麼？
+      path: knowledge/d7/7-1/ccar-p-7-1-支出控制.md
+    - id: ccar-p-7-1-推行模式
+      question: 推行模式是什麼？
+      path: knowledge/d7/7-1/ccar-p-7-1-推行模式.md
+  - id: ccar-p-7-2
+    kind: objective
+    title: Objective 7.2
+    objective: '7.2'
+    children:
+    - id: ccar-p-7-2-把-claude-放進既有-sdlc
+      question: 如何把 Claude 放進既有 SDLC？
+      path: knowledge/d7/7-2/ccar-p-7-2-把-claude-放進既有-sdlc.md
+    - id: ccar-p-7-2-任務切割原則
+      question: 任務切割原則是什麼？
+      path: knowledge/d7/7-2/ccar-p-7-2-任務切割原則.md
+    - id: ccar-p-7-2-建立審查紀律
+      question: 如何建立審查紀律？
+      path: knowledge/d7/7-2/ccar-p-7-2-建立審查紀律.md
+    - id: ccar-p-7-2-多階段審查
+      question: 多階段審查是什麼？
+      path: knowledge/d7/7-2/ccar-p-7-2-多階段審查.md
+    - id: ccar-p-7-2-ci-與自動化
+      question: CI 與自動化是什麼？
+      path: knowledge/d7/7-2/ccar-p-7-2-ci-與自動化.md
+    - id: ccar-p-7-2-生產力不只等於速度
+      question: 生產力不只等於速度是什麼？
+      path: knowledge/d7/7-2/ccar-p-7-2-生產力不只等於速度.md
+    - id: ccar-p-7-2-訓練與採用
+      question: 訓練與採用是什麼？
+      path: knowledge/d7/7-2/ccar-p-7-2-訓練與採用.md
+  - id: ccar-p-7-3
+    kind: objective
+    title: Objective 7.3
+    objective: '7.3'
+    children:
+    - id: ccar-p-7-3-從症狀到層級
+      question: 如何從症狀到層級？
+      path: knowledge/d7/7-3/ccar-p-7-3-從症狀到層級.md
+    - id: ccar-p-7-3-可觀測性
+      question: 可觀測性是什麼？
+      path: knowledge/d7/7-3/ccar-p-7-3-可觀測性.md
+    - id: ccar-p-7-3-操作手冊的最低內容
+      question: 操作手冊的最低內容是什麼？
+      path: knowledge/d7/7-3/ccar-p-7-3-操作手冊的最低內容.md
+    - id: ccar-p-7-3-建立自給自足能力
+      question: 如何建立自給自足能力？
+      path: knowledge/d7/7-3/ccar-p-7-3-建立自給自足能力.md
+- id: ccar-p-supplemental
+  kind: topic
+  title: 補充與備考
+  children:
+  - id: ccar-p-06-exam-guide-preparation
+    kind: topic
+    title: 官方備考補充
+    children:
+    - id: ccar-p-06-exam-guide-preparation-第-7-節如何準備考試
+      question: 第 7 節：如何準備考試是什麼？
+      path: knowledge/supplemental/06-exam-guide-preparation/ccar-p-06-exam-guide-preparation-第-7-節如何準備考試.md
+    - id: ccar-p-06-exam-guide-preparation-官方樣題原則-1最小權限
+      question: 官方樣題原則 1：最小權限是什麼？
+      path: knowledge/supplemental/06-exam-guide-preparation/ccar-p-06-exam-guide-preparation-官方樣題原則-1最小權限.md
+    - id: ccar-p-06-exam-guide-preparation-官方樣題原則-2提示詞快取
+      question: 官方樣題原則 2：提示詞快取是什麼？
+      path: knowledge/supplemental/06-exam-guide-preparation/ccar-p-06-exam-guide-preparation-官方樣題原則-2提示詞快取.md
+    - id: ccar-p-06-exam-guide-preparation-官方樣題原則-3rag-診斷
+      question: 官方樣題原則 3：RAG 診斷是什麼？
+      path: knowledge/supplemental/06-exam-guide-preparation/ccar-p-06-exam-guide-preparation-官方樣題原則-3rag-診斷.md
+    - id: ccar-p-06-exam-guide-preparation-考試資訊
+      question: 考試資訊是什麼？
+      path: knowledge/supplemental/06-exam-guide-preparation/ccar-p-06-exam-guide-preparation-考試資訊.md
