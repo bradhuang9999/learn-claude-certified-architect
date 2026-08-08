@@ -37,6 +37,14 @@
 - 新增三份逐點 audit，並由 compiler 強制每個發布點有 `approved` 紀錄、至少 100 字正文、無遺留
   導覽題、完全重複題／答案及明顯格式破損。MCP 以已發佈的 2025-11-25 規格為準；2026-07-28 僅為 RC。
 
+## 工作階段 008：多 domain 首頁與閱讀控制
+
+- 首頁改為通用的 domain 入口，移除全域知識點統計與只屬於 Claude 的範圍說明；卡片採 auto-fit
+  grid，未來可直接新增其他領域，例如 DevSecOps。
+- 恢復三段式字體大小控制（90%、100%、112%）；設定儲存在新的通用 localStorage key，並可讀取
+  舊 key 的既有已掌握進度。
+- CCAR-P 七個考綱 domain 皆改為繁中名稱；網站中的 objective 統一顯示為「學習目標 <編號>」。
+
 ## 已執行驗證
 
 - `python3 scripts/build_curriculum.py`
@@ -51,6 +59,9 @@
 - `git diff --check`
 - 工作階段 007 另通過：三份 audit 的完整對映、答案最短長度掃描（Basic 100、CCAR-F 102、CCAR-P 102）、
   完全重複題／答案掃描、`python3 scripts/package_site.py` 與 `python3 scripts/validate_site.py --dist dist`。
+- 工作階段 008：`python3 scripts/build_curriculum.py`、`python3 scripts/validate_site.py`、
+  `node --check assets/app.js`、`git diff --check` 通過；Playwright 驗證首頁、字體設定持久化、
+  CCAR-P 中文標籤及 390px 無水平溢位通過。
 
 ## 已知限制與下一步
 

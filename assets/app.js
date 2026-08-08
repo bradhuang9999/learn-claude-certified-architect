@@ -2,7 +2,8 @@
 
 (() => {
   const DATA_URL = "./docs/zh-Hant/curriculum.json";
-  const STORAGE_KEY = "claudeKnowledgeCurriculumV1";
+  const STORAGE_KEY = "knowledgeDomainCurriculumV1";
+  const LEGACY_STORAGE_KEY = "claudeKnowledgeCurriculumV1";
   const app = {
     main: document.querySelector("#main-content"),
     overlay: document.querySelector("#overlay-root"),
@@ -16,12 +17,14 @@
 
   function loadState() {
     try {
-      const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      return { mastered: Array.isArray(value.mastered) ? value.mastered : [] };
-    } catch { return { mastered: [] }; }
+      const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY) || "{}");
+      const fontScale = [0.9, 1, 1.12].includes(value.fontScale) ? value.fontScale : 1;
+      return { mastered: Array.isArray(value.mastered) ? value.mastered : [], fontScale };
+    } catch { return { mastered: [], fontScale: 1 }; }
   }
 
   function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(app.state)); }
+  function applyFontScale() { document.documentElement.style.setProperty("--font-scale", app.state.fontScale); }
   function esc(value = "") { return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;"); }
   function safeHref(value = "") { return /^(javascript|data|vbscript):/i.test(value) ? "#" : value; }
 
@@ -34,6 +37,7 @@
         app.domains.set(domain.id, domain);
         indexNodes(domain, domain.tree);
       });
+      applyFontScale();
       bindEvents();
       renderRoute();
     } catch (error) {
@@ -79,29 +83,25 @@
   }
 
   function renderHome() {
-    document.title = "Claude Knowledge · 知識點學習";
-    const all = app.data.domains.flatMap(domainPoints);
-    const mastered = all.filter((point) => app.state.mastered.includes(point.id)).length;
-    app.main.innerHTML = `<section class="hero">
-      <p class="eyebrow">ZH-HANT · KNOWLEDGE CURRICULUM</p>
-      <h1>用問題建立 Claude 知識地圖</h1>
-      <p>每一個問題都是一個可獨立回想的知識點。展開答案、比對理解，再手動標記為已掌握。</p>
-      <div class="overall"><strong>${mastered}</strong><span>/ ${all.length} 個知識點已掌握</span></div>
+    document.title = "知識地圖｜問答式學習";
+    app.main.innerHTML = `<section class="hero home-hero">
+      <p class="eyebrow">ZH-HANT · KNOWLEDGE DOMAINS</p>
+      <h1>選擇一個 domain，從問題開始學習。</h1>
+      <p>每個 domain 都有自己的知識樹、術語與學習進度。這個入口可持續加入不同專業領域的教材。</p>
     </section>
-    <section class="domain-grid" aria-label="已發布課程">
+    <section class="domain-grid" aria-label="已發布 domain">
       ${app.data.domains.map((domain) => card(domain)).join("")}
-    </section>
-    <section class="home-note"><h2>範圍說明</h2><p>教材依公開 Exam Guide 與官方文件整理，並非未公開 Partner Academy lesson 的翻譯。知識覆蓋不等於考試準備完成；實作 Lab、題庫與模擬考仍另行規劃。</p></section>`;
+    </section>`;
   }
 
   function card(domain) {
     const value = progress(domain);
-    const objectiveCount = collect(domain.tree, (node) => node.kind === "objective").length;
-    return `<article class="domain-card"><p class="card-kicker">${esc(domain.id.toUpperCase())}</p><h2>${esc(domain.title)}</h2><p>${esc(domain.description)}</p><div class="card-meta"><span>${value.total} 個問題</span>${objectiveCount ? `<span>${objectiveCount} objectives</span>` : ""}</div><div class="progress-track"><span style="width:${value.percent}%"></span></div><p class="progress-label">${value.count} / ${value.total} 已掌握 · ${value.percent}%</p><a href="#/domain/${encodeURIComponent(domain.id)}" aria-label="開啟 ${esc(domain.title)}"></a></article>`;
+    const resume = value.count ? `<span class="card-progress">已掌握 ${value.percent}%</span>` : "";
+    return `<article class="domain-card"><p class="card-kicker">${esc(domain.id.toUpperCase())}</p><h2>${esc(domain.title)}</h2><p>${esc(domain.description)}</p><div class="card-footer"><span>開啟知識樹 →</span>${resume}</div><a href="#/domain/${encodeURIComponent(domain.id)}" aria-label="開啟 ${esc(domain.title)}"></a></article>`;
   }
 
   function renderDomain(domain, activePoint) {
-    document.title = `${domain.title}｜Claude Knowledge`;
+    document.title = `${domain.title}｜知識地圖`;
     const value = progress(domain);
     app.main.innerHTML = `<section class="domain-head"><a class="back-link" href="#/">← 所有課程</a><p class="eyebrow">${esc(domain.id.toUpperCase())}</p><h1>${esc(domain.title)}</h1><p>${esc(domain.description)}</p><div class="domain-progress"><span>已掌握 ${value.count} / ${value.total}</span><div class="progress-track"><span style="width:${value.percent}%"></span></div><strong>${value.percent}%</strong></div></section><section class="knowledge-tree" aria-label="${esc(domain.title)} 知識樹">${renderNodes(domain.tree, activePoint)}</section>`;
     if (activePoint && app.points.has(activePoint)) openPoint(activePoint, true);
@@ -113,7 +113,7 @@
         const done = app.state.mastered.includes(node.id);
         return `<details class="knowledge-point ${done ? "mastered" : ""}" data-point="${esc(node.id)}" ${node.id === activePoint ? "open" : ""}><summary><span class="question-index">Q</span><span>${esc(node.question)}</span><span class="mastered-mark" aria-label="${done ? "已掌握" : "尚未標記"}">${done ? "✓" : ""}</span></summary><div class="answer" data-answer="${esc(node.id)}"><p class="answer-loading">展開後載入答案…</p></div></details>`;
       }
-      const label = node.objective ? `${node.objective} · ${node.title}` : node.title;
+      const label = node.objective ? `學習目標 ${node.objective}` : node.title;
       return `<details class="tree-group depth-${depth}" ${depth === 0 ? "open" : ""}><summary>${esc(label)}<span class="group-count">${collect(node.children || [], (child) => Boolean(child.path)).length} 題</span></summary><div class="tree-children">${renderNodes(node.children || [], activePoint, depth + 1)}</div></details>`;
     }).join("");
   }
@@ -193,7 +193,7 @@
   }
 
   async function renderGlossary() {
-    document.title = "術語表｜Claude Knowledge";
+    document.title = "術語表｜知識地圖";
     app.main.innerHTML = `<section class="domain-head"><a class="back-link" href="#/">← 所有課程</a><p class="eyebrow">GLOSSARY</p><h1>中文／英文術語表</h1><div class="glossary-content"><p>正在載入術語表…</p></div></section>`;
     try {
       const response = await fetch("./docs/zh-Hant/GLOSSARY.md", { cache: "no-cache" });
@@ -226,12 +226,21 @@
     const point = app.points.get(id); renderDomain(point.domain, id); setTimeout(() => openPoint(id, false), 0);
   }
 
+  function cycleFontSize() {
+    const scales = [0.9, 1, 1.12];
+    const next = scales[(scales.indexOf(app.state.fontScale) + 1) % scales.length];
+    app.state.fontScale = next;
+    applyFontScale(); saveState();
+    toast(`字體大小：${Math.round(next * 100)}%`);
+  }
+
   function bindEvents() {
     window.addEventListener("hashchange", renderRoute);
     document.addEventListener("click", (event) => {
       const action = event.target.closest("[data-action]");
       if (action) {
         if (action.dataset.action === "open-search") openSearch();
+        if (action.dataset.action === "font-size") cycleFontSize();
         if (action.dataset.action === "close-overlay") closeOverlay();
         if (action.dataset.action === "toggle-mastered") toggleMastered(action.dataset.pointId);
         return;

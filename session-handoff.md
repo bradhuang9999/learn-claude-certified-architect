@@ -13,6 +13,8 @@
 - EPUB、舊長篇教材、BOOK.md、COVERAGE.md 與 EPUB build script 已移除。
 - compiler 會阻擋未稽核、少於 100 字的答案、遺留導航題、完全重複題／答案與明顯 H1 格式錯誤。
   技術內容只採公開官方文件；MCP 目前穩定基準為 2025-11-25，2026-07-28 為 RC。
+- 首頁是可擴充的 domain 入口，不應重新加入全域題數或 Claude 專屬範圍文案。字體大小以
+  `knowledgeDomainCurriculumV1` 保存；CCAR-P objective 在 UI 顯示「學習目標 <編號>」。
 
 ## 操作命令
 

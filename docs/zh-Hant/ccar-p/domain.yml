@@ -11,7 +11,7 @@ guide:
 tree:
 - id: ccar-p-d1
   kind: exam_domain
-  title: Solution Design & Architecture
+  title: 解決方案設計與架構
   children:
   - id: ccar-p-1-1
     kind: objective
@@ -102,7 +102,7 @@ tree:
       path: knowledge/d1/1-6/ccar-p-1-6-架構決策紀錄adr.md
 - id: ccar-p-d2
   kind: exam_domain
-  title: Claude Models, Prompting & Context Engineering
+  title: Claude 模型、提示詞與上下文工程
   children:
   - id: ccar-p-2-1
     kind: objective
@@ -197,7 +197,7 @@ tree:
       path: knowledge/d2/2-5/ccar-p-2-5-模組化提示詞與-skills.md
 - id: ccar-p-d3
   kind: exam_domain
-  title: Integration
+  title: 整合
   children:
   - id: ccar-p-3-1
     kind: objective
@@ -320,7 +320,7 @@ tree:
       path: knowledge/d3/3-7/ccar-p-3-7-漸進式能力探索.md
 - id: ccar-p-d4
   kind: exam_domain
-  title: Evaluation, Testing & Optimization
+  title: 評估、測試與最佳化
   children:
   - id: ccar-p-4-1
     kind: objective
@@ -414,7 +414,7 @@ tree:
       path: knowledge/d4/4-6/ccar-p-4-6-請求識別碼.md
 - id: ccar-p-d5
   kind: exam_domain
-  title: Governance, Safety & Risk Management
+  title: 治理、安全與風險管理
   children:
   - id: ccar-p-5-1
     kind: objective
@@ -491,7 +491,7 @@ tree:
       path: knowledge/d5/5-5/ccar-p-5-5-透明度與可解釋性.md
 - id: ccar-p-d6
   kind: exam_domain
-  title: Stakeholder Communication & Lifecycle Management
+  title: 利害關係人溝通與生命週期管理
   children:
   - id: ccar-p-6-1
     kind: objective
@@ -580,7 +580,7 @@ tree:
       path: knowledge/d6/6-5/ccar-p-6-5-可重用的合作夥伴智慧財產.md
 - id: ccar-p-d7
   kind: exam_domain
-  title: Developer Productivity & Operational Enablement
+  title: 開發者生產力與營運賦能
   children:
   - id: ccar-p-7-1
     kind: objective
