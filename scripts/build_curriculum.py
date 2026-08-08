@@ -134,6 +134,41 @@ def validate_quality_audit(domain_id: str, catalog: dict, domain_dir: Path, erro
         errors.append(f"{audit_path.relative_to(ROOT)}: audit ids must exactly match current knowledge points")
 
 
+def validate_beginner_walkthrough(domain_id: str, catalog: dict, errors: list[str]) -> None:
+    """Require a persisted sequential-read audit for every published domain."""
+    walkthrough_path = AUDITS / f"{domain_id}-beginner-walkthrough.yml"
+    if not walkthrough_path.is_file():
+        errors.append(f"{domain_id}: missing beginner walkthrough {walkthrough_path.relative_to(ROOT)}")
+        return
+    walkthrough = load_yaml(walkthrough_path)
+    if walkthrough.get("schema_version") != 1 or walkthrough.get("domain") != domain_id:
+        errors.append(f"{walkthrough_path.relative_to(ROOT)}: invalid schema_version or domain")
+    entries = walkthrough.get("points")
+    if not isinstance(entries, list):
+        errors.append(f"{walkthrough_path.relative_to(ROOT)}: points must be a list")
+        return
+    point_ids = {point["id"] for point in points_in(catalog["tree"])}
+    reviewed: set[str] = set()
+    result_keys = ("verdict", "result", "status")
+    note_keys = ("beginner_note", "note", "walkthrough_note")
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
+            errors.append(f"{walkthrough_path.relative_to(ROOT)}: invalid walkthrough point entry")
+            continue
+        point_id = entry["id"]
+        if point_id in reviewed:
+            errors.append(f"{walkthrough_path.relative_to(ROOT)}: duplicate walkthrough id {point_id}")
+        reviewed.add(point_id)
+        result = next((entry[key] for key in result_keys if key in entry), None)
+        if result not in {"pass", "passed"}:
+            errors.append(f"{walkthrough_path.relative_to(ROOT)}: {point_id} is not passed")
+        note = next((entry[key] for key in note_keys if key in entry), None)
+        if not isinstance(note, str) or len(note.strip()) < 12:
+            errors.append(f"{walkthrough_path.relative_to(ROOT)}: {point_id} needs a substantive walkthrough note")
+    if point_ids != reviewed:
+        errors.append(f"{walkthrough_path.relative_to(ROOT)}: walkthrough ids must exactly match current knowledge points")
+
+
 def validate_point_quality(domain_id: str, catalog: dict, domain_dir: Path, errors: list[str]) -> None:
     """Catch objective-breaking mechanical regressions before editorial review."""
     answers: dict[str, list[str]] = {}
@@ -201,6 +236,7 @@ def build() -> tuple[dict, list[str]]:
         if catalog.get("status") == "published":
             validate_point_quality(domain_id, catalog, catalog_path.parent, errors)
             validate_quality_audit(domain_id, catalog, catalog_path.parent, errors)
+            validate_beginner_walkthrough(domain_id, catalog, errors)
         catalogs.append(catalog)
     published = [catalog for catalog in catalogs if catalog.get("status") == "published"]
     data = {

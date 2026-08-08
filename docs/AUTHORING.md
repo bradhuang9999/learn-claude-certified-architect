@@ -24,6 +24,10 @@
 - 每個發布 domain 必須有 `docs/zh-Hant/audits/<domain>.yml`：逐點列出 `id`、`approved`
   狀態與具體 `review_note`，並記錄本輪採用的公開官方來源與稽核日期。這是內容品質的
   可追溯紀錄，不等同於私有課程的來源索引。
+- 每個發布 domain 也必須有 `docs/zh-Hant/audits/<domain>-beginner-walkthrough.yml`：以明確的
+  初學者讀者假設，依 `domain.yml` 順序逐點檢查前提、術語首次解釋、相鄰銜接與自我回想性。
+  報告中的知識點 ID 必須精確對映目錄，且每點都要有通過結果與走讀註記；這份紀錄不能由
+  字數或 YAML 格式檢查取代。
 - 技術內容仍應依公開 Anthropic、Claude Platform、Claude Code、MCP、Engineering、
   Research、Cookbook 與 SDK 文件撰寫。
 - Partner Academy 未公開的 lesson body 不得被描述成已翻譯或引用。

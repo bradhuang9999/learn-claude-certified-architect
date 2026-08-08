@@ -15,6 +15,9 @@
   技術內容只採公開官方文件；MCP 目前穩定基準為 2025-11-25，2026-07-28 為 RC。
 - 工作階段 009 已完成第二輪獨立逐題語意複核：移除共用湊字段，並改為題目相關的條件、
   風險、決策或例子。全量檢查顯示 audit 對映、H1、長度、重複與已知模板均無問題。
+- 工作階段 010 已完成初學者順序走讀。`audits/<domain>-beginner-walkthrough.yml` 是每個發布
+  domain 的必要持久證據；compiler 會驗證其知識點 ID 完整對映並且每點標記通過。新增或重排
+  知識點時，必須同步更新一般品質 audit 與初學者走讀 audit。
 - 首頁是可擴充的 domain 入口，不應重新加入全域題數或 Claude 專屬範圍文案。字體大小以
   `knowledgeDomainCurriculumV1` 保存；CCAR-P objective 在 UI 顯示「學習目標 <編號>」。
 

@@ -15,11 +15,11 @@ tree:
   children:
   - id: ccar-p-1-1
     kind: objective
-    title: Objective 1.1
+    title: 業務問題與責任拆解
     objective: '1.1'
     children:
     - id: ccar-p-1-1-不要從做一個聊天機器人開始
-      question: 不要從「做一個聊天機器人」開始是什麼？
+      question: 為何不應先從「做一個聊天機器人」開始？
       path: knowledge/d1/1-1/ccar-p-1-1-不要從做一個聊天機器人開始.md
     - id: ccar-p-1-1-將需求拆成工作單元
       question: 將需求拆成工作單元是什麼？
@@ -29,7 +29,7 @@ tree:
       path: knowledge/d1/1-1/ccar-p-1-1-責任分工圖.md
   - id: ccar-p-1-2
     kind: objective
-    title: Objective 1.2
+    title: 端到端解決方案與失敗路徑
     objective: '1.2'
     children:
     - id: ccar-p-1-2-六個必要層次
@@ -40,7 +40,7 @@ tree:
       path: knowledge/d1/1-2/ccar-p-1-2-正常失敗與審查路徑.md
   - id: ccar-p-1-3
     kind: objective
-    title: Objective 1.3
+    title: 增強呼叫、工作流程與代理選型
     objective: '1.3'
     children:
     - id: ccar-p-1-3-增強型呼叫
@@ -57,7 +57,7 @@ tree:
       path: knowledge/d1/1-3/ccar-p-1-3-多代理.md
   - id: ccar-p-1-4
     kind: objective
-    title: Objective 1.4
+    title: 常見 AI 解決方案模式
     objective: '1.4'
     children:
     - id: ccar-p-1-4-知識助理
@@ -80,7 +80,7 @@ tree:
       path: knowledge/d1/1-4/ccar-p-1-4-檢索不能取代即時整合.md
   - id: ccar-p-1-5
     kind: objective
-    title: Objective 1.5
+    title: 多代理委派與交接
     objective: '1.5'
     children:
     - id: ccar-p-1-5-學習成果
@@ -94,7 +94,7 @@ tree:
       path: knowledge/d1/1-5/ccar-p-1-5-委派邊界.md
   - id: ccar-p-1-6
     kind: objective
-    title: Objective 1.6
+    title: 架構決策紀錄
     objective: '1.6'
     children:
     - id: ccar-p-1-6-架構決策紀錄adr
@@ -106,18 +106,18 @@ tree:
   children:
   - id: ccar-p-2-1
     kind: objective
-    title: Objective 2.1
+    title: 模型選擇與評估門檻
     objective: '2.1'
     children:
     - id: ccar-p-2-1-評估維度
       question: 評估維度是什麼？
       path: knowledge/d2/2-1/ccar-p-2-1-評估維度.md
     - id: ccar-p-2-1-評估是模型替換控制關卡
-      question: 評估是模型替換控制關卡是什麼？
+      question: 為何評估是模型替換的控制關卡？
       path: knowledge/d2/2-1/ccar-p-2-1-評估是模型替換控制關卡.md
   - id: ccar-p-2-2
     kind: objective
-    title: Objective 2.2
+    title: 系統提示詞設計
     objective: '2.2'
     children:
     - id: ccar-p-2-2-系統提示詞的責任
@@ -137,7 +137,7 @@ tree:
       path: knowledge/d2/2-2/ccar-p-2-2-模組化提示詞與-skills.md
   - id: ccar-p-2-3
     kind: objective
-    title: Objective 2.3
+    title: 少樣本提示與結構化輸出
     objective: '2.3'
     children:
     - id: ccar-p-2-3-系統提示詞的責任
@@ -157,7 +157,7 @@ tree:
       path: knowledge/d2/2-3/ccar-p-2-3-模組化提示詞與-skills.md
   - id: ccar-p-2-4
     kind: objective
-    title: Objective 2.4
+    title: 上下文預算與狀態管理
     objective: '2.4'
     children:
     - id: ccar-p-2-4-系統提示詞的責任
@@ -177,7 +177,7 @@ tree:
       path: knowledge/d2/2-4/ccar-p-2-4-模組化提示詞與-skills.md
   - id: ccar-p-2-5
     kind: objective
-    title: Objective 2.5
+    title: 快取、模組化與 Skills
     objective: '2.5'
     children:
     - id: ccar-p-2-5-系統提示詞的責任
@@ -201,7 +201,7 @@ tree:
   children:
   - id: ccar-p-3-1
     kind: objective
-    title: Objective 3.1
+    title: 工具能力與最小權限
     objective: '3.1'
     children:
     - id: ccar-p-3-1-驗證不等於授權
@@ -218,7 +218,7 @@ tree:
       path: knowledge/d3/3-1/ccar-p-3-1-多租戶隔離.md
   - id: ccar-p-3-2
     kind: objective
-    title: Objective 3.2
+    title: 身分、授權與租戶隔離
     objective: '3.2'
     children:
     - id: ccar-p-3-2-驗證不等於授權
@@ -235,7 +235,7 @@ tree:
       path: knowledge/d3/3-2/ccar-p-3-2-多租戶隔離.md
   - id: ccar-p-3-3
     kind: objective
-    title: Objective 3.3
+    title: 用量、成本與延遲預算
     objective: '3.3'
     children:
     - id: ccar-p-3-3-用量模型
@@ -249,7 +249,7 @@ tree:
       path: knowledge/d3/3-3/ccar-p-3-3-邊界條件.md
   - id: ccar-p-3-4
     kind: objective
-    title: Objective 3.4
+    title: 整合可觀測性與追蹤
     objective: '3.4'
     children:
     - id: ccar-p-3-4-三種訊號
@@ -263,7 +263,7 @@ tree:
       path: knowledge/d3/3-4/ccar-p-3-4-請求識別碼.md
   - id: ccar-p-3-5
     kind: objective
-    title: Objective 3.5
+    title: RAG 資料與檢索品質
     objective: '3.5'
     children:
     - id: ccar-p-3-5-資料擷取
@@ -280,7 +280,7 @@ tree:
       path: knowledge/d3/3-5/ccar-p-3-5-檢索評估.md
   - id: ccar-p-3-6
     kind: objective
-    title: Objective 3.6
+    title: 整合介面選型
     objective: '3.6'
     children:
     - id: ccar-p-3-6-直接使用-apisdk
@@ -300,7 +300,7 @@ tree:
       path: knowledge/d3/3-6/ccar-p-3-6-漸進式能力探索.md
   - id: ccar-p-3-7
     kind: objective
-    title: Objective 3.7
+    title: 能力發現與安全執行
     objective: '3.7'
     children:
     - id: ccar-p-3-7-直接使用-apisdk
@@ -324,7 +324,7 @@ tree:
   children:
   - id: ccar-p-4-1
     kind: objective
-    title: Objective 4.1
+    title: 發布前品質與風險評估
     objective: '4.1'
     children:
     - id: ccar-p-4-1-離線評估
@@ -341,7 +341,7 @@ tree:
       path: knowledge/d4/4-1/ccar-p-4-1-ab-測試.md
   - id: ccar-p-4-2
     kind: objective
-    title: Objective 4.2
+    title: 評估資料集與評分規準
     objective: '4.2'
     children:
     - id: ccar-p-4-2-離線評估
@@ -358,7 +358,7 @@ tree:
       path: knowledge/d4/4-2/ccar-p-4-2-ab-測試.md
   - id: ccar-p-4-3
     kind: objective
-    title: Objective 4.3
+    title: 分階段發布與線上實驗
     objective: '4.3'
     children:
     - id: ccar-p-4-3-離線評估
@@ -375,7 +375,7 @@ tree:
       path: knowledge/d4/4-3/ccar-p-4-3-ab-測試.md
   - id: ccar-p-4-4
     kind: objective
-    title: Objective 4.4
+    title: 失敗分析與回歸案例
     objective: '4.4'
     children:
     - id: ccar-p-4-4-離線評估
@@ -392,7 +392,7 @@ tree:
       path: knowledge/d4/4-4/ccar-p-4-4-ab-測試.md
   - id: ccar-p-4-5
     kind: objective
-    title: Objective 4.5
+    title: 品質、延遲與成本最佳化
     objective: '4.5'
     children:
     - id: ccar-p-4-5-成本效能最佳化
@@ -400,7 +400,7 @@ tree:
       path: knowledge/d4/4-5/ccar-p-4-5-成本效能最佳化.md
   - id: ccar-p-4-6
     kind: objective
-    title: Objective 4.6
+    title: 正式環境監控與調查
     objective: '4.6'
     children:
     - id: ccar-p-4-6-三種訊號
@@ -418,7 +418,7 @@ tree:
   children:
   - id: ccar-p-5-1
     kind: objective
-    title: Objective 5.1
+    title: AI 應用防護控制
     objective: '5.1'
     children:
     - id: ccar-p-5-1-輸入篩檢
@@ -438,7 +438,7 @@ tree:
       path: knowledge/d5/5-1/ccar-p-5-1-動作後驗證.md
   - id: ccar-p-5-2
     kind: objective
-    title: Objective 5.2
+    title: 威脅建模與失敗模式
     objective: '5.2'
     children:
     - id: ccar-p-5-2-資產
@@ -452,7 +452,7 @@ tree:
       path: knowledge/d5/5-2/ccar-p-5-2-失敗類型.md
   - id: ccar-p-5-3
     kind: objective
-    title: Objective 5.3
+    title: 人工審查與責任歸屬
     objective: '5.3'
     children:
     - id: ccar-p-5-3-審查位置
@@ -466,7 +466,7 @@ tree:
       path: knowledge/d5/5-3/ccar-p-5-3-責任歸屬.md
   - id: ccar-p-5-4
     kind: objective
-    title: Objective 5.4
+    title: 合規要求與技術控制
     objective: '5.4'
     children:
     - id: ccar-p-5-4-合規控制對應
@@ -474,7 +474,7 @@ tree:
       path: knowledge/d5/5-4/ccar-p-5-4-合規控制對應.md
   - id: ccar-p-5-5
     kind: objective
-    title: Objective 5.5
+    title: 公平性、回饋與透明度
     objective: '5.5'
     children:
     - id: ccar-p-5-5-找出會產生差異的節點
@@ -495,7 +495,7 @@ tree:
   children:
   - id: ccar-p-6-1
     kind: objective
-    title: Objective 6.1
+    title: 利害關係人需求探索
     objective: '6.1'
     children:
     - id: ccar-p-6-1-業務成果
@@ -512,7 +512,7 @@ tree:
       path: knowledge/d6/6-1/ccar-p-6-1-假設與未知事項.md
   - id: ccar-p-6-2
     kind: objective
-    title: Objective 6.2
+    title: 架構選項與價值溝通
     objective: '6.2'
     children:
     - id: ccar-p-6-2-不只展示推薦方案
@@ -526,11 +526,11 @@ tree:
       path: knowledge/d6/6-2/ccar-p-6-2-可逆性.md
   - id: ccar-p-6-3
     kind: objective
-    title: Objective 6.3
+    title: 生命週期指標與持續改進
     objective: '6.3'
     children:
     - id: ccar-p-6-3-階段
-      question: 階段是什麼？
+      question: AI 系統生命週期應經過哪些階段？
       path: knowledge/d6/6-3/ccar-p-6-3-階段.md
     - id: ccar-p-6-3-回饋來源
       question: 回饋來源是什麼？
@@ -552,7 +552,7 @@ tree:
       path: knowledge/d6/6-3/ccar-p-6-3-期望設定.md
   - id: ccar-p-6-4
     kind: objective
-    title: Objective 6.4
+    title: 交接、圖表與營運準備
     objective: '6.4'
     children:
     - id: ccar-p-6-4-最低交接產物
@@ -569,7 +569,7 @@ tree:
       path: knowledge/d6/6-4/ccar-p-6-4-結束條件.md
   - id: ccar-p-6-5
     kind: objective
-    title: Objective 6.5
+    title: 提案與可重用資產
     objective: '6.5'
     children:
     - id: ccar-p-6-5-提案內容
@@ -584,7 +584,7 @@ tree:
   children:
   - id: ccar-p-7-1
     kind: objective
-    title: Objective 7.1
+    title: 團隊治理與受控採用
     objective: '7.1'
     children:
     - id: ccar-p-7-1-先決定部署邊界
@@ -613,7 +613,7 @@ tree:
       path: knowledge/d7/7-1/ccar-p-7-1-推行模式.md
   - id: ccar-p-7-2
     kind: objective
-    title: Objective 7.2
+    title: SDLC 整合與開發者採用
     objective: '7.2'
     children:
     - id: ccar-p-7-2-把-claude-放進既有-sdlc
@@ -639,7 +639,7 @@ tree:
       path: knowledge/d7/7-2/ccar-p-7-2-訓練與採用.md
   - id: ccar-p-7-3
     kind: objective
-    title: Objective 7.3
+    title: 營運支援與自給能力
     objective: '7.3'
     children:
     - id: ccar-p-7-3-從症狀到層級
@@ -663,7 +663,7 @@ tree:
     title: 官方備考補充
     children:
     - id: ccar-p-06-exam-guide-preparation-第-7-節如何準備考試
-      question: 第 7 節：如何準備考試是什麼？
+      question: 如何以公開資料規劃 CCAR-P 準備？
       path: knowledge/supplemental/06-exam-guide-preparation/ccar-p-06-exam-guide-preparation-第-7-節如何準備考試.md
     - id: ccar-p-06-exam-guide-preparation-官方樣題原則-1最小權限
       question: 官方樣題原則 1：最小權限是什麼？

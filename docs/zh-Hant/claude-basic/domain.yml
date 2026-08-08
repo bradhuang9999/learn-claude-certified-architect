@@ -106,16 +106,16 @@ tree:
       question: 人在 AI 工作流程中應如何盡責？
       path: knowledge/01/basic-01-盡責.md
     - id: basic-01-提示詞寫得夠好就不需要驗證
-      question: 「提示詞寫得夠好，就不需要驗證」是什麼？
+      question: 為什麼提示詞寫得好仍需要驗證？
       path: knowledge/01/basic-01-提示詞寫得夠好就不需要驗證.md
     - id: basic-01-只要有人最後看過就是人工參與迴圈
-      question: 「只要有人最後看過，就是人工參與迴圈」是什麼？
+      question: 為什麼有人最後看過不一定是有效的人在迴圈？
       path: knowledge/01/basic-01-只要有人最後看過就是人工參與迴圈.md
     - id: basic-01-不能百分之百正確所以-ai-沒有價值
-      question: 「不能百分之百正確，所以 AI 沒有價值」是什麼？
+      question: 為什麼 AI 不必百分之百正確才有價值？
       path: knowledge/01/basic-01-不能百分之百正確所以-ai-沒有價值.md
     - id: basic-01-ai-產生的內容由-ai-負責
-      question: 「AI 產生的內容由 AI 負責」是什麼？
+      question: 為什麼 AI 產生的內容仍由人與組織負責？
       path: knowledge/01/basic-01-ai-產生的內容由-ai-負責.md
 - id: basic-course-02
   kind: course
@@ -234,19 +234,19 @@ tree:
       question: 分析師是什麼？
       path: knowledge/02/basic-02-分析師.md
     - id: basic-02-project-放了文件就假設每次一定全部被引用
-      question: Project 放了文件，就假設每次一定全部被引用是什麼？
+      question: 為什麼不應假設 Project 中的文件每次都會被引用？
       path: knowledge/02/basic-02-project-放了文件就假設每次一定全部被引用.md
     - id: basic-02-連接器越多越好
       question: 為什麼連接器不是越多越好？
       path: knowledge/02/basic-02-連接器越多越好.md
     - id: basic-02-skill-是可信的因為它只是-markdown
-      question: Skill 是可信的，因為它只是 Markdown 是什麼？
+      question: 為什麼 Skill 即使只是 Markdown 也必須審查？
       path: knowledge/02/basic-02-skill-是可信的因為它只是-markdown.md
     - id: basic-02-research-有引用所以不必檢查
-      question: Research 有引用，所以不必檢查是什麼？
+      question: 為什麼 Research 有引用仍需要檢查？
       path: knowledge/02/basic-02-research-有引用所以不必檢查.md
     - id: basic-02-用一段超長對話管理所有工作
-      question: 如何用一段超長對話管理所有工作？
+      question: 為什麼不應用一段超長對話管理所有工作？
       path: knowledge/02/basic-02-用一段超長對話管理所有工作.md
 - id: basic-course-03
   kind: course
@@ -257,7 +257,7 @@ tree:
     title: 模型與系統的基本分界
     children:
     - id: basic-03-開始使用
-      question: 如何開始以四項特性評估 AI 輸出？
+      question: 初學者如何用四項特性理解 AI 輸出？
       path: knowledge/03/basic-03-開始使用.md
     - id: basic-03-四項特性
       question: 語言模型的四項核心特性是什麼？
@@ -266,7 +266,7 @@ tree:
       question: 如何把模型特性用於系統除錯？
       path: knowledge/03/basic-03-綜合應用.md
     - id: basic-03-模型產品與系統要分開
-      question: 模型、產品與系統要分開是什麼？
+      question: 為什麼要區分模型、產品與系統？
       path: knowledge/03/basic-03-模型產品與系統要分開.md
     - id: basic-03-這個觀點帶來的實務結論
       question: 模型能力與知識限制帶來哪些實務結論？
@@ -303,7 +303,7 @@ tree:
       question: 如何修正過期或缺漏的模型知識？
       path: knowledge/03/basic-03-對應修正-2.md
     - id: basic-03-上下文視窗是有限工作空間
-      question: 上下文視窗是有限工作空間是什麼？
+      question: 為什麼上下文視窗是有限的工作空間？
       path: knowledge/03/basic-03-上下文視窗是有限工作空間.md
     - id: basic-03-常見限制
       question: 常見限制是什麼？
@@ -368,7 +368,7 @@ tree:
       question: 只要求「不要產生幻覺內容」是什麼？
       path: knowledge/03/basic-03-只要求不要產生幻覺內容.md
     - id: basic-03-把-temperature-參數當成正確性控制
-      question: 如何把 temperature 參數當成正確性控制？
+      question: 為什麼 temperature 參數不能當成正確性控制？
       path: knowledge/03/basic-03-把-temperature-參數當成正確性控制.md
     - id: basic-03-一律加入更多上下文
       question: 一律加入更多上下文是什麼？
@@ -654,7 +654,7 @@ tree:
       question: 如何以小範圍修改開始使用 Claude Code？
       path: knowledge/05/basic-05-動手操作.md
     - id: basic-05-控制上下文與擴充功能
-      question: 如何控制上下文與擴充功能？
+      question: 如何控制 Claude Code 的上下文與擴充功能？
       path: knowledge/05/basic-05-控制上下文與擴充功能.md
     - id: basic-05-hooks-與-sdk
       question: Hooks 與 Claude Code SDK 分別適合解決什麼問題？
@@ -672,7 +672,7 @@ tree:
       question: 可執行請求是什麼？
       path: knowledge/05/basic-05-可執行請求.md
     - id: basic-05-規劃模式與直接執行
-      question: 如何規劃模式與直接執行？
+      question: 何時應先規劃，何時可直接執行？
       path: knowledge/05/basic-05-規劃模式與直接執行.md
     - id: basic-05-安裝與身份
       question: 安裝與身份是什麼？

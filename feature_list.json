@@ -51,6 +51,23 @@
       ]
     },
     {
+      "id": "beginner-sequential-walkthrough",
+      "priority": 1,
+      "status": "passing",
+      "description": "以零先備知識的初學者視角，依樹狀順序走讀所有已發布知識點，驗證前提、術語、轉場與可回想性。",
+      "acceptance": [
+        "每個發布 domain 都由獨立走讀者依 YAML 順序檢閱完整問題—內容序列",
+        "任何未先解釋的必要術語、斷裂前提、語意跳躍或無法自答的問題均已修正或明確記錄",
+        "上層以跨段抽讀與全量編譯驗收確認修正未破壞資料契約"
+      ],
+      "evidence": [
+        "2026-08-08：三個獨立走讀者依 YAML 樹狀順序完成 Claude Basic 284、CCAR-F 111 與 CCAR-P 149 題，逐題記錄於 docs/zh-Hant/audits/*-beginner-walkthrough.yml。",
+        "2026-08-08：修正走讀發現的術語、跳躍、舊導覽與提問方向問題；CCAR-P 37 個 Objective 佔位字改為繁中學習主題，CCAR-F 明示建議先備能力但不宣稱為官方資格。",
+        "2026-08-08：build_curriculum.py 強制每個發布 domain 的走讀報告精確對映所有知識點且每點通過；三個報告覆蓋合計 544 點，compiler、網站驗證、發布包、JavaScript、init 與 diff 檢查通過。"
+      ],
+      "notes": "此功能補足逐題語意稽核未能證明的順序教學連貫性；不把考試 readiness 或實作能力視為完成條件。"
+    },
+    {
       "id": "nav-coverage-fragments",
       "priority": 1,
       "area": "website-docs",

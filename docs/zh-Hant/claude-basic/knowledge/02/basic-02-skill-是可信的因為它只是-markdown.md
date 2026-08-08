@@ -1,4 +1,4 @@
-# Skill 是可信的，因為它只是 Markdown 是什麼？
+# 為什麼 Skill 即使只是 Markdown 也必須審查？
 
 錯。Skill 可以帶指令稿、相依項目和外部資源，必須審查來源。
 

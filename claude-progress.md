@@ -58,6 +58,16 @@
 - 全量驗收確認 544 點都有稽核紀錄、YAML/H1 一致、至少 100 字正文、無重複題／答案，
   且已知共用模板掃描為零。
 
+## 工作階段 010：初學者順序走讀
+
+- 將驗收標準由「單題合理」提升為「依目錄順序可學習」：三個獨立走讀者分別以零先備、
+  具一般軟體常識與具基礎 LLM 知識的讀者假設，走讀 Basic 284、CCAR-F 111、CCAR-P 149 題。
+- 新增三份 `*-beginner-walkthrough.yml`，逐題保存前提、術語、銜接與自我回想判定；並由
+  compiler 強制每個發布 domain 的走讀 ID 必須精確對映教材樹且結果為通過。
+- 修正走讀抓到的舊導覽殘留、提問與答案方向相反、一般英文、未解釋術語與 CCAR-P 的
+  `Objective x.y` 目錄佔位字。CCAR-F 明示建議的學習前置能力，且不把它誤稱官方資格。
+- 根層再抽讀各 domain 的開始、轉場與結尾；發現的三項殘留問題均已退回修正並完成同型掃描。
+
 ## 已執行驗證
 
 - `python3 scripts/build_curriculum.py`
@@ -79,6 +89,10 @@
   `node --check assets/app.js`、`package_site.py`、`validate_site.py --dist dist`、`./init.sh` 與
   `git diff --check` 通過；另以程式確認三份 audit 精確覆蓋 544 點、無 H1 不一致、短答、
   完全重複題／答案或已知模板殘留。
+- 工作階段 010：compiler 現額外驗證三份初學者走讀報告；全量結果為 Basic 284／284、
+  CCAR-F 111／111、CCAR-P 149／149，皆精確對映。`build_curriculum.py`、`--check`、
+  `validate_site.py`、`node --check assets/app.js`、`package_site.py`、dist 驗證、`./init.sh`
+  與 `git diff --check` 通過。
 
 ## 已知限制與下一步
 
