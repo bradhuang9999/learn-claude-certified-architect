@@ -1,4 +1,4 @@
-# Skills 的角色是什麼？
+# Skills 在 Claude Code 中扮演什麼角色？
 
 Skill 是包含 `SKILL.md` 的可重用能力包，適合按需載入的知識或工作流程。`CLAUDE.md`
 用於幾乎每次工作都需要的常駐規則；Skill 用於程式碼審查、部署、資料分析等

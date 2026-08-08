@@ -1,14 +1,14 @@
 # 階段是什麼？
 
 ```text
-Discover
-→ Design
-→ Validate
-→ Pilot
-→ Production rollout
-→ Operate
-→ Learn
-→ Iterate or retire
+探索
+→ 設計
+→ 驗證
+→ 試點
+→ 正式環境分階段發布
+→ 營運
+→ 學習
+→ 迭代或退役
 ```
 
 每一階段有進入／結束準則和最終負責人。試點不只是縮小正式環境；

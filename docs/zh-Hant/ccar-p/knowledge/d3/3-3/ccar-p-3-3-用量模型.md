@@ -1,14 +1,14 @@
-# 如何用量模型？
+# 如何估算 AI 系統的用量與成本？
 
 估算至少包含：
 
 ```text
-daily_requests
-× average turns per request
-× average input and output tokens
-× model price
-+ retrieval／tool／storage／egress cost
-+ retries、evals 和 human review cost
+每日請求數
+× 每次請求的平均回合數
+× 平均輸入與輸出詞元
+× 模型單價
++ 檢索／工具／儲存／網路傳輸成本
++ 重試、評估與人工審查成本
 ```
 
 平均值不足以設計容量，還要考慮峰值並行量、P95 詞元、快取命中比率、批次

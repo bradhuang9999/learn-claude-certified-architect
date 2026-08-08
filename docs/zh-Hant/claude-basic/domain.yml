@@ -237,7 +237,7 @@ tree:
       question: Project 放了文件，就假設每次一定全部被引用是什麼？
       path: knowledge/02/basic-02-project-放了文件就假設每次一定全部被引用.md
     - id: basic-02-連接器越多越好
-      question: 如何連接器越多越好？
+      question: 為什麼連接器不是越多越好？
       path: knowledge/02/basic-02-連接器越多越好.md
     - id: basic-02-skill-是可信的因為它只是-markdown
       question: Skill 是可信的，因為它只是 Markdown 是什麼？
@@ -721,7 +721,7 @@ tree:
       question: 差異審查是什麼？
       path: knowledge/05/basic-05-差異審查.md
     - id: basic-05-驗證層級
-      question: 如何驗證層級？
+      question: Claude Code 的驗證層級應如何安排？
       path: knowledge/05/basic-05-驗證層級.md
     - id: basic-05-上下文的主要消耗者
       question: 上下文的主要消耗者是什麼？

@@ -1,4 +1,4 @@
-# 非互動模式是什麼？
+# CI/CD 中如何以非互動模式執行 Claude Code？
 
 CI 沒有互動式 terminal，應使用 `claude -p` 執行。依下游需求選擇輸出：
 

@@ -45,7 +45,9 @@
         "2026-08-08：三個獨立審編代理分別完成 Claude Basic（284）、CCAR-F（111）與 CCAR-P（149）的逐點稽核；稽核紀錄位於 docs/zh-Hant/audits/。",
         "2026-08-08：CCAR-F 保留 30 個 objective，移除 19 個非知識點的導覽、備考與重複 supplemental；CCAR-P 保留 37 個 objective，將 1.5 改為三個多代理實質知識點。",
         "2026-08-08：build_curriculum.py 新增逐點 audit、100 字正文下限、遺留導航題、題目／回答完全重複與格式錯誤的阻擋檢查。",
-        "2026-08-08：python3 scripts/build_curriculum.py、--check、python3 scripts/validate_site.py、node --check assets/app.js、package_site.py、validate_site.py --dist dist、git diff --check 與 ./init.sh 通過。"
+        "2026-08-08：python3 scripts/build_curriculum.py、--check、python3 scripts/validate_site.py、node --check assets/app.js、package_site.py、validate_site.py --dist dist、git diff --check 與 ./init.sh 通過。",
+        "2026-08-08：第二輪由三個獨立代理逐題語意複核，移除 Basic 179 個與 CCAR-P 64 個共用補字段，並將殘留泛化題改成可獨立回想的問題；上層抽讀後再完成 MCP 安全責任與一般英文術語補修。",
+        "2026-08-08：全量程式驗收 544 點的 audit 精確對映、H1／YAML 一致、至少 100 字正文、無完全重複題／答案與已知模板殘留；編譯、靜態驗證、發布包、JavaScript 檢查、diff 與 init 全數通過。"
       ]
     },
     {

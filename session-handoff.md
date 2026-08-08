@@ -9,10 +9,12 @@
   `curriculum.json` 為可重現的瀏覽器索引。
 - CCAO-F、CCDV-F 的 planned catalogs 存在但不會出現在網站、搜尋或進度。
 - 網站已完全重製為手風琴問答、搜尋、深連結與手動掌握進度；localStorage key 為
-  `claudeKnowledgeCurriculumV1`，不相容舊網站資料。
+  `knowledgeDomainCurriculumV1`，並會讀取舊 Claude key 的既有進度。
 - EPUB、舊長篇教材、BOOK.md、COVERAGE.md 與 EPUB build script 已移除。
 - compiler 會阻擋未稽核、少於 100 字的答案、遺留導航題、完全重複題／答案與明顯 H1 格式錯誤。
   技術內容只採公開官方文件；MCP 目前穩定基準為 2025-11-25，2026-07-28 為 RC。
+- 工作階段 009 已完成第二輪獨立逐題語意複核：移除共用湊字段，並改為題目相關的條件、
+  風險、決策或例子。全量檢查顯示 audit 對映、H1、長度、重複與已知模板均無問題。
 - 首頁是可擴充的 domain 入口，不應重新加入全域題數或 Claude 專屬範圍文案。字體大小以
   `knowledgeDomainCurriculumV1` 保存；CCAR-P objective 在 UI 顯示「學習目標 <編號>」。
 

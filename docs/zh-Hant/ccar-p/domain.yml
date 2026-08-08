@@ -239,7 +239,7 @@ tree:
     objective: '3.3'
     children:
     - id: ccar-p-3-3-用量模型
-      question: 如何用量模型？
+      question: 如何估算 AI 系統的用量與成本？
       path: knowledge/d3/3-3/ccar-p-3-3-用量模型.md
     - id: ccar-p-3-3-延遲預算
       question: 延遲預算是什麼？
@@ -365,10 +365,10 @@ tree:
       question: 安全發布的分階段實驗流程是什麼？
       path: knowledge/d4/4-3/ccar-p-4-3-離線評估.md
     - id: ccar-p-4-3-資料集
-      question: Shadow traffic 在發布前驗證什麼？
+      question: 影子流量在發布前驗證什麼？
       path: knowledge/d4/4-3/ccar-p-4-3-資料集.md
     - id: ccar-p-4-3-線上實驗
-      question: Canary 發布需要哪些中止與回復條件？
+      question: 小流量發布需要哪些中止與回復條件？
       path: knowledge/d4/4-3/ccar-p-4-3-線上實驗.md
     - id: ccar-p-4-3-ab-測試
       question: 如何以 A/B 測試驗證迭代是否改善？
@@ -603,7 +603,7 @@ tree:
       question: 共用知識、Skills、外掛與 MCP 如何分工？
       path: knowledge/d7/7-1/ccar-p-7-1-共用知識skills外掛與-mcp.md
     - id: ccar-p-7-1-mcp-與-skill-發布與分發的治理
-      question: MCP 與 Skill 發布與分發的治理是什麼？
+      question: MCP 與 Skill 的發布治理應包含什麼？
       path: knowledge/d7/7-1/ccar-p-7-1-mcp-與-skill-發布與分發的治理.md
     - id: ccar-p-7-1-支出控制
       question: 支出控制是什麼？
@@ -675,5 +675,5 @@ tree:
       question: 官方樣題原則 3：RAG 診斷是什麼？
       path: knowledge/supplemental/06-exam-guide-preparation/ccar-p-06-exam-guide-preparation-官方樣題原則-3rag-診斷.md
     - id: ccar-p-06-exam-guide-preparation-考試資訊
-      question: 考試資訊是什麼？
+      question: CCAR-P 的公開考試資訊有哪些？
       path: knowledge/supplemental/06-exam-guide-preparation/ccar-p-06-exam-guide-preparation-考試資訊.md

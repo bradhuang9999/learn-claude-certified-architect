@@ -49,10 +49,10 @@ tree:
       question: 何時值得使用多代理？
       path: knowledge/d1/1-2/ccar-f-1-2-何時值得使用多代理.md
     - id: ccar-f-1-2-動態分解與覆蓋範圍
-      question: 動態分解與覆蓋範圍是什麼？
+      question: 動態任務分解如何避免遺漏範圍？
       path: knowledge/d1/1-2/ccar-f-1-2-動態分解與覆蓋範圍.md
     - id: ccar-f-1-2-合併與衝突
-      question: 合併與衝突是什麼？
+      question: 多代理結果如何合併並處理衝突？
       path: knowledge/d1/1-2/ccar-f-1-2-合併與衝突.md
   - id: ccar-f-1-3
     kind: objective
@@ -66,10 +66,10 @@ tree:
       question: 上下文傳遞的最小充分原則是什麼？
       path: knowledge/d1/1-3/ccar-f-1-3-上下文傳遞的最小充分原則.md
     - id: ccar-f-1-3-依序或平行建立子代理
-      question: 依序或平行建立子代理是什麼？
+      question: 子代理何時應依序執行，何時可平行執行？
       path: knowledge/d1/1-3/ccar-f-1-3-依序或平行建立子代理.md
     - id: ccar-f-1-3-工作階段分支的用途
-      question: 工作階段分支的用途是什麼？
+      question: 工作階段分支適合解決什麼問題？
       path: knowledge/d1/1-3/ccar-f-1-3-工作階段分支的用途.md
   - id: ccar-f-1-4
     kind: objective
@@ -77,13 +77,13 @@ tree:
     objective: '1.4'
     children:
     - id: ccar-f-1-4-提示詞指引不等於保證
-      question: 提示詞指引不等於保證是什麼？
+      question: 為何提示詞指引不等於程式保證？
       path: knowledge/d1/1-4/ccar-f-1-4-提示詞指引不等於保證.md
     - id: ccar-f-1-4-混合架構
-      question: 混合架構是什麼？
+      question: 代理流程的混合控制架構如何設計？
       path: knowledge/d1/1-4/ccar-f-1-4-混合架構.md
     - id: ccar-f-1-4-自足的人工交接
-      question: 自足的人工交接是什麼？
+      question: 什麼資訊能讓人工交接自足？
       path: knowledge/d1/1-4/ccar-f-1-4-自足的人工交接.md
   - id: ccar-f-1-5
     kind: objective
@@ -91,10 +91,10 @@ tree:
     objective: '1.5'
     children:
     - id: ccar-f-1-5-hook-在架構中的角色
-      question: Hook 在架構中的角色是什麼？
+      question: Hook 在代理架構中應負責什麼？
       path: knowledge/d1/1-5/ccar-f-1-5-hook-在架構中的角色.md
     - id: ccar-f-1-5-hook提示詞與工具本身如何分工
-      question: Hook、提示詞與工具本身如何分工是什麼？
+      question: Hook、提示詞與工具各應承擔哪些規則？
       path: knowledge/d1/1-5/ccar-f-1-5-hook提示詞與工具本身如何分工.md
   - id: ccar-f-1-6
     kind: objective
@@ -105,7 +105,7 @@ tree:
       question: 任務拆解的三種主要模式如何選擇？
       path: knowledge/d1/1-6/ccar-f-1-6-三種主要模式.md
     - id: ccar-f-1-6-分解粒度
-      question: 分解粒度是什麼？
+      question: 如何選擇任務拆解粒度？
       path: knowledge/d1/1-6/ccar-f-1-6-分解粒度.md
     - id: ccar-f-1-6-目標漂移與無限分解
       question: 目標漂移與無限分解是什麼？
@@ -116,7 +116,7 @@ tree:
     objective: '1.7'
     children:
     - id: ccar-f-1-7-工作階段不只是聊天紀錄
-      question: 工作階段不只是聊天紀錄是什麼？
+      question: 為何工作階段不只是聊天紀錄？
       path: knowledge/d1/1-7/ccar-f-1-7-工作階段不只是聊天紀錄.md
     - id: ccar-f-1-7-恢復重新開始與分支
       question: 恢復、重新開始與分支是什麼？
@@ -135,13 +135,13 @@ tree:
     objective: '2.1'
     children:
     - id: ccar-f-2-1-模型實際看到什麼
-      question: 模型實際看到什麼？
+      question: 模型在工具呼叫前實際看到哪些資訊？
       path: knowledge/d2/2-1/ccar-f-2-1-模型實際看到什麼.md
     - id: ccar-f-2-1-一份良好說明的組成
-      question: 一份良好說明的組成是什麼？
+      question: 良好工具說明必須包含什麼？
       path: knowledge/d2/2-1/ccar-f-2-1-一份良好說明的組成.md
     - id: ccar-f-2-1-結構描述也是行為設計
-      question: 結構描述也是行為設計是什麼？
+      question: 為何工具的結構描述也是行為設計？
       path: knowledge/d2/2-1/ccar-f-2-1-結構描述也是行為設計.md
     - id: ccar-f-2-1-工具粒度
       question: 工具粒度是什麼？
@@ -155,10 +155,10 @@ tree:
     objective: '2.2'
     children:
     - id: ccar-f-2-2-三種結果必須分開
-      question: 三種結果必須分開是什麼？
+      question: 為何必須區分三種工具結果？
       path: knowledge/d2/2-2/ccar-f-2-2-三種結果必須分開.md
     - id: ccar-f-2-2-錯誤分類
-      question: 錯誤分類是什麼？
+      question: 如何將工具錯誤分級？
       path: knowledge/d2/2-2/ccar-f-2-2-錯誤分類.md
     - id: ccar-f-2-2-錯誤內容的設計原則
       question: 錯誤內容的設計原則是什麼？
@@ -172,13 +172,13 @@ tree:
     objective: '2.3'
     children:
     - id: ccar-f-2-3-最小權限同時改善安全與準確度
-      question: 最小權限同時改善安全與準確度是什麼？
+      question: 為何最小權限能同時改善安全與準確度？
       path: knowledge/d2/2-3/ccar-f-2-3-最小權限同時改善安全與準確度.md
     - id: ccar-f-2-3-tool_choice-的決策
       question: '`tool_choice` 的決策是什麼？'
       path: knowledge/d2/2-3/ccar-f-2-3-tool_choice-的決策.md
     - id: ccar-f-2-3-大型工具集與漸進式能力探索
-      question: 大型工具集與漸進式能力探索是什麼？
+      question: 大型工具集如何採用漸進式能力探索？
       path: knowledge/d2/2-3/ccar-f-2-3-大型工具集與漸進式能力探索.md
   - id: ccar-f-2-4
     kind: objective
@@ -189,13 +189,13 @@ tree:
       question: MCP 的三種主要原語是什麼？
       path: knowledge/d2/2-4/ccar-f-2-4-mcp-的三種主要原語.md
     - id: ccar-f-2-4-傳輸方式選擇
-      question: 傳輸方式選擇是什麼？
+      question: MCP 伺服器應如何選擇傳輸方式？
       path: knowledge/d2/2-4/ccar-f-2-4-傳輸方式選擇.md
     - id: ccar-f-2-4-claude-code-的三種範圍
-      question: Claude Code 的三種範圍是什麼？
+      question: Claude Code 的 MCP 設定範圍如何選擇？
       path: knowledge/d2/2-4/ccar-f-2-4-claude-code-的三種範圍.md
     - id: ccar-f-2-4-信任與治理
-      question: 信任與治理是什麼？
+      question: MCP 整合如何實施信任與治理？
       path: knowledge/d2/2-4/ccar-f-2-4-信任與治理.md
     - id: ccar-f-2-4-輸出與上下文
       question: 如何控制 MCP 工具輸出的上下文成本？
@@ -206,13 +206,13 @@ tree:
     objective: '2.5'
     children:
     - id: ccar-f-2-5-搜尋與讀取
-      question: 搜尋與讀取是什麼？
+      question: 何時應使用搜尋與讀取工具？
       path: knowledge/d2/2-5/ccar-f-2-5-搜尋與讀取.md
     - id: ccar-f-2-5-修改工具
-      question: 修改工具是什麼？
+      question: 何時應使用修改工具？
       path: knowledge/d2/2-5/ccar-f-2-5-修改工具.md
     - id: ccar-f-2-5-代理與-mcp-工具
-      question: 代理與 MCP 工具是什麼？
+      question: Claude Code 的 Agent 與 MCP 工具如何分工？
       path: knowledge/d2/2-5/ccar-f-2-5-代理與-mcp-工具.md
 - id: ccar-f-d3
   kind: exam_domain
@@ -225,16 +225,16 @@ tree:
     objective: '3.1'
     children:
     - id: ccar-f-3-1-指示層級
-      question: 指示層級是什麼？
+      question: CLAUDE.md 的指示層級如何運作？
       path: knowledge/d3/3-1/ccar-f-3-1-指示層級.md
     - id: ccar-f-3-1-指示屬於上下文不是強制執行
-      question: 指示屬於上下文，不是強制執行是什麼？
+      question: 為何 CLAUDE.md 指示不是強制執行？
       path: knowledge/d3/3-1/ccar-f-3-1-指示屬於上下文不是強制執行.md
     - id: ccar-f-3-1-import-與規則的差異
       question: '`@import` 與規則的差異是什麼？'
       path: knowledge/d3/3-1/ccar-f-3-1-import-與規則的差異.md
     - id: ccar-f-3-1-診斷載入問題
-      question: 診斷載入問題是什麼？
+      question: 如何診斷 CLAUDE.md 的載入問題？
       path: knowledge/d3/3-1/ccar-f-3-1-診斷載入問題.md
   - id: ccar-f-3-2
     kind: objective
@@ -242,10 +242,10 @@ tree:
     objective: '3.2'
     children:
     - id: ccar-f-3-2-skills-的角色
-      question: Skills 的角色是什麼？
+      question: Skills 在 Claude Code 中扮演什麼角色？
       path: knowledge/d3/3-2/ccar-f-3-2-skills-的角色.md
     - id: ccar-f-3-2-核心前置中繼資料
-      question: 核心前置中繼資料是什麼？
+      question: Skill 的核心前置中繼資料有哪些？
       path: knowledge/d3/3-2/ccar-f-3-2-核心前置中繼資料.md
     - id: ccar-f-3-2-何時使用-context-fork
       question: '何時使用 `context: fork`？'
@@ -262,10 +262,10 @@ tree:
       question: 何時應使用路徑限定規則？
       path: knowledge/d3/3-3/ccar-f-3-3-適用情境.md
     - id: ccar-f-3-3-目錄指示還是萬用字元規則
-      question: 目錄指示還是萬用字元規則是什麼？
+      question: 何時選用目錄指示，何時選用萬用字元規則？
       path: knowledge/d3/3-3/ccar-f-3-3-目錄指示還是萬用字元規則.md
     - id: ccar-f-3-3-路徑規則不是安全邊界
-      question: 路徑規則不是安全邊界是什麼？
+      question: 為何路徑規則不是安全邊界？
       path: knowledge/d3/3-3/ccar-f-3-3-路徑規則不是安全邊界.md
   - id: ccar-f-3-4
     kind: objective
@@ -287,10 +287,10 @@ tree:
     objective: '3.5'
     children:
     - id: ccar-f-3-5-有證據的迭代
-      question: 有證據的迭代是什麼？
+      question: 如何以證據驅動迭代改善？
       path: knowledge/d3/3-5/ccar-f-3-5-有證據的迭代.md
     - id: ccar-f-3-5-保留已通過行為
-      question: 保留已通過行為是什麼？
+      question: 如何在迭代時保留已通過的行為？
       path: knowledge/d3/3-5/ccar-f-3-5-保留已通過行為.md
   - id: ccar-f-3-6
     kind: objective
@@ -298,10 +298,10 @@ tree:
     objective: '3.6'
     children:
     - id: ccar-f-3-6-非互動模式
-      question: 非互動模式是什麼？
+      question: CI/CD 中如何以非互動模式執行 Claude Code？
       path: knowledge/d3/3-6/ccar-f-3-6-非互動模式.md
     - id: ccar-f-3-6-權限與資料最小化
-      question: 權限與資料最小化是什麼？
+      question: CI/CD 中如何落實權限與資料最小化？
       path: knowledge/d3/3-6/ccar-f-3-6-權限與資料最小化.md
     - id: ccar-f-3-6-審查準則與偽陽性
       question: 審查準則與偽陽性是什麼？
@@ -326,7 +326,7 @@ tree:
       question: 精確率、召回率與業務成本是什麼？
       path: knowledge/d4/4-1/ccar-f-4-1-精確率召回率與業務成本.md
     - id: ccar-f-4-1-提示詞的結構
-      question: 提示詞的結構是什麼？
+      question: 可靠提示詞應如何分段組織？
       path: knowledge/d4/4-1/ccar-f-4-1-提示詞的結構.md
     - id: ccar-f-4-1-量測
       question: 如何量測提示詞分類品質？
@@ -340,7 +340,7 @@ tree:
       question: 少樣本提示能解決哪些問題？
       path: knowledge/d4/4-2/ccar-f-4-2-少樣本提示解決什麼問題.md
     - id: ccar-f-4-2-範例的組成
-      question: 範例的組成是什麼？
+      question: 少樣本範例應包含哪些部分？
       path: knowledge/d4/4-2/ccar-f-4-2-範例的組成.md
     - id: ccar-f-4-2-避免範例資訊滲漏
       question: 如何避免範例資訊滲漏？
@@ -354,7 +354,7 @@ tree:
       question: JSON 輸出與嚴格工具使用如何分工？
       path: knowledge/d4/4-3/ccar-f-4-3-兩種互補能力.md
     - id: ccar-f-4-3-結構描述合規不等於真實性
-      question: 結構描述合規不等於真實性是什麼？
+      question: 為何結構描述合規不等於事實正確？
       path: knowledge/d4/4-3/ccar-f-4-3-結構描述合規不等於真實性.md
     - id: ccar-f-4-3-必填選填與可為空值
       question: 必填、選填與可為空值是什麼？
@@ -363,7 +363,7 @@ tree:
       question: 證據與來源可追溯性是什麼？
       path: knowledge/d4/4-3/ccar-f-4-3-證據與來源可追溯性.md
     - id: ccar-f-4-3-重要限制
-      question: 重要限制是什麼？
+      question: 結構化輸出有哪些重要限制？
       path: knowledge/d4/4-3/ccar-f-4-3-重要限制.md
   - id: ccar-f-4-4
     kind: objective
@@ -371,10 +371,10 @@ tree:
     objective: '4.4'
     children:
     - id: ccar-f-4-4-分層驗證
-      question: 分層驗證是什麼？
+      question: 結構化輸出應如何進行分層驗證？
       path: knowledge/d4/4-4/ccar-f-4-4-分層驗證.md
     - id: ccar-f-4-4-針對性重試
-      question: 針對性重試是什麼？
+      question: 如何設計針對性重試？
       path: knowledge/d4/4-4/ccar-f-4-4-針對性重試.md
     - id: ccar-f-4-4-哪些錯誤不可靠重試
       question: 哪些錯誤不可靠重試？
@@ -394,7 +394,7 @@ tree:
       question: 請求關聯是什麼？
       path: knowledge/d4/4-5/ccar-f-4-5-請求關聯.md
     - id: ccar-f-4-5-容量與生命週期
-      question: 容量與生命週期是什麼？
+      question: Message Batches 的容量與結果生命週期如何影響設計？
       path: knowledge/d4/4-5/ccar-f-4-5-容量與生命週期.md
     - id: ccar-f-4-5-平台可用性
       question: 如何確認 Message Batches 的平台可用性？
@@ -427,10 +427,10 @@ tree:
       question: 為何上下文視窗可視為工作記憶？
       path: knowledge/d5/5-1/ccar-f-5-1-上下文視窗是工作記憶.md
     - id: ccar-f-5-1-四種資料層
-      question: 四種資料層是什麼？
+      question: 長時間代理的四種資料層如何分工？
       path: knowledge/d5/5-1/ccar-f-5-1-四種資料層.md
     - id: ccar-f-5-1-上下文壓縮
-      question: 上下文壓縮是什麼？
+      question: 何時應使用上下文壓縮？
       path: knowledge/d5/5-1/ccar-f-5-1-上下文壓縮.md
     - id: ccar-f-5-1-結構化筆記
       question: 結構化筆記是什麼？
@@ -461,7 +461,7 @@ tree:
     objective: '5.3'
     children:
     - id: ccar-f-5-3-錯誤是編排資料
-      question: 錯誤是編排資料是什麼？
+      question: 為何錯誤應被視為編排資料？
       path: knowledge/d5/5-3/ccar-f-5-3-錯誤是編排資料.md
     - id: ccar-f-5-3-本機復原與全域復原
       question: 本機復原與全域復原是什麼？
@@ -498,7 +498,7 @@ tree:
       question: 自報信心的限制是什麼？
       path: knowledge/d5/5-5/ccar-f-5-5-自報信心的限制.md
     - id: ccar-f-5-5-校準工作流程
-      question: 校準工作流程是什麼？
+      question: 如何校準人工審查與模型路由？
       path: knowledge/d5/5-5/ccar-f-5-5-校準工作流程.md
     - id: ccar-f-5-5-人類審查的容量
       question: 人類審查的容量是什麼？
@@ -512,7 +512,7 @@ tree:
       question: 主張層級的來源追蹤是什麼？
       path: knowledge/d5/5-6/ccar-f-5-6-主張層級的來源追蹤.md
     - id: ccar-f-5-6-來源衝突
-      question: 來源衝突是什麼？
+      question: 遇到來源衝突時應如何處理？
       path: knowledge/d5/5-6/ccar-f-5-6-來源衝突.md
     - id: ccar-f-5-6-區分知識狀態
       question: 如何區分知識狀態？

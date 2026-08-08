@@ -45,6 +45,19 @@
   舊 key 的既有已掌握進度。
 - CCAR-P 七個考綱 domain 皆改為繁中名稱；網站中的 objective 統一顯示為「學習目標 <編號>」。
 
+## 工作階段 009：逐點語意複核
+
+- 依使用者要求，再由三個獨立代理逐點複核 Claude Basic（284）、CCAR-F（111）與
+  CCAR-P（149）的「問題—內容」配對；審核標準是初學者能獨立理解，複習者能以題目
+  回想觀念，而不是只符合 YAML 或字數格式。
+- 移除 Basic 179 個與題目無關的共用補字段、CCAR-P 64 個同類段落，並逐一改寫成該題
+  專屬的條件、風險、決策或例子；另外清除 Basic 73 個殘留選型模板。
+- CCAR-F 重寫 60 多個泛化問題為有情境的可回想問題；三個 domain 均修正不自然題名、
+  殘留英文與未交代前提的敘述。上層抽讀後再補強 MCP Host／Client／Server 的安全責任，
+  並將 CCAR-P 的公開考試資訊題目具體化。
+- 全量驗收確認 544 點都有稽核紀錄、YAML/H1 一致、至少 100 字正文、無重複題／答案，
+  且已知共用模板掃描為零。
+
 ## 已執行驗證
 
 - `python3 scripts/build_curriculum.py`
@@ -62,6 +75,10 @@
 - 工作階段 008：`python3 scripts/build_curriculum.py`、`python3 scripts/validate_site.py`、
   `node --check assets/app.js`、`git diff --check` 通過；Playwright 驗證首頁、字體設定持久化、
   CCAR-P 中文標籤及 390px 無水平溢位通過。
+- 工作階段 009：`python3 scripts/build_curriculum.py`、`--check`、`validate_site.py`、
+  `node --check assets/app.js`、`package_site.py`、`validate_site.py --dist dist`、`./init.sh` 與
+  `git diff --check` 通過；另以程式確認三份 audit 精確覆蓋 544 點、無 H1 不一致、短答、
+  完全重複題／答案或已知模板殘留。
 
 ## 已知限制與下一步
 
