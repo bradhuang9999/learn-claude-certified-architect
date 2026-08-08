@@ -43,7 +43,8 @@
   grid，未來可直接新增其他領域，例如 DevSecOps。
 - 恢復三段式字體大小控制（90%、100%、112%）；設定儲存在新的通用 localStorage key，並可讀取
   舊 key 的既有已掌握進度。
-- CCAR-P 七個考綱 domain 皆改為繁中名稱；網站中的 objective 統一顯示為「學習目標 <編號>」。
+- CCAR-P 七個考綱 domain 皆改為繁中名稱；網站目錄顯示 YAML 中的繁中 objective 主題，
+  考綱編號僅保留作為資料追蹤欄位。
 
 ## 工作階段 009：逐點語意複核
 
@@ -93,6 +94,8 @@
   CCAR-F 111／111、CCAR-P 149／149，皆精確對映。`build_curriculum.py`、`--check`、
   `validate_site.py`、`node --check assets/app.js`、`package_site.py`、dist 驗證、`./init.sh`
   與 `git diff --check` 通過。
+- 工作階段 011：網站 objective 標籤改為直接顯示繁中學習主題，不再以「學習目標 1.1」等
+  編號覆蓋目錄語意；`node --check assets/app.js`、網站驗證、compiler 與 diff 檢查通過。
 
 ## 已知限制與下一步
 

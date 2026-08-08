@@ -113,7 +113,7 @@
         const done = app.state.mastered.includes(node.id);
         return `<details class="knowledge-point ${done ? "mastered" : ""}" data-point="${esc(node.id)}" ${node.id === activePoint ? "open" : ""}><summary><span class="question-index">Q</span><span>${esc(node.question)}</span><span class="mastered-mark" aria-label="${done ? "已掌握" : "尚未標記"}">${done ? "✓" : ""}</span></summary><div class="answer" data-answer="${esc(node.id)}"><p class="answer-loading">展開後載入答案…</p></div></details>`;
       }
-      const label = node.objective ? `學習目標 ${node.objective}` : node.title;
+      const label = node.title || (node.objective ? `學習目標 ${node.objective}` : node.id);
       return `<details class="tree-group depth-${depth}" ${depth === 0 ? "open" : ""}><summary>${esc(label)}<span class="group-count">${collect(node.children || [], (child) => Boolean(child.path)).length} 題</span></summary><div class="tree-children">${renderNodes(node.children || [], activePoint, depth + 1)}</div></details>`;
     }).join("");
   }
