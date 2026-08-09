@@ -1,0 +1,1388 @@
+schema_version: 1
+id: ccdv-f
+locale: zh-Hant
+status: published
+title: Claude Certified Developer – Foundations
+description: 從 API 與 Agent 開發出發，建立可測試、可控制且可維運的 Claude 應用程式。這是依考綱與文件重建的繁體中文教材，不是官方課程翻譯或通過保證。
+guide:
+  title: Claude Certified Developer – Foundations Exam Guide
+  version: v1.0
+  url: https://everpath-course-content.s3-accelerate.amazonaws.com/instructor%2F6nizmqk8tpzpfjvt6qmmav7rh%2Fpublic%2F1783542875%2FClaude+Certified+Developer+%E2%80%93+Foundations+Exam+Guide.pdf
+tree:
+- id: ccdv-f-d1
+  kind: exam_domain
+  title: Agents 與工作流程
+  children:
+  - id: ccdv-f-1-1
+    kind: objective
+    title: Agent 架構
+    objective: '1.1'
+    children:
+    - id: ccdv-f-1-1-a
+      kind: topic
+      title: 概念群 A：辨認控制權
+      children:
+      - id: ccdv-f-1-1-1-01
+        question: 固定工作流程、agent 與子 agent 的控制權有何差異？
+        path: knowledge/d1/1-1/01.md
+      - id: ccdv-f-1-1-1-02
+        question: 為什麼會呼叫工具的系統仍可能只是固定工作流程？
+        path: knowledge/d1/1-1/02.md
+      - id: ccdv-f-1-1-1-03
+        question: 開放路徑、未知步驟數與動態工具選擇如何構成使用 agent 的訊號？
+        path: knowledge/d1/1-1/03.md
+    - id: ccdv-f-1-1-b
+      kind: topic
+      title: 概念群 B：先使用可預測的工作流程
+      children:
+      - id: ccdv-f-1-1-1-04
+        question: 提示鏈、路由與平行化三種工作流程模式如何選擇？
+        path: knowledge/d1/1-1/04.md
+      - id: ccdv-f-1-1-1-05
+        question: 為什麼應先證明 agent 的自主性帶來實質效益，再承擔額外複雜度？
+        path: knowledge/d1/1-1/05.md
+    - id: ccdv-f-1-1-c
+      kind: topic
+      title: 概念群 C：設計 manager／supervisor 階層
+      children:
+      - id: ccdv-f-1-1-1-06
+        question: 管理者如何拆解、委派並聚合子 agent 結果？
+        path: knowledge/d1/1-1/06.md
+      - id: ccdv-f-1-1-1-07
+        question: 動態子 agent 委派與預先定義的平行工作有何不同？
+        path: knowledge/d1/1-1/07.md
+      - id: ccdv-f-1-1-1-08
+        question: 子 agent 的脈絡隔離如何改善主 agent 的任務執行？
+        path: knowledge/d1/1-1/08.md
+    - id: ccdv-f-1-1-d
+      kind: topic
+      title: 限制與判斷
+      children:
+      - id: ccdv-f-1-1-1-09
+        question: Agent 架構會增加哪些延遲、成本與複合錯誤風險？
+        path: knowledge/d1/1-1/09.md
+      - id: ccdv-f-1-1-1-10
+        question: 如何判斷一項任務應採固定工作流程、單一 agent 或 manager–subagent 架構？
+        path: knowledge/d1/1-1/10.md
+    intro: 工具呼叫不會自動讓系統成為 agent；真正的架構分界是下一步由預先寫好的程式碼決定，還是由模型根據觀察動態決定。
+  - id: ccdv-f-1-2
+    kind: objective
+    title: 使用 Claude 建構 Agent
+    objective: '1.2'
+    children:
+    - id: ccdv-f-1-2-a
+      kind: topic
+      title: 概念群 A：理解 Agent SDK 迴圈
+      children:
+      - id: ccdv-f-1-1-2-01
+        question: Agent SDK 的 `query` 如何啟動並維持 agent 迴圈？
+        path: knowledge/d1/1-2/01.md
+      - id: ccdv-f-1-1-2-02
+        question: 系統提示、工具、模型、回合與成本限制應如何設定？
+        path: knowledge/d1/1-2/02.md
+      - id: ccdv-f-1-1-2-03
+        question: 為什麼 agent 執行若沒有回合、預算或取消上限是一項設計缺陷？
+        path: knowledge/d1/1-2/03.md
+    - id: ccdv-f-1-2-b
+      kind: topic
+      title: 概念群 B：選擇輸入與輸出模式
+      children:
+      - id: ccdv-f-1-1-2-04
+        question: 串流輸入與單一訊息輸入分別適合哪些生命週期？
+        path: knowledge/d1/1-2/04.md
+      - id: ccdv-f-1-1-2-05
+        question: 串流輸入、逐 token 輸出與 Messages API `stream` 為何是不同概念？
+        path: knowledge/d1/1-2/05.md
+      - id: ccdv-f-1-1-2-06
+        question: Session 延續、中斷與多輪輸入會如何影響 SDK 選型？
+        path: knowledge/d1/1-2/06.md
+    - id: ccdv-f-1-2-c
+      kind: topic
+      title: 概念群 C：建構自訂迴圈與 harness
+      children:
+      - id: ccdv-f-1-1-2-07
+        question: Messages API 的自訂工具迴圈需要哪些步驟？
+        path: knowledge/d1/1-2/07.md
+      - id: ccdv-f-1-1-2-08
+        question: '`tool_use_id` 為什麼必須在工具請求與結果間精確對應？'
+        path: knowledge/d1/1-2/08.md
+      - id: ccdv-f-1-1-2-09
+        question: 自訂 harness 應如何處理停止條件、預算、重試、逾時與成長中的訊息歷史？
+        path: knowledge/d1/1-2/09.md
+      - id: ccdv-f-1-1-2-10
+        question: 串流工具參數為什麼必須累積完成後才能解析？
+        path: knowledge/d1/1-2/10.md
+    - id: ccdv-f-1-2-d
+      kind: topic
+      title: 概念群 D：選擇部署責任
+      children:
+      - id: ccdv-f-1-1-2-11
+        question: 自行架設與 Anthropic 託管 agent 環境的責任邊界有何差異？
+        path: knowledge/d1/1-2/11.md
+      - id: ccdv-f-1-1-2-12
+        question: 內網存取、資料邊界與維運負擔如何影響部署選擇？
+        path: knowledge/d1/1-2/12.md
+      - id: ccdv-f-1-1-2-13
+        question: 託管 agent 的環境選擇為何不等於模型推理與整個迴圈都搬進自有網路？
+        path: knowledge/d1/1-2/13.md
+    - id: ccdv-f-1-2-e
+      kind: topic
+      title: 概念群 E：在固定事件點加入控制
+      children:
+      - id: ccdv-f-1-1-2-14
+        question: Agent hook 能在哪些生命週期事件介入？
+        path: knowledge/d1/1-2/14.md
+      - id: ccdv-f-1-1-2-15
+        question: 執行前阻擋、人工核准、延後處理與執行後觀察有何差異？
+        path: knowledge/d1/1-2/15.md
+      - id: ccdv-f-1-1-2-16
+        question: 為什麼執行後 hook 無法撤回已經發生的副作用？
+        path: knowledge/d1/1-2/16.md
+    - id: ccdv-f-1-2-f
+      kind: topic
+      title: 綜合判斷
+      children:
+      - id: ccdv-f-1-1-2-17
+        question: 何時應使用 Agent SDK、自訂 Messages API 迴圈或託管 agent？
+        path: knowledge/d1/1-2/17.md
+    intro: 選擇 agent 後，要決定使用 Agent SDK 管理迴圈、自己以 Messages API 建構 harness，或採用託管執行環境。
+  - id: ccdv-f-1-3
+    kind: objective
+    title: Agent 模式與框架
+    objective: '1.3'
+    children:
+    - id: ccdv-f-1-3-a
+      kind: topic
+      title: 概念群 A：管理長任務模式
+      children:
+      - id: ccdv-f-1-1-3-01
+        question: 工具使用迴圈如何連接推理、行動與觀察？
+        path: knowledge/d1/1-3/01.md
+      - id: ccdv-f-1-1-3-02
+        question: 脈絡內記憶與外部記憶各自適合保存什麼？
+        path: knowledge/d1/1-3/02.md
+      - id: ccdv-f-1-1-3-03
+        question: 修剪工具輸出、壓縮歷史與開啟新 session 應如何選擇？
+        path: knowledge/d1/1-3/03.md
+      - id: ccdv-f-1-1-3-04
+        question: 子 agent 如何以獨立脈絡隔離細節並回傳聚合結果？
+        path: knowledge/d1/1-3/04.md
+    - id: ccdv-f-1-3-b
+      kind: topic
+      title: 概念群 B：以狀態圖建立可控制流程
+      children:
+      - id: ccdv-f-1-1-3-05
+        question: LangGraph 的 state、node、edge 與 reducer 如何分工？
+        path: knowledge/d1/1-3/05.md
+      - id: ccdv-f-1-1-3-06
+        question: 固定邊與條件邊如何控制工作流程？
+        path: knowledge/d1/1-3/06.md
+      - id: ccdv-f-1-1-3-07
+        question: Checkpointer 與跨對話 store 解決的狀態問題有何不同？
+        path: knowledge/d1/1-3/07.md
+    - id: ccdv-f-1-3-c
+      kind: topic
+      title: 概念群 C：選擇較輕的模型驅動框架
+      children:
+      - id: ccdv-f-1-1-3-08
+        question: Strands 的模型、工具與提示如何形成 ReAct agent？
+        path: knowledge/d1/1-3/08.md
+      - id: ccdv-f-1-1-3-09
+        question: PydanticAI 如何以型別化依賴與輸出驗證提升可靠性？
+        path: knowledge/d1/1-3/09.md
+      - id: ccdv-f-1-1-3-10
+        question: 模型重試與一般應用程式錯誤重試有何不同？
+        path: knowledge/d1/1-3/10.md
+    - id: ccdv-f-1-3-d
+      kind: topic
+      title: 綜合判斷
+      children:
+      - id: ccdv-f-1-1-3-11
+        question: 何時選擇 LangGraph、Strands、PydanticAI 或直接使用 Claude Agent SDK？
+        path: knowledge/d1/1-3/11.md
+    intro: 基本工具迴圈只能讓 agent 動起來；長任務還要選擇記憶、隔離、狀態與框架抽象，才能持續運作。
+- id: ccdv-f-d2
+  kind: exam_domain
+  title: 應用程式與整合
+  children:
+  - id: ccdv-f-2-1
+    kind: objective
+    title: 理解需求
+    objective: '2.1'
+    children:
+    - id: ccdv-f-2-1-a
+      kind: topic
+      title: 概念群 A：從價值走到可測試行為
+      children:
+      - id: ccdv-f-2-2-1-01
+        question: 如何把業務目標轉成輸入、輸出與可觀察行為？
+        path: knowledge/d2/2-1/01.md
+      - id: ccdv-f-2-2-1-02
+        question: 功能需求為什麼應描述能力，而不是寫死提示詞實作？
+        path: knowledge/d2/2-1/02.md
+      - id: ccdv-f-2-2-1-03
+        question: 邊界輸入、拒答與超出範圍情境如何寫成驗收標準？
+        path: knowledge/d2/2-1/03.md
+    - id: ccdv-f-2-1-b
+      kind: topic
+      title: 概念群 B：量化基礎設施限制
+      children:
+      - id: ccdv-f-2-2-1-04
+        question: 功能需求與基礎設施需求有何差異？
+        path: knowledge/d2/2-1/04.md
+      - id: ccdv-f-2-2-1-05
+        question: 延遲、吞吐量、資料落地與成本限制應如何量化？
+        path: knowledge/d2/2-1/05.md
+      - id: ccdv-f-2-2-1-06
+        question: 同步、串流與批次如何對應不同等待時間與成本需求？
+        path: knowledge/d2/2-1/06.md
+    - id: ccdv-f-2-1-c
+      kind: topic
+      title: 概念群 C：加入可靠性要求
+      children:
+      - id: ccdv-f-2-2-1-07
+        question: 可用性、容錯移轉與優雅降級有何差異？
+        path: knowledge/d2/2-1/07.md
+      - id: ccdv-f-2-2-1-08
+        question: 哪些暫時性錯誤適合重試，哪些永久性錯誤必須修正？
+        path: knowledge/d2/2-1/08.md
+    - id: ccdv-f-2-1-d
+      kind: topic
+      title: 綜合判斷
+      children:
+      - id: ccdv-f-2-2-1-09
+        question: 如何逐條驗證一項 Claude 應用架構是否滿足需求與限制？
+        path: knowledge/d2/2-1/09.md
+    intro: 業務需求描述價值，但程式需要可測試的輸入、輸出、例外與運作品質；若不先翻譯，技術選擇就無從驗證。
+  - id: ccdv-f-2-2
+    kind: objective
+    title: 系統生命週期
+    objective: '2.2'
+    children:
+    - id: ccdv-f-2-2-a
+      kind: topic
+      title: 概念群 A：建立生命週期階段
+      children:
+      - id: ccdv-f-2-2-2-01
+        question: Claude 應用從探索到退役應經過哪些生命週期階段？
+        path: knowledge/d2/2-2/01.md
+      - id: ccdv-f-2-2-2-02
+        question: 每個階段應留下哪些需求、設計、測試與操作證據？
+        path: knowledge/d2/2-2/02.md
+    - id: ccdv-f-2-2-b
+      kind: topic
+      title: 概念群 B：讓變更可追蹤
+      children:
+      - id: ccdv-f-2-2-2-03
+        question: 需求、程式碼、提示、模型與設定的變更如何連回驗收標準？
+        path: knowledge/d2/2-2/03.md
+      - id: ccdv-f-2-2-2-04
+        question: 為什麼提示與模型版本也應納入變更管理？
+        path: knowledge/d2/2-2/04.md
+    - id: ccdv-f-2-2-c
+      kind: topic
+      title: 概念群 C：進入正式營運
+      children:
+      - id: ccdv-f-2-2-2-05
+        question: 上線前應如何建立回滾、監控與事件處理準備？
+        path: knowledge/d2/2-2/05.md
+      - id: ccdv-f-2-2-2-06
+        question: 正式環境回饋如何回到測試與下一次發布？
+        path: knowledge/d2/2-2/06.md
+    intro: 能呼叫模型的原型不等於可營運系統；需求、設計、建置、驗證、部署、監控與維護必須形成可追蹤生命週期。
+  - id: ccdv-f-2-3
+    kind: objective
+    title: Claude API mechanics
+    objective: '2.3'
+    children:
+    - id: ccdv-f-2-3-a
+      kind: topic
+      title: 概念群 A：建立最小 Messages API 請求
+      children:
+      - id: ccdv-f-2-2-3-01
+        question: REST endpoint、必要 headers 與 `model`、`max_tokens`、`messages` 如何組成請求？
+        path: knowledge/d2/2-3/01.md
+      - id: ccdv-f-2-2-3-02
+        question: 為什麼 Messages API 是無狀態的，對話歷史必須由應用程式重送？
+        path: knowledge/d2/2-3/02.md
+      - id: ccdv-f-2-2-3-03
+        question: '`system` 欄位與 `messages` 中的 user／assistant 輪次有何差異？'
+        path: knowledge/d2/2-3/03.md
+    - id: ccdv-f-2-3-b
+      kind: topic
+      title: 概念群 B：讀寫 content blocks
+      children:
+      - id: ccdv-f-2-2-3-04
+        question: '`text`、`image`、`thinking`、`tool_use` 與 `tool_result` 如何共存於內容陣列？'
+        path: knowledge/d2/2-3/04.md
+      - id: ccdv-f-2-2-3-05
+        question: 為什麼回應不能假設第一個 content block 一定是文字？
+        path: knowledge/d2/2-3/05.md
+      - id: ccdv-f-2-2-3-06
+        question: 延續對話時哪些 thinking 簽章與工具區塊必須原樣保留？
+        path: knowledge/d2/2-3/06.md
+    - id: ccdv-f-2-3-c
+      kind: topic
+      title: 概念群 C：依停止狀態控制流程
+      children:
+      - id: ccdv-f-2-2-3-07
+        question: '`end_turn`、`tool_use` 與 `max_tokens` 分別要求應用程式做什麼？'
+        path: knowledge/d2/2-3/07.md
+      - id: ccdv-f-2-2-3-08
+        question: 用戶端工具與伺服器端工具的執行責任有何不同？
+        path: knowledge/d2/2-3/08.md
+      - id: ccdv-f-2-2-3-09
+        question: 多個平行工具呼叫的結果應如何完整回傳？
+        path: knowledge/d2/2-3/09.md
+    - id: ccdv-f-2-3-d
+      kind: topic
+      title: 概念群 D：處理串流與視覺輸入
+      children:
+      - id: ccdv-f-2-2-3-10
+        question: SSE 串流事件從 message 到 content block 的順序是什麼？
+        path: knowledge/d2/2-3/10.md
+      - id: ccdv-f-2-2-3-11
+        question: Stop reason 與 usage 為什麼要等到後段事件才能確定？
+        path: knowledge/d2/2-3/11.md
+      - id: ccdv-f-2-2-3-12
+        question: 圖片的來源、媒體型別、尺寸與 token 成本如何影響 vision 請求？
+        path: knowledge/d2/2-3/12.md
+    - id: ccdv-f-2-3-e
+      kind: topic
+      title: 概念群 E：選擇即時、非同步與批次
+      children:
+      - id: ccdv-f-2-2-3-13
+        question: 同步、串流、並行非同步與 Message Batches API 各適合什麼工作負載？
+        path: knowledge/d2/2-3/13.md
+      - id: ccdv-f-2-2-3-14
+        question: 為什麼大量且可延後的工作應考慮 batch，而不是大量同步呼叫？
+        path: knowledge/d2/2-3/14.md
+      - id: ccdv-f-2-2-3-15
+        question: Batch 結果如何依自訂 ID 對回原始請求並處理個別失敗？
+        path: knowledge/d2/2-3/15.md
+    - id: ccdv-f-2-3-f
+      kind: topic
+      title: 概念群 F：使用 thinking 與 caching
+      children:
+      - id: ccdv-f-2-2-3-16
+        question: Extended、adaptive thinking 與 effort 設定如何影響請求行為？
+        path: knowledge/d2/2-3/16.md
+      - id: ccdv-f-2-2-3-17
+        question: Prompt caching 的快取斷點、建立與讀取 token 應如何解讀？
+        path: knowledge/d2/2-3/17.md
+      - id: ccdv-f-2-2-3-18
+        question: 為什麼 cache 命中不能取代正確的上下文與版本管理？
+        path: knowledge/d2/2-3/18.md
+    - id: ccdv-f-2-3-g
+      kind: topic
+      title: 概念群 G：選擇部署介面
+      children:
+      - id: ccdv-f-2-2-3-19
+        question: Anthropic API、Amazon Bedrock 與 Google Vertex AI 的模型識別、認證與功能可用性有何差異？
+        path: knowledge/d2/2-3/19.md
+      - id: ccdv-f-2-2-3-20
+        question: 在第三方雲端呼叫 Claude 時，哪些 API 行為不能假設完全相同？
+        path: knowledge/d2/2-3/20.md
+    - id: ccdv-f-2-3-h
+      kind: topic
+      title: 綜合判斷
+      children:
+      - id: ccdv-f-2-2-3-21
+        question: 如何依即時性、輸入型態、成本與部署環境選擇 Claude API 呼叫模式？
+        path: knowledge/d2/2-3/21.md
+    intro: Claude 的多數能力都建立在同一套 Messages API 合約上；先掌握 request、content blocks、stop reasons 與 usage，才能正確組合工具、串流、視覺與非同步工作。
+  - id: ccdv-f-2-4
+    kind: objective
+    title: 軟體工程基礎
+    objective: '2.4'
+    children:
+    - id: ccdv-f-2-4-a
+      kind: topic
+      title: 概念群 A：正確處理協定與錯誤
+      children:
+      - id: ccdv-f-2-2-4-01
+        question: HTTP 2xx、4xx、5xx 與常見 400、401、403、429 應如何分類處理？
+        path: knowledge/d2/2-4/01.md
+      - id: ccdv-f-2-2-4-02
+        question: JSON schema、序列化與防禦式解析為什麼是應用程式責任？
+        path: knowledge/d2/2-4/02.md
+      - id: ccdv-f-2-2-4-03
+        question: 指數退避與 jitter 應只套用在哪些錯誤？
+        path: knowledge/d2/2-4/03.md
+    - id: ccdv-f-2-4-b
+      kind: topic
+      title: 概念群 B：建立非同步程式
+      children:
+      - id: ccdv-f-2-2-4-04
+        question: 非同步 I/O 與平行模型請求如何改善吞吐量？
+        path: knowledge/d2/2-4/04.md
+      - id: ccdv-f-2-2-4-05
+        question: 如何設定併發上限、逾時、取消與部分失敗處理？
+        path: knowledge/d2/2-4/05.md
+      - id: ccdv-f-2-2-4-06
+        question: WebSocket、SSE 與一般 HTTP 請求的連線模型有何差異？
+        path: knowledge/d2/2-4/06.md
+    - id: ccdv-f-2-4-c
+      kind: topic
+      title: 概念群 C：把 Claude 變更納入版本控制
+      children:
+      - id: ccdv-f-2-2-4-07
+        question: 程式碼、提示、schema 與設定應如何一起 review？
+        path: knowledge/d2/2-4/07.md
+      - id: ccdv-f-2-2-4-08
+        question: 小型重構與大型現代化應採用怎樣不同的拆解與驗證節奏？
+        path: knowledge/d2/2-4/08.md
+      - id: ccdv-f-2-2-4-09
+        question: AI 產生的變更為什麼仍需 diff、測試與人為 code review？
+        path: knowledge/d2/2-4/09.md
+    - id: ccdv-f-2-4-d
+      kind: topic
+      title: 概念群 D：整合 SDLC
+      children:
+      - id: ccdv-f-2-2-4-10
+        question: Claude 如何支援探索、計畫、修改與驗證，而不跳過既有工程關卡？
+        path: knowledge/d2/2-4/10.md
+      - id: ccdv-f-2-2-4-11
+        question: 如何把 eval、測試與安全檢查放入 CI/CD？
+        path: knowledge/d2/2-4/11.md
+    intro: 模型 API 仍是軟體系統；REST、JSON、非同步、版本控制、程式碼審查與重構原則會直接決定整合是否可靠。
+  - id: ccdv-f-2-5
+    kind: objective
+    title: Claude 應用程式設計
+    objective: '2.5'
+    children:
+    - id: ccdv-f-2-5-a
+      kind: topic
+      title: 概念群 A：理解各介面的指示來源
+      children:
+      - id: ccdv-f-2-2-5-01
+        question: Claude.ai、Desktop、Claude Code、API 與 SDK 分別從哪裡取得持久與單次指示？
+        path: knowledge/d2/2-5/01.md
+      - id: ccdv-f-2-2-5-02
+        question: 系統指示、使用者資料、工具結果與外部內容應如何分隔？
+        path: knowledge/d2/2-5/02.md
+    - id: ccdv-f-2-5-b
+      kind: topic
+      title: 概念群 B：設計內容與 schema 邊界
+      children:
+      - id: ccdv-f-2-2-5-03
+        question: 為什麼不可信內容不能與系統指示混成同一層？
+        path: knowledge/d2/2-5/03.md
+      - id: ccdv-f-2-2-5-04
+        question: Schema 應如何限制型別、必要欄位與未知欄位？
+        path: knowledge/d2/2-5/04.md
+      - id: ccdv-f-2-2-5-05
+        question: 語法有效、schema 有效與業務語意有效有何差異？
+        path: knowledge/d2/2-5/05.md
+    - id: ccdv-f-2-5-c
+      kind: topic
+      title: 概念群 C：維持 session hygiene
+      children:
+      - id: ccdv-f-2-2-5-06
+        question: 何時應延續、壓縮、分支或重新開始 session？
+        path: knowledge/d2/2-5/06.md
+      - id: ccdv-f-2-2-5-07
+        question: 如何避免不同使用者、任務或租戶的上下文互相污染？
+        path: knowledge/d2/2-5/07.md
+      - id: ccdv-f-2-2-5-08
+        question: 外部副作用為什麼不能只靠對話歷史追蹤？
+        path: knowledge/d2/2-5/08.md
+    - id: ccdv-f-2-5-d
+      kind: topic
+      title: 概念群 D：管理 plugin 邊界
+      children:
+      - id: ccdv-f-2-2-5-09
+        question: Plugin 如何封裝 commands、skills、agents、hooks 與 MCP 設定？
+        path: knowledge/d2/2-5/09.md
+      - id: ccdv-f-2-2-5-10
+        question: Plugin 的能力、依賴與權限為什麼必須在載入前審查？
+        path: knowledge/d2/2-5/10.md
+    - id: ccdv-f-2-5-e
+      kind: topic
+      title: 綜合判斷
+      children:
+      - id: ccdv-f-2-2-5-11
+        question: 如何為一項需求選擇 Claude 介面並定義指示、資料、session 與擴充邊界？
+        path: knowledge/d2/2-5/11.md
+    intro: 同一句指示放在 claude.ai、Claude Code、API 或 SDK 中不一定具有相同生命週期；可靠設計要分清介面、資料與 session 邊界。
+  - id: ccdv-f-2-6
+    kind: objective
+    title: 設定管理
+    objective: '2.6'
+    children:
+    - id: ccdv-f-2-6-a
+      kind: topic
+      title: 概念群 A：治理 Claude Code 設定
+      children:
+      - id: ccdv-f-2-2-6-01
+        question: '`CLAUDE.md` 與 `settings.json` 分別承載哪些指示與機械設定？'
+        path: knowledge/d2/2-6/01.md
+      - id: ccdv-f-2-2-6-02
+        question: 使用者、專案與本機層級的設定如何合併與覆蓋？
+        path: knowledge/d2/2-6/02.md
+    - id: ccdv-f-2-6-b
+      kind: topic
+      title: 概念群 B：鎖定可重現版本
+      children:
+      - id: ccdv-f-2-2-6-03
+        question: 為什麼正式應用應鎖定明確模型版本，而不是永遠使用漂移的 alias？
+        path: knowledge/d2/2-6/03.md
+      - id: ccdv-f-2-2-6-04
+        question: 模型升級前應如何比較行為變更並執行回歸測試？
+        path: knowledge/d2/2-6/04.md
+      - id: ccdv-f-2-2-6-05
+        question: 提示、schema 與設定檔如何版本化並一起發布？
+        path: knowledge/d2/2-6/05.md
+    - id: ccdv-f-2-6-c
+      kind: topic
+      title: 概念群 C：管理 plugin 相依性
+      children:
+      - id: ccdv-f-2-2-6-06
+        question: Plugin manifest 與相依項目如何影響可攜性？
+        path: knowledge/d2/2-6/06.md
+      - id: ccdv-f-2-2-6-07
+        question: 如何處理版本衝突、缺少執行環境與不受信任相依套件？
+        path: knowledge/d2/2-6/07.md
+    intro: 設定散落在本機、專案、環境變數與 plugin 中時，很容易產生「我的機器可用」但團隊與正式環境失敗的狀況。
+- id: ccdv-f-d3
+  kind: exam_domain
+  title: Claude Code
+  children:
+  - id: ccdv-f-3-1
+    kind: objective
+    title: 操作 Claude Code
+    objective: '3.1'
+    children:
+    - id: ccdv-f-3-1-a
+      kind: topic
+      title: 概念群 A：建立 repository 工作脈絡
+      children:
+      - id: ccdv-f-3-3-1-01
+        question: Claude Code 的 explore、plan、code 與 verify 節奏如何運作？
+        path: knowledge/d3/3-1/01.md
+      - id: ccdv-f-3-3-1-02
+        question: Repository initialization 與 `CLAUDE.md` 階層如何提供持久指示？
+        path: knowledge/d3/3-1/02.md
+      - id: ccdv-f-3-3-1-03
+        question: Rules 與一般 `CLAUDE.md` 指示如何按路徑或範圍載入？
+        path: knowledge/d3/3-1/03.md
+    - id: ccdv-f-3-1-b
+      kind: topic
+      title: 概念群 B：選擇權限模式
+      children:
+      - id: ccdv-f-3-3-1-04
+        question: 不同 permission mode 如何在效率與風險間取捨？
+        path: knowledge/d3/3-1/04.md
+      - id: ccdv-f-3-3-1-05
+        question: 為什麼高風險命令仍需人為核准或程式化阻擋？
+        path: knowledge/d3/3-1/05.md
+      - id: ccdv-f-3-3-1-06
+        question: Auto mode 適合什麼受控條件，又不能取代哪些安全邊界？
+        path: knowledge/d3/3-1/06.md
+    - id: ccdv-f-3-1-c
+      kind: topic
+      title: 概念群 C：封裝可重用能力
+      children:
+      - id: ccdv-f-3-3-1-07
+        question: Skills、Commands、Agents 與 Agent Memory 各自解決什麼問題？
+        path: knowledge/d3/3-1/07.md
+      - id: ccdv-f-3-3-1-08
+        question: 內建與自訂 slash commands 如何提供可發現的工作入口？
+        path: knowledge/d3/3-1/08.md
+      - id: ccdv-f-3-3-1-09
+        question: Subagent 如何以獨立脈絡與受限工具完成特定任務？
+        path: knowledge/d3/3-1/09.md
+    - id: ccdv-f-3-1-d
+      kind: topic
+      title: 概念群 D：管理 session 與非互動執行
+      children:
+      - id: ccdv-f-3-3-1-10
+        question: Session 延續、恢復、分支與重新開始應如何選擇？
+        path: knowledge/d3/3-1/10.md
+      - id: ccdv-f-3-3-1-11
+        question: Headless mode 與 streaming mode 如何用於自動化整合？
+        path: knowledge/d3/3-1/11.md
+      - id: ccdv-f-3-3-1-12
+        question: 非互動執行應如何取得結構化結果、限制預算並保留紀錄？
+        path: knowledge/d3/3-1/12.md
+    - id: ccdv-f-3-1-e
+      kind: topic
+      title: 概念群 E：設定與分享
+      children:
+      - id: ccdv-f-3-3-1-13
+        question: '`settings.json` 如何設定 permissions、hooks、環境與其他執行行為？'
+        path: knowledge/d3/3-1/13.md
+      - id: ccdv-f-3-3-1-14
+        question: 團隊應如何 review 並分享 Claude Code 設定，而不提交個人機密？
+        path: knowledge/d3/3-1/14.md
+    - id: ccdv-f-3-1-f
+      kind: topic
+      title: 綜合判斷
+      children:
+      - id: ccdv-f-3-3-1-15
+        question: 如何為一個團隊 repository 建立最小且可安全重用的 Claude Code 設定？
+        path: knowledge/d3/3-1/15.md
+    intro: Claude Code 不只是產生程式碼；它會探索檔案、規劃、修改與執行命令，因此需要明確脈絡與權限邊界。
+- id: ccdv-f-d4
+  kind: exam_domain
+  title: 評估、測試與除錯
+  children:
+  - id: ccdv-f-4-1
+    kind: objective
+    title: 除錯與錯誤處理
+    objective: '4.1'
+    children:
+    - id: ccdv-f-4-1-a
+      kind: topic
+      title: 概念群 A：分類失敗來源
+      children:
+      - id: ccdv-f-4-4-1-01
+        question: API 驗證、授權、速率限制、server error 與模型輸出錯誤如何區分？
+        path: knowledge/d4/4-1/01.md
+      - id: ccdv-f-4-4-1-02
+        question: 工具 transport failure、工具業務錯誤與格式錯誤有何差異？
+        path: knowledge/d4/4-1/02.md
+      - id: ccdv-f-4-4-1-03
+        question: 如何判斷問題源自 integration layer 還是 model output？
+        path: knowledge/d4/4-1/03.md
+    - id: ccdv-f-4-1-b
+      kind: topic
+      title: 概念群 B：選擇恢復策略
+      children:
+      - id: ccdv-f-4-4-1-04
+        question: 哪些錯誤適合退避重試，哪些應立即失敗並修正？
+        path: knowledge/d4/4-1/04.md
+      - id: ccdv-f-4-4-1-05
+        question: 如何處理逾時、取消、部分成功與冪等性？
+        path: knowledge/d4/4-1/05.md
+      - id: ccdv-f-4-4-1-06
+        question: Agent 失敗時何時重試工具、改變做法、優雅降級或轉人工？
+        path: knowledge/d4/4-1/06.md
+    - id: ccdv-f-4-1-c
+      kind: topic
+      title: 概念群 C：使用 trace 找到第一個錯誤
+      children:
+      - id: ccdv-f-4-4-1-07
+        question: 一條 trace 應記錄哪些請求、模型、token、工具、延遲與結果資訊？
+        path: knowledge/d4/4-1/07.md
+      - id: ccdv-f-4-4-1-08
+        question: 如何沿 session、turn、model call 與 tool call 找到錯誤起點？
+        path: knowledge/d4/4-1/08.md
+      - id: ccdv-f-4-4-1-09
+        question: 為什麼最終錯誤訊息常只是上游問題的後果？
+        path: knowledge/d4/4-1/09.md
+    - id: ccdv-f-4-1-d
+      kind: topic
+      title: 概念群 D：建立防回歸證據
+      children:
+      - id: ccdv-f-4-4-1-10
+        question: 修正錯誤後應如何建立重現案例與回歸測試？
+        path: knowledge/d4/4-1/10.md
+      - id: ccdv-f-4-4-1-11
+        question: 如何避免在 trace 與錯誤訊息中洩漏提示、個資與憑證？
+        path: knowledge/d4/4-1/11.md
+    intro: 輸出不好不一定是提示問題，HTTP 錯誤也不一定值得重試；除錯要先定位失敗層級，再採取對應行動。
+- id: ccdv-f-d5
+  kind: exam_domain
+  title: 模型選擇與最佳化
+  children:
+  - id: ccdv-f-5-1
+    kind: objective
+    title: LLM 基礎
+    objective: '5.1'
+    children:
+    - id: ccdv-f-5-1-a
+      kind: topic
+      title: 概念群 A：理解生成機制
+      children:
+      - id: ccdv-f-5-5-1-01
+        question: Token 與 next-token generation 如何形成模型輸出？
+        path: knowledge/d5/5-1/01.md
+      - id: ccdv-f-5-5-1-02
+        question: Context window 為什麼是一個固定輸入與輸出總預算？
+        path: knowledge/d5/5-1/02.md
+      - id: ccdv-f-5-5-1-03
+        question: Sampling 與 non-determinism 對測試和重現性有何影響？
+        path: knowledge/d5/5-1/03.md
+    - id: ccdv-f-5-1-b
+      kind: topic
+      title: 概念群 B：使用基本提示模式
+      children:
+      - id: ccdv-f-5-5-1-04
+        question: Zero-shot、single-shot 與 multi-shot prompting 如何選擇？
+        path: knowledge/d5/5-1/04.md
+      - id: ccdv-f-5-5-1-05
+        question: Temperature 與其他 sampling 設定能控制什麼，又不能保證什麼？
+        path: knowledge/d5/5-1/05.md
+    - id: ccdv-f-5-1-c
+      kind: topic
+      title: 概念群 C：選擇推理模式
+      children:
+      - id: ccdv-f-5-5-1-06
+        question: Fast mode、extended thinking、adaptive thinking 與 effort levels 有何差異？
+        path: knowledge/d5/5-1/06.md
+      - id: ccdv-f-5-5-1-07
+        question: 為什麼推理模式與模型層級是兩個不同決策？
+        path: knowledge/d5/5-1/07.md
+    intro: 模型不是資料庫或固定函式；它根據 token 機率生成內容，因此同一輸入可能得到不同結果，測試與成本都受上下文影響。
+  - id: ccdv-f-5-2
+    kind: objective
+    title: 技術基礎
+    objective: '5.2'
+    children:
+    - id: ccdv-f-5-2-a
+      kind: topic
+      title: 概念群 A：比較 SDK 與 REST
+      children:
+      - id: ccdv-f-5-5-2-01
+        question: SDK 如何封裝認證、序列化、型別與重試，但仍對應同一套 REST 合約？
+        path: knowledge/d5/5-2/01.md
+      - id: ccdv-f-5-5-2-02
+        question: 何時直接使用 REST 比使用 SDK 更合適？
+        path: knowledge/d5/5-2/02.md
+      - id: ccdv-f-5-5-2-03
+        question: Python 與 TypeScript SDK 的同步、非同步介面如何選擇？
+        path: knowledge/d5/5-2/03.md
+    - id: ccdv-f-5-2-b
+      kind: topic
+      title: 概念群 B：選擇傳輸機制
+      children:
+      - id: ccdv-f-5-5-2-04
+        question: 一般 HTTP、SSE 與 WebSocket 的通訊方向與生命週期有何差異？
+        path: knowledge/d5/5-2/04.md
+      - id: ccdv-f-5-5-2-05
+        question: 為什麼 token streaming 常用 SSE，而互動式雙向控制可能需要不同機制？
+        path: knowledge/d5/5-2/05.md
+    - id: ccdv-f-5-2-c
+      kind: topic
+      title: 概念群 C：建立可靠整合
+      children:
+      - id: ccdv-f-5-5-2-06
+        question: 如何設定連線池、逾時、取消與 backpressure？
+        path: knowledge/d5/5-2/06.md
+      - id: ccdv-f-5-5-2-07
+        question: SDK 升級如何與 API version header、模型版本及回歸測試協調？
+        path: knowledge/d5/5-2/07.md
+    intro: Claude SDK 是 REST API 的便利包裝，不會消除 HTTP、非同步與連線生命週期；理解底層才能在整合失敗時正確除錯。
+  - id: ccdv-f-5-3
+    kind: objective
+    title: 模型選擇與取捨
+    objective: '5.3'
+    children:
+    - id: ccdv-f-5-3-a
+      kind: topic
+      title: 概念群 A：比較模型層級
+      children:
+      - id: ccdv-f-5-5-3-01
+        question: Opus、Sonnet 與 Haiku 適合的能力與工作型態有何差異？
+        path: knowledge/d5/5-3/01.md
+      - id: ccdv-f-5-5-3-02
+        question: 哪些任務特徵值得使用更高能力模型？
+        path: knowledge/d5/5-3/02.md
+    - id: ccdv-f-5-3-b
+      kind: topic
+      title: 概念群 B：分開模型與推理設定
+      children:
+      - id: ccdv-f-5-5-3-03
+        question: Fast mode、adaptive thinking 與 effort 如何改變同一模型的延遲與品質？
+        path: knowledge/d5/5-3/03.md
+      - id: ccdv-f-5-5-3-04
+        question: 哪些模型與推理功能組合需要依當期文件確認支援？
+        path: knowledge/d5/5-3/04.md
+    - id: ccdv-f-5-3-c
+      kind: topic
+      title: 概念群 C：用評估做決策
+      children:
+      - id: ccdv-f-5-5-3-05
+        question: 如何以品質、延遲、成本與可靠性比較候選模型？
+        path: knowledge/d5/5-3/05.md
+      - id: ccdv-f-5-5-3-06
+        question: 為什麼每項成功成果的成本比每 token 價格更有意義？
+        path: knowledge/d5/5-3/06.md
+    - id: ccdv-f-5-3-d
+      kind: topic
+      title: 綜合判斷
+      children:
+      - id: ccdv-f-5-5-3-07
+        question: 如何為簡單高量、即時互動與複雜高風險工作選擇模型與推理模式？
+        path: knowledge/d5/5-3/07.md
+    intro: 模型選擇不是永遠使用最大模型；應以代表性工作量測成功率、延遲與每項成果成本。
+  - id: ccdv-f-5-4
+    kind: objective
+    title: 成本與 token 管理
+    objective: '5.4'
+    children:
+    - id: ccdv-f-5-4-a
+      kind: topic
+      title: 概念群 A：建立 token 預算
+      children:
+      - id: ccdv-f-5-5-4-01
+        question: 如何估算 system、messages、tools、thinking 與 output 的 token 成本？
+        path: knowledge/d5/5-4/01.md
+      - id: ccdv-f-5-5-4-02
+        question: '`max_tokens`、上下文上限與實際輸出需求應如何配合？'
+        path: knowledge/d5/5-4/02.md
+      - id: ccdv-f-5-5-4-03
+        question: 如何依每次請求與整體流量建立成本模型？
+        path: knowledge/d5/5-4/03.md
+    - id: ccdv-f-5-4-b
+      kind: topic
+      title: 概念群 B：追蹤實際用量
+      children:
+      - id: ccdv-f-5-5-4-04
+        question: API usage 中一般輸入、輸出、cache creation 與 cache read token 如何解讀？
+        path: knowledge/d5/5-4/04.md
+      - id: ccdv-f-5-5-4-05
+        question: Agent 應如何追蹤每回合與整個任務的累積成本？
+        path: knowledge/d5/5-4/05.md
+    - id: ccdv-f-5-4-c
+      kind: topic
+      title: 概念群 C：正確使用 prompt caching
+      children:
+      - id: ccdv-f-5-5-4-06
+        question: 哪些穩定且重複的前綴適合建立快取斷點？
+        path: knowledge/d5/5-4/06.md
+      - id: ccdv-f-5-5-4-07
+        question: 快取最短內容、有效期間與前綴一致性如何影響命中？
+        path: knowledge/d5/5-4/07.md
+      - id: ccdv-f-5-5-4-08
+        question: 為什麼頻繁變動內容放在穩定前綴前方會破壞快取效益？
+        path: knowledge/d5/5-4/08.md
+    - id: ccdv-f-5-4-d
+      kind: topic
+      title: 概念群 D：組合最佳化手段
+      children:
+      - id: ccdv-f-5-5-4-09
+        question: 模型路由、batch、輸出控制、上下文修剪與快取應如何搭配？
+        path: knowledge/d5/5-4/09.md
+      - id: ccdv-f-5-5-4-10
+        question: 哪些成本最佳化可能降低品質或增加工程複雜度？
+        path: knowledge/d5/5-4/10.md
+    intro: 成本來自模型、輸入、輸出、思考、工具與重複前綴；最佳化要先量測 token 流向，而不是只縮短回答。
+- id: ccdv-f-d6
+  kind: exam_domain
+  title: 提示與上下文工程
+  children:
+  - id: ccdv-f-6-1
+    kind: objective
+    title: 上下文工程
+    objective: '6.1'
+    children:
+    - id: ccdv-f-6-1-a
+      kind: topic
+      title: 概念群 A：配置上下文預算
+      children:
+      - id: ccdv-f-6-6-1-01
+        question: 系統提示、工具定義、對話、檢索資料與輸出應如何分配 token？
+        path: knowledge/d6/6-1/01.md
+      - id: ccdv-f-6-6-1-02
+        question: 哪些大型工具結果最容易造成 context bloat？
+        path: knowledge/d6/6-1/02.md
+      - id: ccdv-f-6-6-1-03
+        question: 為什麼長上下文仍可能產生重點遺失與 context drift？
+        path: knowledge/d6/6-1/03.md
+    - id: ccdv-f-6-1-b
+      kind: topic
+      title: 概念群 B：控制上下文成長
+      children:
+      - id: ccdv-f-6-6-1-04
+        question: Tool output pruning 應保留哪些結果、識別碼與錯誤資訊？
+        path: knowledge/d6/6-1/04.md
+      - id: ccdv-f-6-6-1-05
+        question: Compaction 如何保留決策、未完成工作與最近回合？
+        path: knowledge/d6/6-1/05.md
+      - id: ccdv-f-6-6-1-06
+        question: 何時應開啟新 session，而不是繼續壓縮？
+        path: knowledge/d6/6-1/06.md
+    - id: ccdv-f-6-1-c
+      kind: topic
+      title: 概念群 C：隔離與持久化狀態
+      children:
+      - id: ccdv-f-6-6-1-07
+        question: 子 agent 或多步工作流程如何隔離不相干上下文？
+        path: knowledge/d6/6-1/07.md
+      - id: ccdv-f-6-6-1-08
+        question: 對話內狀態與外部資料庫、記憶或 checkpoint 如何分工？
+        path: knowledge/d6/6-1/08.md
+      - id: ccdv-f-6-6-1-09
+        question: 如何避免不同使用者、任務與 agent 共享錯誤脈絡？
+        path: knowledge/d6/6-1/09.md
+    intro: 上下文不是越多越好；過長工具輸出、過期歷史與混合任務會讓重要資訊被稀釋並增加每輪成本。
+  - id: ccdv-f-6-2
+    kind: objective
+    title: 提示工程
+    objective: '6.2'
+    children:
+    - id: ccdv-f-6-2-a
+      kind: topic
+      title: 概念群 A：建立清楚指示
+      children:
+      - id: ccdv-f-6-6-2-01
+        question: 角色、任務、背景、限制與輸出格式應如何組織？
+        path: knowledge/d6/6-2/01.md
+      - id: ccdv-f-6-6-2-02
+        question: System 與 user 指示應如何依穩定性與來源分工？
+        path: knowledge/d6/6-2/02.md
+      - id: ccdv-f-6-6-2-03
+        question: XML 或其他分隔標記如何區隔指示、資料與範例？
+        path: knowledge/d6/6-2/03.md
+    - id: ccdv-f-6-2-b
+      kind: topic
+      title: 概念群 B：使用範例與輸出限制
+      children:
+      - id: ccdv-f-6-6-2-04
+        question: 何時零樣本已足夠，何時應加入少量範例？
+        path: knowledge/d6/6-2/04.md
+      - id: ccdv-f-6-6-2-05
+        question: 如何選擇代表性、邊界與對抗性範例？
+        path: knowledge/d6/6-2/05.md
+      - id: ccdv-f-6-6-2-06
+        question: 格式、數值與長度限制能改善什麼，又不能保證什麼？
+        path: knowledge/d6/6-2/06.md
+    - id: ccdv-f-6-2-c
+      kind: topic
+      title: 概念群 C：以評估迭代提示
+      children:
+      - id: ccdv-f-6-6-2-07
+        question: 如何建立固定測試集比較不同提示版本？
+        path: knowledge/d6/6-2/07.md
+      - id: ccdv-f-6-6-2-08
+        question: 為什麼提示、模型與測試資料都必須版本化？
+        path: knowledge/d6/6-2/08.md
+      - id: ccdv-f-6-6-2-09
+        question: 輸出失敗時如何判斷應調整指示、範例、上下文或模型？
+        path: knowledge/d6/6-2/09.md
+    - id: ccdv-f-6-2-d
+      kind: topic
+      title: 概念群 D：處理不可信輸入
+      children:
+      - id: ccdv-f-6-6-2-10
+        question: 為什麼使用者輸入、檢索文件與工具結果不能被當成可信指示？
+        path: knowledge/d6/6-2/10.md
+      - id: ccdv-f-6-6-2-11
+        question: 輸入清理、明確分隔、最小權限與輸出檢查如何形成縱深防禦？
+        path: knowledge/d6/6-2/11.md
+    intro: 可靠提示不是一段華麗文字，而是清楚區分指示、資料、範例、限制與輸出的可測試契約。
+  - id: ccdv-f-6-3
+    kind: objective
+    title: 輸出處理
+    objective: '6.3'
+    children:
+    - id: ccdv-f-6-3-a
+      kind: topic
+      title: 概念群 A：選擇輸出可靠度階梯
+      children:
+      - id: ccdv-f-6-6-3-01
+        question: 格式指示、少量範例與 schema 強制的可靠度有何差異？
+        path: knowledge/d6/6-3/01.md
+      - id: ccdv-f-6-6-3-02
+        question: JSON output 與 strict tool use 分別如何強制結構？
+        path: knowledge/d6/6-3/02.md
+      - id: ccdv-f-6-6-3-03
+        question: Schema 中的 required、enum 與 `additionalProperties` 應如何使用？
+        path: knowledge/d6/6-3/03.md
+    - id: ccdv-f-6-3-b
+      kind: topic
+      title: 概念群 B：分層驗證
+      children:
+      - id: ccdv-f-6-6-3-04
+        question: 合法 JSON、符合 schema 與符合業務規則有何差異？
+        path: knowledge/d6/6-3/04.md
+      - id: ccdv-f-6-6-3-05
+        question: 哪些跨欄位、數值與外部事實限制無法只靠 schema 表達？
+        path: knowledge/d6/6-3/05.md
+      - id: ccdv-f-6-6-3-06
+        question: 驗證失敗時如何回傳具體錯誤並限制重新生成次數？
+        path: knowledge/d6/6-3/06.md
+    - id: ccdv-f-6-3-c
+      kind: topic
+      title: 概念群 C：防禦式解析與失敗處理
+      children:
+      - id: ccdv-f-6-6-3-07
+        question: 為什麼應先檢查 `stop_reason` 再解析內容？
+        path: knowledge/d6/6-3/07.md
+      - id: ccdv-f-6-6-3-08
+        question: 截斷、拒絕、缺少欄位與未知值應如何處理？
+        path: knowledge/d6/6-3/08.md
+      - id: ccdv-f-6-6-3-09
+        question: 如何設計 fallback，避免解析失敗直接使整個應用崩潰？
+        path: knowledge/d6/6-3/09.md
+    - id: ccdv-f-6-3-d
+      kind: topic
+      title: 概念群 D：防止靜默失敗
+      children:
+      - id: ccdv-f-6-6-3-10
+        question: 為什麼模型自信不能當成輸出正確性的訊號？
+        path: knowledge/d6/6-3/10.md
+      - id: ccdv-f-6-6-3-11
+        question: 涉及金錢、資料異動或不可逆動作時，還需要哪些交叉驗證與人工關卡？
+        path: knowledge/d6/6-3/11.md
+    intro: 模型產生內容不是流程終點；程式必須先確認停止狀態，再驗證語法、schema 與業務語意，最後才能交給下游系統。
+- id: ccdv-f-d7
+  kind: exam_domain
+  title: 安全與 Safety
+  children:
+  - id: ccdv-f-7-1
+    kind: objective
+    title: AI 應用程式安全
+    objective: '7.1'
+    children:
+    - id: ccdv-f-7-1-a
+      kind: topic
+      title: 概念群 A：建立威脅模型
+      children:
+      - id: ccdv-f-7-7-1-01
+        question: 提示注入、越獄與一般不可信輸入有何差異？
+        path: knowledge/d7/7-1/01.md
+      - id: ccdv-f-7-7-1-02
+        question: 使用者訊息、文件、網頁與工具結果可能如何夾帶惡意指示？
+        path: knowledge/d7/7-1/02.md
+      - id: ccdv-f-7-7-1-03
+        question: 機密資料可能透過工具參數、log、error 或 session 如何外洩？
+        path: knowledge/d7/7-1/03.md
+    - id: ccdv-f-7-1-b
+      kind: topic
+      title: 概念群 B：隔離不可信內容
+      children:
+      - id: ccdv-f-7-7-1-04
+        question: 如何將可信指示與外部資料放在清楚不同的內容邊界？
+        path: knowledge/d7/7-1/04.md
+      - id: ccdv-f-7-7-1-05
+        question: 為什麼應將工具取得的第三方內容視為資料，而不是新指令？
+        path: knowledge/d7/7-1/05.md
+      - id: ccdv-f-7-7-1-06
+        question: 輸入篩查與輕量分類器能處理什麼，又不能單獨保證什麼？
+        path: knowledge/d7/7-1/06.md
+    - id: ccdv-f-7-1-c
+      kind: topic
+      title: 概念群 C：保護資料生命週期
+      children:
+      - id: ccdv-f-7-7-1-07
+        question: 如何最小化並安全處理個人識別資訊（PII），包括遮罩、代碼化與保存限制？
+        path: knowledge/d7/7-1/07.md
+      - id: ccdv-f-7-7-1-08
+        question: 驗證、授權、機密性、隱私與完整性分別保護什麼？
+        path: knowledge/d7/7-1/08.md
+      - id: ccdv-f-7-7-1-09
+        question: 多使用者應用如何維持 session 與資料隔離？
+        path: knowledge/d7/7-1/09.md
+    intro: 提示注入是應用程式架構問題，不是靠一句更強的 system prompt 或更大模型就能解決。
+  - id: ccdv-f-7-2
+    kind: objective
+    title: Guardrails 與安全部署
+    objective: '7.2'
+    children:
+    - id: ccdv-f-7-2-a
+      kind: topic
+      title: 概念群 A：分清安全責任
+      children:
+      - id: ccdv-f-7-7-2-01
+        question: 模型內建 safety 與應用程式內容政策有何差異？
+        path: knowledge/d7/7-2/01.md
+      - id: ccdv-f-7-7-2-02
+        question: 為什麼把禁止規則只寫進 system prompt 仍是機率性控制？
+        path: knowledge/d7/7-2/02.md
+    - id: ccdv-f-7-2-b
+      kind: topic
+      title: 概念群 B：建立縱深防禦
+      children:
+      - id: ccdv-f-7-7-2-03
+        question: 輸入篩查、輸出檢查與程式碼強制如何互相補位？
+        path: knowledge/d7/7-2/03.md
+      - id: ccdv-f-7-7-2-04
+        question: Privacy、IAM 與 least privilege 如何成為 secure-by-design 預設？
+        path: knowledge/d7/7-2/04.md
+      - id: ccdv-f-7-7-2-05
+        question: 高風險動作應在哪裡加入人工核准與可逆設計？
+        path: knowledge/d7/7-2/05.md
+    - id: ccdv-f-7-2-c
+      kind: topic
+      title: 概念群 C：驗證部署安全
+      children:
+      - id: ccdv-f-7-7-2-06
+        question: 上線前應如何以正常、邊界與對抗輸入測試 guardrails？
+        path: knowledge/d7/7-2/06.md
+      - id: ccdv-f-7-7-2-07
+        question: 如何監控拒絕、越權嘗試與資料外洩訊號，而不把監控誤當成預防控制？
+        path: knowledge/d7/7-2/07.md
+    intro: 模型內建拒絕能力只涵蓋一般安全政策；應用特有的內容、資料與動作規則仍要由多層 guardrail 強制。
+  - id: ccdv-f-7-3
+    kind: objective
+    title: Claude Hooks
+    objective: '7.3'
+    children:
+    - id: ccdv-f-7-3-a
+      kind: topic
+      title: 概念群 A：選擇正確事件點
+      children:
+      - id: ccdv-f-7-7-3-01
+        question: PreToolUse 與 PostToolUse 分別能阻擋、修改、觀察或記錄什麼？
+        path: knowledge/d7/7-3/01.md
+      - id: ccdv-f-7-7-3-02
+        question: 為什麼 PostToolUse 無法補救已經發生的危險動作？
+        path: knowledge/d7/7-3/02.md
+    - id: ccdv-f-7-3-b
+      kind: topic
+      title: 概念群 B：實作安全決策
+      children:
+      - id: ccdv-f-7-7-3-03
+        question: Allow、deny、ask 與 defer 各自代表什麼處理結果？
+        path: knowledge/d7/7-3/03.md
+      - id: ccdv-f-7-7-3-04
+        question: 多個 hook 決策衝突時應如何確保較保守結果生效？
+        path: knowledge/d7/7-3/04.md
+      - id: ccdv-f-7-7-3-05
+        question: Hook 失敗、設定未載入或執行環境被繞過時，後端授權如何維持最後防線？
+        path: knowledge/d7/7-3/05.md
+    - id: ccdv-f-7-3-c
+      kind: topic
+      title: 概念群 C：選擇適合 Hook 的規則
+      children:
+      - id: ccdv-f-7-7-3-06
+        question: 哪些可機械判斷的路徑、命令、參數或政策適合用 deterministic handler？
+        path: knowledge/d7/7-3/06.md
+      - id: ccdv-f-7-7-3-07
+        question: 哪些語意判斷仍需要模型、分類器或人工審查？
+        path: knowledge/d7/7-3/07.md
+    intro: Hook 能在固定生命週期點執行程式化控制，但只有放在動作前的控制才能真正阻止副作用。
+  - id: ccdv-f-7-4
+    kind: objective
+    title: 身分、Secrets 與 Key 管理
+    objective: '7.4'
+    children:
+    - id: ccdv-f-7-4-a
+      kind: topic
+      title: 概念群 A：分層身分與權限
+      children:
+      - id: ccdv-f-7-7-4-01
+        question: 使用者、agent 與工具為什麼應使用不同且受限的 IAM 身分？
+        path: knowledge/d7/7-4/01.md
+      - id: ccdv-f-7-7-4-02
+        question: Authentication 與 authorization 各自回答什麼問題？
+        path: knowledge/d7/7-4/02.md
+      - id: ccdv-f-7-7-4-03
+        question: 為什麼授權檢查應由後端逐次執行，而不能交給模型自行判斷？
+        path: knowledge/d7/7-4/03.md
+    - id: ccdv-f-7-4-b
+      kind: topic
+      title: 概念群 B：使用最小權限
+      children:
+      - id: ccdv-f-7-7-4-04
+        question: 為什麼記錄或跳出確認不能取代直接移除不必要能力？
+        path: knowledge/d7/7-4/04.md
+      - id: ccdv-f-7-7-4-05
+        question: 只讀、寫入與管理權限應如何按任務與環境分開？
+        path: knowledge/d7/7-4/05.md
+    - id: ccdv-f-7-4-c
+      kind: topic
+      title: 概念群 C：保護與輪替 secrets
+      children:
+      - id: ccdv-f-7-7-4-06
+        question: API keys、tokens 與密碼應保存在哪裡，絕不能出現在哪裡？
+        path: knowledge/d7/7-4/06.md
+      - id: ccdv-f-7-7-4-07
+        question: 短效憑證、key helper、定期輪替與疑似外洩處理如何配合？
+        path: knowledge/d7/7-4/07.md
+      - id: ccdv-f-7-7-4-08
+        question: 開發、測試與正式環境為什麼必須使用隔離的身分與金鑰？
+        path: knowledge/d7/7-4/08.md
+    - id: ccdv-f-7-4-d
+      kind: topic
+      title: 概念群 D：監控授權使用
+      children:
+      - id: ccdv-f-7-7-4-09
+        question: Authorized access monitoring 應記錄哪些主體、資源與動作？
+        path: knowledge/d7/7-4/09.md
+      - id: ccdv-f-7-7-4-10
+        question: 為什麼 audit log 必須有人檢視，且只能偵測不能阻止濫用？
+        path: knowledge/d7/7-4/10.md
+    intro: 模型不應取得超過任務所需的身分或憑證；真正的存取控制必須在每次動作與持有資料的系統上執行。
+- id: ccdv-f-d8
+  kind: exam_domain
+  title: Tools 與 MCP
+  children:
+  - id: ccdv-f-8-1
+    kind: objective
+    title: 工具實作
+    objective: '8.1'
+    children:
+    - id: ccdv-f-8-1-a
+      kind: topic
+      title: 概念群 A：設計工具定義
+      children:
+      - id: ccdv-f-8-8-1-01
+        question: 工具名稱、description 與 input schema 各自影響什麼？
+        path: knowledge/d8/8-1/01.md
+      - id: ccdv-f-8-8-1-02
+        question: 為什麼 description 中應說明何時使用與何時不使用？
+        path: knowledge/d8/8-1/02.md
+      - id: ccdv-f-8-8-1-03
+        question: Type、required、enum 與 strict validation 如何降低參數錯誤？
+        path: knowledge/d8/8-1/03.md
+    - id: ccdv-f-8-1-b
+      kind: topic
+      title: 概念群 B：建立正確工具迴圈
+      children:
+      - id: ccdv-f-8-8-1-04
+        question: Client-side 與 server-side tools 的執行與結果回傳責任有何不同？
+        path: knowledge/d8/8-1/04.md
+      - id: ccdv-f-8-8-1-05
+        question: '`tool_choice` 的 auto、any、tool 與 none 如何控制選擇？'
+        path: knowledge/d8/8-1/05.md
+      - id: ccdv-f-8-8-1-06
+        question: 工具請求、程式執行與 `tool_result` 如何以 ID 形成完整生命週期？
+        path: knowledge/d8/8-1/06.md
+    - id: ccdv-f-8-1-c
+      kind: topic
+      title: 概念群 C：處理工具錯誤
+      children:
+      - id: ccdv-f-8-8-1-07
+        question: 如何把可行動的錯誤資訊放進 `tool_result`？
+        path: knowledge/d8/8-1/07.md
+      - id: ccdv-f-8-8-1-08
+        question: '`is_error` 如何讓模型區分工具失敗與成功結果？'
+        path: knowledge/d8/8-1/08.md
+      - id: ccdv-f-8-8-1-09
+        question: 何時可重試、改參數、換工具或停止？
+        path: knowledge/d8/8-1/09.md
+    - id: ccdv-f-8-1-d
+      kind: topic
+      title: 概念群 D：設計安全核准
+      children:
+      - id: ccdv-f-8-8-1-10
+        question: 哪些刪除、付款、發送或外部變更工具必須先取得核准？
+        path: knowledge/d8/8-1/10.md
+      - id: ccdv-f-8-8-1-11
+        question: 應用程式迴圈與 PreToolUse hook 如何在執行前強制核准？
+        path: knowledge/d8/8-1/11.md
+    - id: ccdv-f-8-1-e
+      kind: topic
+      title: 概念群 E：控制工具集
+      children:
+      - id: ccdv-f-8-8-1-12
+        question: 為什麼一個後端 endpoint 對應一個工具通常會造成能力表面膨脹？
+        path: knowledge/d8/8-1/12.md
+      - id: ccdv-f-8-8-1-13
+        question: 如何合併相近操作、縮小工具範圍並回傳高訊號結果？
+        path: knowledge/d8/8-1/13.md
+      - id: ccdv-f-8-8-1-14
+        question: 大型工具集如何使用延後載入或 tool search 降低 token 與誤選成本？
+        path: knowledge/d8/8-1/14.md
+    intro: 工具選錯通常不是模型太弱，而是名稱、描述、schema 或工具集讓能力邊界變得含糊。
+  - id: ccdv-f-8-2
+    kind: objective
+    title: MCP Server 開發
+    objective: '8.2'
+    children:
+    - id: ccdv-f-8-2-a
+      kind: topic
+      title: 概念群 A：理解 MCP 角色與 primitives
+      children:
+      - id: ccdv-f-8-8-2-01
+        question: MCP Host、Client 與 Server 如何形成一對一連線？
+        path: knowledge/d8/8-2/01.md
+      - id: ccdv-f-8-8-2-02
+        question: Tools、Resources 與 Prompts 分別由模型、應用程式與使用者如何控制？
+        path: knowledge/d8/8-2/02.md
+      - id: ccdv-f-8-8-2-03
+        question: List、call、read 與 get 等 discovery／use 流程如何銜接？
+        path: knowledge/d8/8-2/03.md
+    - id: ccdv-f-8-2-b
+      kind: topic
+      title: 概念群 B：建置 server 能力
+      children:
+      - id: ccdv-f-8-8-2-04
+        question: MCP tool 的名稱、description 與 `inputSchema` 應如何定義？
+        path: knowledge/d8/8-2/04.md
+      - id: ccdv-f-8-8-2-05
+        question: Resource URI、prompt 參數與 server capability 宣告如何設計？
+        path: knowledge/d8/8-2/05.md
+      - id: ccdv-f-8-8-2-06
+        question: Roots 與 namespacing 如何限制檔案範圍並避免多 server 名稱衝突？
+        path: knowledge/d8/8-2/06.md
+      - id: ccdv-f-8-8-2-07
+        question: MCP 的 camelCase 欄位與 Claude Messages API 的 snake_case 欄位為何不能混用？
+        path: knowledge/d8/8-2/07.md
+    - id: ccdv-f-8-2-c
+      kind: topic
+      title: 概念群 C：選擇傳輸方式
+      children:
+      - id: ccdv-f-8-8-2-08
+        question: Stdio 如何以子行程、stdin／stdout 與環境變數支援本機 server？
+        path: knowledge/d8/8-2/08.md
+      - id: ccdv-f-8-8-2-09
+        question: Streamable HTTP 如何支援遠端、多 client 與 server-to-client streaming？
+        path: knowledge/d8/8-2/09.md
+      - id: ccdv-f-8-8-2-10
+        question: 為什麼遠端 HTTP 傳輸需要認證、OAuth 與 token audience 驗證？
+        path: knowledge/d8/8-2/10.md
+    - id: ccdv-f-8-2-d
+      kind: topic
+      title: 概念群 D：部署與整合
+      children:
+      - id: ccdv-f-8-8-2-11
+        question: MCP server 如何被 Claude Code、Claude Desktop 或自訂應用程式發現與設定？
+        path: knowledge/d8/8-2/11.md
+      - id: ccdv-f-8-8-2-12
+        question: 如何處理 server 日誌、錯誤、版本、健康檢查與權限？
+        path: knowledge/d8/8-2/12.md
+      - id: ccdv-f-8-8-2-13
+        question: 本機 stdio 與遠端 Streamable HTTP 的威脅模型有何不同？
+        path: knowledge/d8/8-2/13.md
+    - id: ccdv-f-8-2-e
+      kind: topic
+      title: 綜合判斷
+      children:
+      - id: ccdv-f-8-8-2-14
+        question: 如何依執行位置、使用者數量、認證與共享需求設計 MCP server？
+        path: knowledge/d8/8-2/14.md
+    intro: MCP 將可執行工具、唯讀資料與可重用提示放進標準協定，但三種 primitive 的控制者與安全邊界不同。
+  - id: ccdv-f-8-3
+    kind: objective
+    title: Agentic customization 選型
+    objective: '8.3'
+    children:
+    - id: ccdv-f-8-3-a
+      kind: topic
+      title: 概念群 A：理解四種機制
+      children:
+      - id: ccdv-f-8-8-3-01
+        question: Built-in Tools、Custom Tools、Skills 與 MCP 各自封裝什麼？
+        path: knowledge/d8/8-3/01.md
+      - id: ccdv-f-8-8-3-02
+        question: 為什麼 Skill 是流程知識，而 MCP 是外部能力與資料的標準連線？
+        path: knowledge/d8/8-3/02.md
+      - id: ccdv-f-8-8-3-03
+        question: Skills 與 MCP 為什麼可以在同一解決方案中搭配？
+        path: knowledge/d8/8-3/03.md
+    - id: ccdv-f-8-3-b
+      kind: topic
+      title: 概念群 B：依邊界選型
+      children:
+      - id: ccdv-f-8-8-3-04
+        question: 是否需要私有系統存取，會如何影響 built-in 與 custom tool 的選擇？
+        path: knowledge/d8/8-3/04.md
+      - id: ccdv-f-8-8-3-05
+        question: 能力只供單一應用或需跨多個 clients 重用，會如何影響 custom tool 與 MCP 的選擇？
+        path: knowledge/d8/8-3/05.md
+      - id: ccdv-f-8-8-3-06
+        question: 上下文成本、維護責任、權限與可發現性如何影響機制選擇？
+        path: knowledge/d8/8-3/06.md
+    - id: ccdv-f-8-3-c
+      kind: topic
+      title: 概念群 C：組合而不是強迫單選
+      children:
+      - id: ccdv-f-8-8-3-07
+        question: 如何讓 Skill 描述工作方法，再由 built-in、custom 或 MCP tools 提供執行能力？
+        path: knowledge/d8/8-3/07.md
+      - id: ccdv-f-8-8-3-08
+        question: 為什麼每項能力應獨立選擇最輕的適用機制？
+        path: knowledge/d8/8-3/08.md
+    - id: ccdv-f-8-3-d
+      kind: topic
+      title: 綜合判斷
+      children:
+      - id: ccdv-f-8-8-3-09
+        question: 面對一項需要流程知識、私有 API 與跨工具重用的需求，如何組合 Skill、Custom Tool 與 MCP？
+        path: knowledge/d8/8-3/09.md
+    intro: Built-in Tool、Custom Tool、Skill 與 MCP 不是同一層的替代品；一個提供代管能力、一個接應用內程式、一個教流程、一個提供跨客戶端協定。

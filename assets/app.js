@@ -4,6 +4,7 @@
   const DATA_URL = "./docs/zh-Hant/curriculum.json";
   const STORAGE_KEY = "knowledgeDomainCurriculumV1";
   const LEGACY_STORAGE_KEY = "claudeKnowledgeCurriculumV1";
+  const CURRICULUM_DISCLAIMER = "這是依考綱與文件重建的繁體中文教材，不是官方課程翻譯或通過保證。";
   const app = {
     main: document.querySelector("#main-content"),
     overlay: document.querySelector("#overlay-root"),
@@ -84,13 +85,13 @@
     const count = points.filter((point) => app.state.mastered.includes(point.id)).length;
     return { count, total: points.length, percent: points.length ? Math.round(count / points.length * 100) : 0 };
   }
+  function learningDescription(domain) { return domain.description.replace(CURRICULUM_DISCLAIMER, "").trim(); }
 
   function renderHome() {
     document.title = "知識地圖｜問答式學習";
     app.main.innerHTML = `<section class="hero home-hero">
       <p class="eyebrow">ZH-HANT · KNOWLEDGE DOMAINS</p>
       <h1>選擇一個 domain，從問題開始學習。</h1>
-      <p>每個 domain 都有自己的知識樹、術語與學習進度。這個入口可持續加入不同專業領域的教材。</p>
     </section>
     <section class="domain-grid" aria-label="已發布 domain">
       ${app.data.domains.map((domain) => card(domain)).join("")}
@@ -100,24 +101,28 @@
   function card(domain) {
     const value = progress(domain);
     const resume = value.count ? `<span class="card-progress">已掌握 ${value.percent}%</span>` : "";
-    return `<article class="domain-card"><p class="card-kicker">${esc(domain.id.toUpperCase())}</p><h2>${esc(domain.title)}</h2><p>${esc(domain.description)}</p><div class="card-footer"><span>開啟知識樹 →</span>${resume}</div><a href="#/domain/${encodeURIComponent(domain.id)}" aria-label="開啟 ${esc(domain.title)}"></a></article>`;
+    const cardDescription = learningDescription(domain);
+    return `<article class="domain-card"><p class="card-kicker">${esc(domain.id.toUpperCase())}</p><h2>${esc(domain.title)}</h2><p>${esc(cardDescription)}</p><div class="card-footer"><span>開啟知識樹 →</span>${resume}</div><a href="#/domain/${encodeURIComponent(domain.id)}" aria-label="開啟 ${esc(domain.title)}"></a></article>`;
   }
 
   function renderDomain(domain, activePoint) {
     document.title = `${domain.title}｜知識地圖`;
     const value = progress(domain);
-    app.main.innerHTML = `<section class="domain-head"><a class="back-link" href="#/">← 所有課程</a><p class="eyebrow">${esc(domain.id.toUpperCase())}</p><h1>${esc(domain.title)}</h1><p>${esc(domain.description)}</p><div class="domain-progress"><span>已掌握 ${value.count} / ${value.total}</span><div class="progress-track"><span style="width:${value.percent}%"></span></div><strong>${value.percent}%</strong></div></section><section class="knowledge-tree" aria-label="${esc(domain.title)} 知識樹">${renderNodes(domain.tree, activePoint)}</section>`;
+    app.main.innerHTML = `<section class="domain-head"><a class="back-link" href="#/">← 所有課程</a><p class="eyebrow">${esc(domain.id.toUpperCase())}</p><h1>${esc(domain.title)}</h1><p>${esc(learningDescription(domain))}</p><div class="domain-progress"><span>已掌握 ${value.count} / ${value.total}</span><div class="progress-track"><span style="width:${value.percent}%"></span></div><strong>${value.percent}%</strong></div></section><section class="knowledge-tree" aria-label="${esc(domain.title)} 知識樹">${renderNodes(domain.tree, activePoint)}</section>`;
     if (activePoint && app.points.has(activePoint)) openPoint(activePoint, true);
   }
 
-  function renderNodes(nodes, activePoint, depth = 0) {
-    return nodes.map((node) => {
+  function renderNodes(nodes, activePoint, depth = 0, parentIndex = "") {
+    return nodes.map((node, position) => {
+      const index = depth < 2 ? [parentIndex, position + 1].filter(Boolean).join(".") : "";
       if (node.path) {
         const done = app.state.mastered.includes(node.id);
         return `<details class="knowledge-point ${done ? "mastered" : ""}" data-point="${esc(node.id)}" ${node.id === activePoint ? "open" : ""}><summary><span class="question-index">Q</span><span>${esc(node.question)}</span><span class="mastered-mark" aria-label="${done ? "已掌握" : "尚未標記"}">${done ? "✓" : ""}</span></summary><div class="answer" data-answer="${esc(node.id)}"><p class="answer-loading">展開後載入答案…</p></div></details>`;
       }
       const label = node.title || (node.objective ? `學習目標 ${node.objective}` : node.id);
-      return `<details class="tree-group depth-${depth}" ${depth === 0 ? "open" : ""}><summary>${esc(label)}<span class="group-count">${collect(node.children || [], (child) => Boolean(child.path)).length} 題</span></summary><div class="tree-children">${renderNodes(node.children || [], activePoint, depth + 1)}</div></details>`;
+      const indexedLabel = index ? `<span class="tree-index" aria-hidden="true">${index}</span><span class="tree-label">${esc(label)}</span>` : `<span class="tree-label">${esc(label)}</span>`;
+      const intro = node.intro ? `<p class="tree-intro">${esc(node.intro)}</p>` : "";
+      return `<details class="tree-group depth-${depth}" ${depth === 0 && position === 0 ? "open" : ""}><summary><span class="tree-group-label">${indexedLabel}</span><span class="group-count">${collect(node.children || [], (child) => Boolean(child.path)).length} 題</span></summary>${intro}<div class="tree-children">${renderNodes(node.children || [], activePoint, depth + 1, index || parentIndex)}</div></details>`;
     }).join("");
   }
 

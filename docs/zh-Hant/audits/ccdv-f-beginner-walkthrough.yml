@@ -1,0 +1,787 @@
+schema_version: 1
+domain: ccdv-f
+reader_assumption: 讀者具備 Python 或 TypeScript、REST API 與 CLI 基礎，並依 Domain 1 到 8 的順序閱讀。
+points:
+- id: ccdv-f-1-1-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：辨認控制權」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：辨認控制權」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-1-03
+  result: pass
+  beginner_note: 沿著「概念群 A：辨認控制權」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：先使用可預測的工作流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-1-05
+  result: pass
+  beginner_note: 沿著「概念群 B：先使用可預測的工作流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-1-06
+  result: pass
+  beginner_note: 沿著「概念群 C：設計 manager／supervisor 階層」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-1-07
+  result: pass
+  beginner_note: 沿著「概念群 C：設計 manager／supervisor 階層」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-1-08
+  result: pass
+  beginner_note: 沿著「概念群 C：設計 manager／supervisor 階層」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-1-09
+  result: pass
+  beginner_note: 沿著「限制與判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-1-10
+  result: pass
+  beginner_note: 沿著「限制與判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-01
+  result: pass
+  beginner_note: 沿著「概念群 A：理解 Agent SDK 迴圈」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-02
+  result: pass
+  beginner_note: 沿著「概念群 A：理解 Agent SDK 迴圈」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-03
+  result: pass
+  beginner_note: 沿著「概念群 A：理解 Agent SDK 迴圈」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-04
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇輸入與輸出模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-05
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇輸入與輸出模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-06
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇輸入與輸出模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-07
+  result: pass
+  beginner_note: 沿著「概念群 C：建構自訂迴圈與 harness」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-08
+  result: pass
+  beginner_note: 沿著「概念群 C：建構自訂迴圈與 harness」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-09
+  result: pass
+  beginner_note: 沿著「概念群 C：建構自訂迴圈與 harness」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-10
+  result: pass
+  beginner_note: 沿著「概念群 C：建構自訂迴圈與 harness」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-11
+  result: pass
+  beginner_note: 沿著「概念群 D：選擇部署責任」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-12
+  result: pass
+  beginner_note: 沿著「概念群 D：選擇部署責任」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-13
+  result: pass
+  beginner_note: 沿著「概念群 D：選擇部署責任」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-14
+  result: pass
+  beginner_note: 沿著「概念群 E：在固定事件點加入控制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-15
+  result: pass
+  beginner_note: 沿著「概念群 E：在固定事件點加入控制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-16
+  result: pass
+  beginner_note: 沿著「概念群 E：在固定事件點加入控制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-2-17
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-3-01
+  result: pass
+  beginner_note: 沿著「概念群 A：管理長任務模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-3-02
+  result: pass
+  beginner_note: 沿著「概念群 A：管理長任務模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-3-03
+  result: pass
+  beginner_note: 沿著「概念群 A：管理長任務模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-3-04
+  result: pass
+  beginner_note: 沿著「概念群 A：管理長任務模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-3-05
+  result: pass
+  beginner_note: 沿著「概念群 B：以狀態圖建立可控制流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-3-06
+  result: pass
+  beginner_note: 沿著「概念群 B：以狀態圖建立可控制流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-3-07
+  result: pass
+  beginner_note: 沿著「概念群 B：以狀態圖建立可控制流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-3-08
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇較輕的模型驅動框架」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-3-09
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇較輕的模型驅動框架」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-3-10
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇較輕的模型驅動框架」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-1-1-3-11
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：從價值走到可測試行為」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：從價值走到可測試行為」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-1-03
+  result: pass
+  beginner_note: 沿著「概念群 A：從價值走到可測試行為」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：量化基礎設施限制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-1-05
+  result: pass
+  beginner_note: 沿著「概念群 B：量化基礎設施限制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-1-06
+  result: pass
+  beginner_note: 沿著「概念群 B：量化基礎設施限制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-1-07
+  result: pass
+  beginner_note: 沿著「概念群 C：加入可靠性要求」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-1-08
+  result: pass
+  beginner_note: 沿著「概念群 C：加入可靠性要求」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-1-09
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-2-01
+  result: pass
+  beginner_note: 沿著「概念群 A：建立生命週期階段」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-2-02
+  result: pass
+  beginner_note: 沿著「概念群 A：建立生命週期階段」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-2-03
+  result: pass
+  beginner_note: 沿著「概念群 B：讓變更可追蹤」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-2-04
+  result: pass
+  beginner_note: 沿著「概念群 B：讓變更可追蹤」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-2-05
+  result: pass
+  beginner_note: 沿著「概念群 C：進入正式營運」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-2-06
+  result: pass
+  beginner_note: 沿著「概念群 C：進入正式營運」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-01
+  result: pass
+  beginner_note: 沿著「概念群 A：建立最小 Messages API 請求」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-02
+  result: pass
+  beginner_note: 沿著「概念群 A：建立最小 Messages API 請求」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-03
+  result: pass
+  beginner_note: 沿著「概念群 A：建立最小 Messages API 請求」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-04
+  result: pass
+  beginner_note: 沿著「概念群 B：讀寫 content blocks」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-05
+  result: pass
+  beginner_note: 沿著「概念群 B：讀寫 content blocks」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-06
+  result: pass
+  beginner_note: 沿著「概念群 B：讀寫 content blocks」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-07
+  result: pass
+  beginner_note: 沿著「概念群 C：依停止狀態控制流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-08
+  result: pass
+  beginner_note: 沿著「概念群 C：依停止狀態控制流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-09
+  result: pass
+  beginner_note: 沿著「概念群 C：依停止狀態控制流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-10
+  result: pass
+  beginner_note: 沿著「概念群 D：處理串流與視覺輸入」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-11
+  result: pass
+  beginner_note: 沿著「概念群 D：處理串流與視覺輸入」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-12
+  result: pass
+  beginner_note: 沿著「概念群 D：處理串流與視覺輸入」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-13
+  result: pass
+  beginner_note: 沿著「概念群 E：選擇即時、非同步與批次」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-14
+  result: pass
+  beginner_note: 沿著「概念群 E：選擇即時、非同步與批次」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-15
+  result: pass
+  beginner_note: 沿著「概念群 E：選擇即時、非同步與批次」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-16
+  result: pass
+  beginner_note: 沿著「概念群 F：使用 thinking 與 caching」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-17
+  result: pass
+  beginner_note: 沿著「概念群 F：使用 thinking 與 caching」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-18
+  result: pass
+  beginner_note: 沿著「概念群 F：使用 thinking 與 caching」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-19
+  result: pass
+  beginner_note: 沿著「概念群 G：選擇部署介面」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-20
+  result: pass
+  beginner_note: 沿著「概念群 G：選擇部署介面」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-3-21
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-4-01
+  result: pass
+  beginner_note: 沿著「概念群 A：正確處理協定與錯誤」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-4-02
+  result: pass
+  beginner_note: 沿著「概念群 A：正確處理協定與錯誤」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-4-03
+  result: pass
+  beginner_note: 沿著「概念群 A：正確處理協定與錯誤」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-4-04
+  result: pass
+  beginner_note: 沿著「概念群 B：建立非同步程式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-4-05
+  result: pass
+  beginner_note: 沿著「概念群 B：建立非同步程式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-4-06
+  result: pass
+  beginner_note: 沿著「概念群 B：建立非同步程式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-4-07
+  result: pass
+  beginner_note: 沿著「概念群 C：把 Claude 變更納入版本控制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-4-08
+  result: pass
+  beginner_note: 沿著「概念群 C：把 Claude 變更納入版本控制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-4-09
+  result: pass
+  beginner_note: 沿著「概念群 C：把 Claude 變更納入版本控制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-4-10
+  result: pass
+  beginner_note: 沿著「概念群 D：整合 SDLC」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-4-11
+  result: pass
+  beginner_note: 沿著「概念群 D：整合 SDLC」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-5-01
+  result: pass
+  beginner_note: 沿著「概念群 A：理解各介面的指示來源」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-5-02
+  result: pass
+  beginner_note: 沿著「概念群 A：理解各介面的指示來源」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-5-03
+  result: pass
+  beginner_note: 沿著「概念群 B：設計內容與 schema 邊界」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-5-04
+  result: pass
+  beginner_note: 沿著「概念群 B：設計內容與 schema 邊界」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-5-05
+  result: pass
+  beginner_note: 沿著「概念群 B：設計內容與 schema 邊界」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-5-06
+  result: pass
+  beginner_note: 沿著「概念群 C：維持 session hygiene」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-5-07
+  result: pass
+  beginner_note: 沿著「概念群 C：維持 session hygiene」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-5-08
+  result: pass
+  beginner_note: 沿著「概念群 C：維持 session hygiene」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-5-09
+  result: pass
+  beginner_note: 沿著「概念群 D：管理 plugin 邊界」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-5-10
+  result: pass
+  beginner_note: 沿著「概念群 D：管理 plugin 邊界」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-5-11
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-6-01
+  result: pass
+  beginner_note: 沿著「概念群 A：治理 Claude Code 設定」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-6-02
+  result: pass
+  beginner_note: 沿著「概念群 A：治理 Claude Code 設定」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-6-03
+  result: pass
+  beginner_note: 沿著「概念群 B：鎖定可重現版本」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-6-04
+  result: pass
+  beginner_note: 沿著「概念群 B：鎖定可重現版本」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-6-05
+  result: pass
+  beginner_note: 沿著「概念群 B：鎖定可重現版本」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-6-06
+  result: pass
+  beginner_note: 沿著「概念群 C：管理 plugin 相依性」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-2-2-6-07
+  result: pass
+  beginner_note: 沿著「概念群 C：管理 plugin 相依性」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：建立 repository 工作脈絡」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：建立 repository 工作脈絡」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-03
+  result: pass
+  beginner_note: 沿著「概念群 A：建立 repository 工作脈絡」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇權限模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-05
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇權限模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-06
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇權限模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-07
+  result: pass
+  beginner_note: 沿著「概念群 C：封裝可重用能力」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-08
+  result: pass
+  beginner_note: 沿著「概念群 C：封裝可重用能力」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-09
+  result: pass
+  beginner_note: 沿著「概念群 C：封裝可重用能力」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-10
+  result: pass
+  beginner_note: 沿著「概念群 D：管理 session 與非互動執行」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-11
+  result: pass
+  beginner_note: 沿著「概念群 D：管理 session 與非互動執行」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-12
+  result: pass
+  beginner_note: 沿著「概念群 D：管理 session 與非互動執行」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-13
+  result: pass
+  beginner_note: 沿著「概念群 E：設定與分享」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-14
+  result: pass
+  beginner_note: 沿著「概念群 E：設定與分享」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-3-3-1-15
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-4-4-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：分類失敗來源」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-4-4-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：分類失敗來源」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-4-4-1-03
+  result: pass
+  beginner_note: 沿著「概念群 A：分類失敗來源」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-4-4-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇恢復策略」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-4-4-1-05
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇恢復策略」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-4-4-1-06
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇恢復策略」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-4-4-1-07
+  result: pass
+  beginner_note: 沿著「概念群 C：使用 trace 找到第一個錯誤」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-4-4-1-08
+  result: pass
+  beginner_note: 沿著「概念群 C：使用 trace 找到第一個錯誤」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-4-4-1-09
+  result: pass
+  beginner_note: 沿著「概念群 C：使用 trace 找到第一個錯誤」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-4-4-1-10
+  result: pass
+  beginner_note: 沿著「概念群 D：建立防回歸證據」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-4-4-1-11
+  result: pass
+  beginner_note: 沿著「概念群 D：建立防回歸證據」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：理解生成機制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：理解生成機制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-1-03
+  result: pass
+  beginner_note: 沿著「概念群 A：理解生成機制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：使用基本提示模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-1-05
+  result: pass
+  beginner_note: 沿著「概念群 B：使用基本提示模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-1-06
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇推理模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-1-07
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇推理模式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-2-01
+  result: pass
+  beginner_note: 沿著「概念群 A：比較 SDK 與 REST」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-2-02
+  result: pass
+  beginner_note: 沿著「概念群 A：比較 SDK 與 REST」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-2-03
+  result: pass
+  beginner_note: 沿著「概念群 A：比較 SDK 與 REST」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-2-04
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇傳輸機制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-2-05
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇傳輸機制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-2-06
+  result: pass
+  beginner_note: 沿著「概念群 C：建立可靠整合」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-2-07
+  result: pass
+  beginner_note: 沿著「概念群 C：建立可靠整合」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-3-01
+  result: pass
+  beginner_note: 沿著「概念群 A：比較模型層級」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-3-02
+  result: pass
+  beginner_note: 沿著「概念群 A：比較模型層級」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-3-03
+  result: pass
+  beginner_note: 沿著「概念群 B：分開模型與推理設定」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-3-04
+  result: pass
+  beginner_note: 沿著「概念群 B：分開模型與推理設定」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-3-05
+  result: pass
+  beginner_note: 沿著「概念群 C：用評估做決策」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-3-06
+  result: pass
+  beginner_note: 沿著「概念群 C：用評估做決策」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-3-07
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-4-01
+  result: pass
+  beginner_note: 沿著「概念群 A：建立 token 預算」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-4-02
+  result: pass
+  beginner_note: 沿著「概念群 A：建立 token 預算」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-4-03
+  result: pass
+  beginner_note: 沿著「概念群 A：建立 token 預算」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-4-04
+  result: pass
+  beginner_note: 沿著「概念群 B：追蹤實際用量」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-4-05
+  result: pass
+  beginner_note: 沿著「概念群 B：追蹤實際用量」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-4-06
+  result: pass
+  beginner_note: 沿著「概念群 C：正確使用 prompt caching」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-4-07
+  result: pass
+  beginner_note: 沿著「概念群 C：正確使用 prompt caching」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-4-08
+  result: pass
+  beginner_note: 沿著「概念群 C：正確使用 prompt caching」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-4-09
+  result: pass
+  beginner_note: 沿著「概念群 D：組合最佳化手段」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-5-5-4-10
+  result: pass
+  beginner_note: 沿著「概念群 D：組合最佳化手段」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：配置上下文預算」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：配置上下文預算」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-1-03
+  result: pass
+  beginner_note: 沿著「概念群 A：配置上下文預算」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：控制上下文成長」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-1-05
+  result: pass
+  beginner_note: 沿著「概念群 B：控制上下文成長」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-1-06
+  result: pass
+  beginner_note: 沿著「概念群 B：控制上下文成長」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-1-07
+  result: pass
+  beginner_note: 沿著「概念群 C：隔離與持久化狀態」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-1-08
+  result: pass
+  beginner_note: 沿著「概念群 C：隔離與持久化狀態」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-1-09
+  result: pass
+  beginner_note: 沿著「概念群 C：隔離與持久化狀態」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-2-01
+  result: pass
+  beginner_note: 沿著「概念群 A：建立清楚指示」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-2-02
+  result: pass
+  beginner_note: 沿著「概念群 A：建立清楚指示」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-2-03
+  result: pass
+  beginner_note: 沿著「概念群 A：建立清楚指示」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-2-04
+  result: pass
+  beginner_note: 沿著「概念群 B：使用範例與輸出限制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-2-05
+  result: pass
+  beginner_note: 沿著「概念群 B：使用範例與輸出限制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-2-06
+  result: pass
+  beginner_note: 沿著「概念群 B：使用範例與輸出限制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-2-07
+  result: pass
+  beginner_note: 沿著「概念群 C：以評估迭代提示」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-2-08
+  result: pass
+  beginner_note: 沿著「概念群 C：以評估迭代提示」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-2-09
+  result: pass
+  beginner_note: 沿著「概念群 C：以評估迭代提示」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-2-10
+  result: pass
+  beginner_note: 沿著「概念群 D：處理不可信輸入」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-2-11
+  result: pass
+  beginner_note: 沿著「概念群 D：處理不可信輸入」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-3-01
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇輸出可靠度階梯」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-3-02
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇輸出可靠度階梯」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-3-03
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇輸出可靠度階梯」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-3-04
+  result: pass
+  beginner_note: 沿著「概念群 B：分層驗證」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-3-05
+  result: pass
+  beginner_note: 沿著「概念群 B：分層驗證」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-3-06
+  result: pass
+  beginner_note: 沿著「概念群 B：分層驗證」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-3-07
+  result: pass
+  beginner_note: 沿著「概念群 C：防禦式解析與失敗處理」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-3-08
+  result: pass
+  beginner_note: 沿著「概念群 C：防禦式解析與失敗處理」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-3-09
+  result: pass
+  beginner_note: 沿著「概念群 C：防禦式解析與失敗處理」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-3-10
+  result: pass
+  beginner_note: 沿著「概念群 D：防止靜默失敗」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-6-6-3-11
+  result: pass
+  beginner_note: 沿著「概念群 D：防止靜默失敗」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：建立威脅模型」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：建立威脅模型」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-1-03
+  result: pass
+  beginner_note: 沿著「概念群 A：建立威脅模型」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：隔離不可信內容」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-1-05
+  result: pass
+  beginner_note: 沿著「概念群 B：隔離不可信內容」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-1-06
+  result: pass
+  beginner_note: 沿著「概念群 B：隔離不可信內容」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-1-07
+  result: pass
+  beginner_note: 沿著「概念群 C：保護資料生命週期」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-1-08
+  result: pass
+  beginner_note: 沿著「概念群 C：保護資料生命週期」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-1-09
+  result: pass
+  beginner_note: 沿著「概念群 C：保護資料生命週期」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-2-01
+  result: pass
+  beginner_note: 沿著「概念群 A：分清安全責任」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-2-02
+  result: pass
+  beginner_note: 沿著「概念群 A：分清安全責任」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-2-03
+  result: pass
+  beginner_note: 沿著「概念群 B：建立縱深防禦」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-2-04
+  result: pass
+  beginner_note: 沿著「概念群 B：建立縱深防禦」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-2-05
+  result: pass
+  beginner_note: 沿著「概念群 B：建立縱深防禦」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-2-06
+  result: pass
+  beginner_note: 沿著「概念群 C：驗證部署安全」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-2-07
+  result: pass
+  beginner_note: 沿著「概念群 C：驗證部署安全」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-3-01
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇正確事件點」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-3-02
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇正確事件點」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-3-03
+  result: pass
+  beginner_note: 沿著「概念群 B：實作安全決策」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-3-04
+  result: pass
+  beginner_note: 沿著「概念群 B：實作安全決策」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-3-05
+  result: pass
+  beginner_note: 沿著「概念群 B：實作安全決策」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-3-06
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇適合 Hook 的規則」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-3-07
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇適合 Hook 的規則」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-4-01
+  result: pass
+  beginner_note: 沿著「概念群 A：分層身分與權限」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-4-02
+  result: pass
+  beginner_note: 沿著「概念群 A：分層身分與權限」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-4-03
+  result: pass
+  beginner_note: 沿著「概念群 A：分層身分與權限」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-4-04
+  result: pass
+  beginner_note: 沿著「概念群 B：使用最小權限」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-4-05
+  result: pass
+  beginner_note: 沿著「概念群 B：使用最小權限」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-4-06
+  result: pass
+  beginner_note: 沿著「概念群 C：保護與輪替 secrets」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-4-07
+  result: pass
+  beginner_note: 沿著「概念群 C：保護與輪替 secrets」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-4-08
+  result: pass
+  beginner_note: 沿著「概念群 C：保護與輪替 secrets」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-4-09
+  result: pass
+  beginner_note: 沿著「概念群 D：監控授權使用」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-7-7-4-10
+  result: pass
+  beginner_note: 沿著「概念群 D：監控授權使用」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：設計工具定義」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：設計工具定義」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-03
+  result: pass
+  beginner_note: 沿著「概念群 A：設計工具定義」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：建立正確工具迴圈」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-05
+  result: pass
+  beginner_note: 沿著「概念群 B：建立正確工具迴圈」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-06
+  result: pass
+  beginner_note: 沿著「概念群 B：建立正確工具迴圈」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-07
+  result: pass
+  beginner_note: 沿著「概念群 C：處理工具錯誤」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-08
+  result: pass
+  beginner_note: 沿著「概念群 C：處理工具錯誤」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-09
+  result: pass
+  beginner_note: 沿著「概念群 C：處理工具錯誤」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-10
+  result: pass
+  beginner_note: 沿著「概念群 D：設計安全核准」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-11
+  result: pass
+  beginner_note: 沿著「概念群 D：設計安全核准」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-12
+  result: pass
+  beginner_note: 沿著「概念群 E：控制工具集」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-13
+  result: pass
+  beginner_note: 沿著「概念群 E：控制工具集」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-1-14
+  result: pass
+  beginner_note: 沿著「概念群 E：控制工具集」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-01
+  result: pass
+  beginner_note: 沿著「概念群 A：理解 MCP 角色與 primitives」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-02
+  result: pass
+  beginner_note: 沿著「概念群 A：理解 MCP 角色與 primitives」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-03
+  result: pass
+  beginner_note: 沿著「概念群 A：理解 MCP 角色與 primitives」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-04
+  result: pass
+  beginner_note: 沿著「概念群 B：建置 server 能力」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-05
+  result: pass
+  beginner_note: 沿著「概念群 B：建置 server 能力」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-06
+  result: pass
+  beginner_note: 沿著「概念群 B：建置 server 能力」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-07
+  result: pass
+  beginner_note: 沿著「概念群 B：建置 server 能力」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-08
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇傳輸方式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-09
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇傳輸方式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-10
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇傳輸方式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-11
+  result: pass
+  beginner_note: 沿著「概念群 D：部署與整合」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-12
+  result: pass
+  beginner_note: 沿著「概念群 D：部署與整合」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-13
+  result: pass
+  beginner_note: 沿著「概念群 D：部署與整合」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-2-14
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-3-01
+  result: pass
+  beginner_note: 沿著「概念群 A：理解四種機制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-3-02
+  result: pass
+  beginner_note: 沿著「概念群 A：理解四種機制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-3-03
+  result: pass
+  beginner_note: 沿著「概念群 A：理解四種機制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-3-04
+  result: pass
+  beginner_note: 沿著「概念群 B：依邊界選型」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-3-05
+  result: pass
+  beginner_note: 沿著「概念群 B：依邊界選型」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-3-06
+  result: pass
+  beginner_note: 沿著「概念群 B：依邊界選型」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-3-07
+  result: pass
+  beginner_note: 沿著「概念群 C：組合而不是強迫單選」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-3-08
+  result: pass
+  beginner_note: 沿著「概念群 C：組合而不是強迫單選」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccdv-f-8-8-3-09
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import json
 import re
 import sys
@@ -169,6 +170,50 @@ def validate_beginner_walkthrough(domain_id: str, catalog: dict, errors: list[st
         errors.append(f"{walkthrough_path.relative_to(ROOT)}: walkthrough ids must exactly match current knowledge points")
 
 
+def validate_content_review(domain_id: str, catalog: dict, domain_dir: Path, errors: list[str]) -> None:
+    """Pin a manual post-rewrite review to the exact Markdown that was reviewed."""
+    if domain_id not in {"ccao-f", "ccdv-f"}:
+        return
+    review_path = AUDITS / f"{domain_id}-content-review.yml"
+    if not review_path.is_file():
+        errors.append(f"{domain_id}: missing post-rewrite content review {review_path.relative_to(ROOT)}")
+        return
+    review = load_yaml(review_path)
+    if review.get("schema_version") != 1 or review.get("domain") != domain_id:
+        errors.append(f"{review_path.relative_to(ROOT)}: invalid schema_version or domain")
+        return
+    entries = review.get("points")
+    if not isinstance(entries, list):
+        errors.append(f"{review_path.relative_to(ROOT)}: points must be a list")
+        return
+    expected: dict[str, Path] = {}
+    for point in points_in(catalog["tree"]):
+        relative = str(point["path"])
+        expected[f"docs/zh-Hant/{domain_id}/{relative}"] = domain_dir / relative
+    reviewed: dict[str, dict] = {}
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("path"), str):
+            errors.append(f"{review_path.relative_to(ROOT)}: invalid review point entry")
+            continue
+        path = entry["path"]
+        if path in reviewed:
+            errors.append(f"{review_path.relative_to(ROOT)}: duplicate review path {path}")
+        reviewed[path] = entry
+        if entry.get("result", entry.get("status")) not in {"pass", "passed"}:
+            errors.append(f"{review_path.relative_to(ROOT)}: {path} is not passed")
+        note = entry.get("review_note", entry.get("reason"))
+        if not isinstance(note, str) or len(note.strip()) < 12:
+            errors.append(f"{review_path.relative_to(ROOT)}: {path} needs a substantive review note")
+        digest = entry.get("content_sha256")
+        target = expected.get(path)
+        if target is not None:
+            actual = hashlib.sha256(target.read_bytes()).hexdigest()
+            if digest != actual:
+                errors.append(f"{review_path.relative_to(ROOT)}: {path} content hash no longer matches reviewed Markdown")
+    if set(reviewed) != set(expected):
+        errors.append(f"{review_path.relative_to(ROOT)}: review paths must exactly match current knowledge points")
+
+
 def validate_point_quality(domain_id: str, catalog: dict, domain_dir: Path, errors: list[str]) -> None:
     """Catch objective-breaking mechanical regressions before editorial review."""
     answers: dict[str, list[str]] = {}
@@ -233,10 +278,15 @@ def build() -> tuple[dict, list[str]]:
             errors.append(f"ccar-f: expected 30 objectives, found {len(objectives)}")
         if domain_id == "ccar-p" and len(objectives) != 37:
             errors.append(f"ccar-p: expected 37 objectives, found {len(objectives)}")
+        if domain_id == "ccao-f" and len(objectives) != 30:
+            errors.append(f"ccao-f: expected 30 objectives, found {len(objectives)}")
+        if domain_id == "ccdv-f" and len(objectives) != 25:
+            errors.append(f"ccdv-f: expected 25 objectives, found {len(objectives)}")
         if catalog.get("status") == "published":
             validate_point_quality(domain_id, catalog, catalog_path.parent, errors)
             validate_quality_audit(domain_id, catalog, catalog_path.parent, errors)
             validate_beginner_walkthrough(domain_id, catalog, errors)
+            validate_content_review(domain_id, catalog, catalog_path.parent, errors)
         catalogs.append(catalog)
     published = [catalog for catalog in catalogs if catalog.get("status") == "published"]
     data = {

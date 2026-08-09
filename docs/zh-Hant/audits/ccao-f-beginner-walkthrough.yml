@@ -1,0 +1,538 @@
+schema_version: 1
+domain: ccao-f
+reader_assumption: 讀者具備一般專業工作經驗，並依 Domain 1 到 7 的順序閱讀。
+points:
+- id: ccao-f-1-1-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：把期待寫成完整工作說明」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：把期待寫成完整工作說明」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-1-03
+  result: pass
+  beginner_note: 沿著「概念群 A：把期待寫成完整工作說明」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：讓輸出形狀符合用途」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-1-05
+  result: pass
+  beginner_note: 沿著「概念群 B：讓輸出形狀符合用途」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-1-06
+  result: pass
+  beginner_note: 沿著「概念群 C：用示範補足難以描述的規則」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-1-07
+  result: pass
+  beginner_note: 沿著「概念群 C：用示範補足難以描述的規則」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-1-08
+  result: pass
+  beginner_note: 沿著「概念群 C：用示範補足難以描述的規則」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-1-09
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-2-01
+  result: pass
+  beginner_note: 沿著「概念群 A：辨識需要拆解的任務」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-2-02
+  result: pass
+  beginner_note: 沿著「概念群 A：辨識需要拆解的任務」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-2-03
+  result: pass
+  beginner_note: 沿著「概念群 B：建立可檢查的步驟」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-2-04
+  result: pass
+  beginner_note: 沿著「概念群 B：建立可檢查的步驟」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-2-05
+  result: pass
+  beginner_note: 沿著「概念群 B：建立可檢查的步驟」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-2-06
+  result: pass
+  beginner_note: 沿著「限制與判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-2-07
+  result: pass
+  beginner_note: 沿著「限制與判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-3-01
+  result: pass
+  beginner_note: 沿著「概念群 A：先讀懂草稿透露的問題」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-3-02
+  result: pass
+  beginner_note: 沿著「概念群 A：先讀懂草稿透露的問題」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-3-03
+  result: pass
+  beginner_note: 沿著「概念群 B：一次只調整一個變數」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-3-04
+  result: pass
+  beginner_note: 沿著「概念群 B：一次只調整一個變數」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-3-05
+  result: pass
+  beginner_note: 沿著「概念群 B：一次只調整一個變數」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-3-06
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇介面中的精修動作」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-3-07
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇介面中的精修動作」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-3-08
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇介面中的精修動作」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-4-01
+  result: pass
+  beginner_note: 沿著「概念群 A：先辨認工作的認知目標」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-4-02
+  result: pass
+  beginner_note: 沿著「概念群 A：先辨認工作的認知目標」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-4-03
+  result: pass
+  beginner_note: 沿著「概念群 B：讓資料來源配合任務」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-4-04
+  result: pass
+  beginner_note: 沿著「概念群 B：讓資料來源配合任務」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-4-05
+  result: pass
+  beginner_note: 沿著「概念群 B：讓資料來源配合任務」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-4-06
+  result: pass
+  beginner_note: 沿著「概念群 C：選對搜尋或思考方式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-4-07
+  result: pass
+  beginner_note: 沿著「概念群 C：選對搜尋或思考方式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-1-1-4-08
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：建立兩條獨立檢查線」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：建立兩條獨立檢查線」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-1-03
+  result: pass
+  beginner_note: 沿著「概念群 A：建立兩條獨立檢查線」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：依風險配置檢查深度」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-1-05
+  result: pass
+  beginner_note: 沿著「概念群 B：依風險配置檢查深度」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-1-06
+  result: pass
+  beginner_note: 沿著「概念群 B：依風險配置檢查深度」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-2-01
+  result: pass
+  beginner_note: 沿著「概念群 A：辨認虛構與來源失配」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-2-02
+  result: pass
+  beginner_note: 沿著「概念群 A：辨認虛構與來源失配」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-2-03
+  result: pass
+  beginner_note: 沿著「概念群 B：找出不穩定與矛盾」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-2-04
+  result: pass
+  beginner_note: 沿著「概念群 B：找出不穩定與矛盾」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-2-05
+  result: pass
+  beginner_note: 沿著「概念群 C：檢查偏誤」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-2-06
+  result: pass
+  beginner_note: 沿著「概念群 C：檢查偏誤」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-3-01
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇驗證工具」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-3-02
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇驗證工具」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-3-03
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇驗證工具」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-3-04
+  result: pass
+  beginner_note: 沿著「概念群 B：讀懂引用」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-3-05
+  result: pass
+  beginner_note: 沿著「概念群 B：讀懂引用」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-3-06
+  result: pass
+  beginner_note: 沿著「概念群 C：建立可重複查核流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-3-07
+  result: pass
+  beginner_note: 沿著「概念群 C：建立可重複查核流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-4-01
+  result: pass
+  beginner_note: 沿著「概念群 A：辨認必須升級的工作」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-4-02
+  result: pass
+  beginner_note: 沿著「概念群 A：辨認必須升級的工作」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-4-03
+  result: pass
+  beginner_note: 沿著「概念群 B：設計人為把關」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-4-04
+  result: pass
+  beginner_note: 沿著「概念群 B：設計人為把關」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-5-01
+  result: pass
+  beginner_note: 沿著「概念群 A：以讀者需求重塑內容」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-5-02
+  result: pass
+  beginner_note: 沿著「概念群 A：以讀者需求重塑內容」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-5-03
+  result: pass
+  beginner_note: 沿著「概念群 B：比較而不是憑感覺選答案」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-5-04
+  result: pass
+  beginner_note: 沿著「概念群 B：比較而不是憑感覺選答案」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-5-05
+  result: pass
+  beginner_note: 沿著「概念群 C：保留修改控制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-5-06
+  result: pass
+  beginner_note: 沿著「概念群 C：保留修改控制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-6-01
+  result: pass
+  beginner_note: 沿著「概念群 A：依後續工作選容器」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-6-02
+  result: pass
+  beginner_note: 沿著「概念群 A：依後續工作選容器」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-6-03
+  result: pass
+  beginner_note: 沿著「概念群 A：依後續工作選容器」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-6-04
+  result: pass
+  beginner_note: 沿著「概念群 B：讓資訊可導覽與可重用」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-2-2-6-05
+  result: pass
+  beginner_note: 沿著「概念群 B：讓資訊可導覽與可重用」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇工作入口」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇工作入口」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-1-03
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇資訊與推理能力」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇資訊與推理能力」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-1-05
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-2-01
+  result: pass
+  beginner_note: 沿著「概念群 A：理解模型家族」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-2-02
+  result: pass
+  beginner_note: 沿著「概念群 A：理解模型家族」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-2-03
+  result: pass
+  beginner_note: 沿著「概念群 B：辨認升級訊號」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-2-04
+  result: pass
+  beginner_note: 沿著「概念群 B：辨認升級訊號」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-3-01
+  result: pass
+  beginner_note: 沿著「概念群 A：建立選型三角」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-3-02
+  result: pass
+  beginner_note: 沿著「概念群 A：建立選型三角」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-3-03
+  result: pass
+  beginner_note: 沿著「概念群 B：讓設定配合難度」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-3-04
+  result: pass
+  beginner_note: 沿著「概念群 B：讓設定配合難度」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-3-05
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-4-01
+  result: pass
+  beginner_note: 沿著「概念群 A：理解有限上下文」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-4-02
+  result: pass
+  beginner_note: 沿著「概念群 A：理解有限上下文」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-4-03
+  result: pass
+  beginner_note: 沿著「概念群 A：理解有限上下文」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-4-04
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇保存方式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-4-05
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇保存方式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-3-3-4-06
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇保存方式」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：界定值得解決的問題」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：界定值得解決的問題」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-1-03
+  result: pass
+  beginner_note: 沿著「概念群 B：辨認不適合的範圍」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：辨認不適合的範圍」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-1-05
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-2-01
+  result: pass
+  beginner_note: 沿著「概念群 A：建立有依據的規劃」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-2-02
+  result: pass
+  beginner_note: 沿著「概念群 A：建立有依據的規劃」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-2-03
+  result: pass
+  beginner_note: 沿著「概念群 B：分析現有流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-2-04
+  result: pass
+  beginner_note: 沿著「概念群 B：分析現有流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-2-05
+  result: pass
+  beginner_note: 沿著「概念群 C：提出可執行改善」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-2-06
+  result: pass
+  beginner_note: 沿著「概念群 C：提出可執行改善」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-3-01
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇適合原型的 Artifact」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-3-02
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇適合原型的 Artifact」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-3-03
+  result: pass
+  beginner_note: 沿著「概念群 B：以回饋迭代」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-3-04
+  result: pass
+  beginner_note: 沿著「概念群 B：以回饋迭代」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-3-05
+  result: pass
+  beginner_note: 沿著「概念群 C：準備分享與交接」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-3-06
+  result: pass
+  beginner_note: 沿著「概念群 C：準備分享與交接」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-4-01
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇強化或重設」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-4-02
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇強化或重設」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-4-03
+  result: pass
+  beginner_note: 沿著「概念群 A：選擇強化或重設」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-4-04
+  result: pass
+  beginner_note: 沿著「概念群 B：連接工作所需工具」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-4-05
+  result: pass
+  beginner_note: 沿著「概念群 B：連接工作所需工具」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-4-06
+  result: pass
+  beginner_note: 沿著「概念群 C：建立可持續流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-4-07
+  result: pass
+  beginner_note: 沿著「概念群 C：建立可持續流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-5-01
+  result: pass
+  beginner_note: 沿著「概念群 A：用工作成果表達價值」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-5-02
+  result: pass
+  beginner_note: 沿著「概念群 A：用工作成果表達價值」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-5-03
+  result: pass
+  beginner_note: 沿著「概念群 B：設定真實預期」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-5-04
+  result: pass
+  beginner_note: 沿著「概念群 B：設定真實預期」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-4-4-5-05
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：理解 Project 的用途」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：理解 Project 的用途」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-1-03
+  result: pass
+  beginner_note: 沿著「概念群 B：建立 Project」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：建立 Project」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-1-05
+  result: pass
+  beginner_note: 沿著「概念群 C：控制知識範圍」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-1-06
+  result: pass
+  beginner_note: 沿著「概念群 C：控制知識範圍」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-2-01
+  result: pass
+  beginner_note: 沿著「概念群 A：管理上傳檔案」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-2-02
+  result: pass
+  beginner_note: 沿著「概念群 A：管理上傳檔案」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-2-03
+  result: pass
+  beginner_note: 沿著「概念群 B：理解連接器權限」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-2-04
+  result: pass
+  beginner_note: 沿著「概念群 B：理解連接器權限」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-2-05
+  result: pass
+  beginner_note: 沿著「概念群 B：理解連接器權限」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-2-06
+  result: pass
+  beginner_note: 沿著「概念群 C：保持連線有效」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-3-01
+  result: pass
+  beginner_note: 沿著「概念群 A：分清指示層級」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-3-02
+  result: pass
+  beginner_note: 沿著「概念群 A：分清指示層級」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-3-03
+  result: pass
+  beginner_note: 沿著「概念群 B：寫出可遵循的指示」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-3-04
+  result: pass
+  beginner_note: 沿著「概念群 B：寫出可遵循的指示」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-3-05
+  result: pass
+  beginner_note: 沿著「概念群 B：寫出可遵循的指示」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-4-01
+  result: pass
+  beginner_note: 沿著「概念群 A：辨認設定漂移」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-4-02
+  result: pass
+  beginner_note: 沿著「概念群 A：辨認設定漂移」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-4-03
+  result: pass
+  beginner_note: 沿著「概念群 B：建立維護循環」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-4-04
+  result: pass
+  beginner_note: 沿著「概念群 B：建立維護循環」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-4-05
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇可重用設定層」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-5-5-4-06
+  result: pass
+  beginner_note: 沿著「概念群 C：選擇可重用設定層」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：辨認禁止與高風險用途」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：辨認禁止與高風險用途」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-1-03
+  result: pass
+  beginner_note: 沿著「概念群 B：保留人為控制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：保留人為控制」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-2-01
+  result: pass
+  beginner_note: 沿著「概念群 A：先辨認敏感資料」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-2-02
+  result: pass
+  beginner_note: 沿著「概念群 A：先辨認敏感資料」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-2-03
+  result: pass
+  beginner_note: 沿著「概念群 B：理解資料處理邊界」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-2-04
+  result: pass
+  beginner_note: 沿著「概念群 B：理解資料處理邊界」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-2-05
+  result: pass
+  beginner_note: 沿著「概念群 C：處理受管制資料」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-2-06
+  result: pass
+  beginner_note: 沿著「概念群 C：處理受管制資料」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-3-01
+  result: pass
+  beginner_note: 沿著「概念群 A：理解政策堆疊」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-3-02
+  result: pass
+  beginner_note: 沿著「概念群 A：理解政策堆疊」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-3-03
+  result: pass
+  beginner_note: 沿著「概念群 B：把治理落到設定與流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-3-04
+  result: pass
+  beginner_note: 沿著「概念群 B：把治理落到設定與流程」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-3-05
+  result: pass
+  beginner_note: 沿著「限制與判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-4-01
+  result: pass
+  beginner_note: 沿著「概念群 A：保留個人與組織當責」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-4-02
+  result: pass
+  beginner_note: 沿著「概念群 A：保留個人與組織當責」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-4-03
+  result: pass
+  beginner_note: 沿著「概念群 B：處理偏誤與透明」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-4-04
+  result: pass
+  beginner_note: 沿著「概念群 B：處理偏誤與透明」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-4-05
+  result: pass
+  beginner_note: 沿著「概念群 C：理解著作與貢獻」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-6-6-4-06
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-1-01
+  result: pass
+  beginner_note: 沿著「概念群 A：建立根因分類」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-1-02
+  result: pass
+  beginner_note: 沿著「概念群 A：建立根因分類」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-1-03
+  result: pass
+  beginner_note: 沿著「概念群 A：建立根因分類」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-1-04
+  result: pass
+  beginner_note: 沿著「概念群 B：讓修法對應原因」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-1-05
+  result: pass
+  beginner_note: 沿著「概念群 B：讓修法對應原因」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-1-06
+  result: pass
+  beginner_note: 沿著「概念群 B：讓修法對應原因」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-1-07
+  result: pass
+  beginner_note: 沿著「概念群 C：回報與保留證據」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-1-08
+  result: pass
+  beginner_note: 沿著「概念群 C：回報與保留證據」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-2-01
+  result: pass
+  beginner_note: 沿著「概念群 A：把回饋變成可操作差距」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-2-02
+  result: pass
+  beginner_note: 沿著「概念群 A：把回饋變成可操作差距」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-2-03
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇調整層級」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-2-04
+  result: pass
+  beginner_note: 沿著「概念群 B：選擇調整層級」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-3-01
+  result: pass
+  beginner_note: 沿著「概念群 A：控制對話與用量」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-3-02
+  result: pass
+  beginner_note: 沿著「概念群 A：控制對話與用量」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-3-03
+  result: pass
+  beginner_note: 沿著「概念群 B：重用而不是重做」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-3-04
+  result: pass
+  beginner_note: 沿著「概念群 B：重用而不是重做」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-3-05
+  result: pass
+  beginner_note: 沿著「概念群 C：保持工作空間精簡」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-3-06
+  result: pass
+  beginner_note: 沿著「概念群 C：保持工作空間精簡」閱讀時，本點先建立概念，再提供可用於下一步的判斷。
+- id: ccao-f-7-7-3-07
+  result: pass
+  beginner_note: 沿著「綜合判斷」閱讀時，本點先建立概念，再提供可用於下一步的判斷。

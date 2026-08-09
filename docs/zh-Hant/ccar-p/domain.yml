@@ -2,8 +2,8 @@ schema_version: 1
 id: ccar-p
 locale: zh-Hant
 status: published
-title: CCAR-P
-description: 從業務問題出發，設計可上線、可治理、可持續營運的 Claude 解決方案。這是依公開考綱與文件重建的繁體中文教材，不是官方課程翻譯或通過保證。
+title: Claude Certified Architect – Professional
+description: 從業務問題出發，設計可上線、可治理、可持續營運的 Claude 解決方案。這是依考綱與文件重建的繁體中文教材，不是官方課程翻譯或通過保證。
 guide:
   title: Claude Certified Architect – Professional Exam Guide
   version: v1.0
@@ -51,6 +51,7 @@ tree:
       - id: ccar-p-1-1-07
         question: 如何用責任分工圖界定模型、應用程式、工具與人工角色？
         path: knowledge/d1/1-1/07.md
+    intro: 先把模糊期待轉成可量測的設計問題，再談模型、RAG、工作流程或代理。
   - id: ccar-p-1-2
     kind: objective
     title: 端到端解決方案與失敗路徑
@@ -83,6 +84,7 @@ tree:
       - id: ccar-p-1-2-05
         question: 如何同時設計正常、失敗與審查路徑？
         path: knowledge/d1/1-2/05.md
+    intro: 把工作單元放回從輸入、處理、交付到回饋的完整路徑，而不是只畫中間的模型呼叫。
   - id: ccar-p-1-3
     kind: objective
     title: 增強呼叫、工作流程與代理選型
@@ -121,6 +123,7 @@ tree:
       - id: ccar-p-1-3-07
         question: 如何在增強呼叫、工作流程、代理與多代理之間選型？
         path: knowledge/d1/1-3/07.md
+    intro: 沿著複雜度階梯逐步增加控制流程，只有在較簡單模式不足時才引入代理自主性。
   - id: ccar-p-1-4
     kind: objective
     title: 常見 AI 解決方案模式
@@ -163,6 +166,7 @@ tree:
       - id: ccar-p-1-4-07
         question: 何時一次增強型模型呼叫就已經足夠？
         path: knowledge/d1/1-4/07.md
+    intro: 把抽象編排方式放進常見業務情境，辨認每種模式需要的資料、工具與控制。
   - id: ccar-p-1-5
     kind: objective
     title: 多代理委派與交接
@@ -191,6 +195,7 @@ tree:
       - id: ccar-p-1-5-05
         question: 如何設定代理委派的權限與停止邊界？
         path: knowledge/d1/1-5/05.md
+    intro: 只有在分工能增加覆蓋或隔離上下文時才使用多代理，並以明確契約避免責任流失。
   - id: ccar-p-1-6
     kind: objective
     title: 架構決策紀錄
@@ -203,6 +208,7 @@ tree:
       - id: ccar-p-1-6-01
         question: 架構決策紀錄（ADR）應包含什麼？
         path: knowledge/d1/1-6/01.md
+    intro: 方案選定後，留下問題、選項、取捨、決定與後果，讓未來能理解並重新評估。
 - id: ccar-p-d2
   kind: exam_domain
   title: Claude 模型、提示詞與上下文工程
@@ -242,6 +248,7 @@ tree:
       - id: ccar-p-2-1-06
         question: 為何評估是模型替換的控制關卡？
         path: knowledge/d2/2-1/06.md
+    intro: 模型選擇不是比較名稱或每詞元價格，而是用代表性工作負載找出每項成果的最佳層級。
   - id: ccar-p-2-2
     kind: objective
     title: 系統提示詞設計
@@ -279,6 +286,7 @@ tree:
       - id: ccar-p-2-2-08
         question: 系統提示詞失效時該如何診斷？
         path: knowledge/d2/2-2/08.md
+    intro: 系統提示詞負責穩定的行為契約，但資料隔離、授權與硬性限制仍由程式控制。
   - id: ccar-p-2-3
     kind: objective
     title: 少樣本提示與結構化輸出
@@ -314,6 +322,7 @@ tree:
       - id: ccar-p-2-3-06
         question: 如何用失敗案例迭代提示詞，而不是只改寫措辭？
         path: knowledge/d2/2-3/06.md
+    intro: 當指示不足以穩定表達判準時，以代表性範例、分段工作與結構化輸出降低歧義。
   - id: ccar-p-2-4
     kind: objective
     title: 上下文預算與狀態管理
@@ -342,6 +351,7 @@ tree:
       - id: ccar-p-2-4-05
         question: 子代理如何避免重複攜帶全部上下文？
         path: knowledge/d2/2-4/05.md
+    intro: 上下文越長不代表資訊越容易被使用；應依任務配置預算、壓縮證據並把持久狀態移到外部。
   - id: ccar-p-2-5
     kind: objective
     title: 快取、模組化與 Skills
@@ -373,6 +383,7 @@ tree:
       - id: ccar-p-2-5-06
         question: 如何避免提示詞範本的版本漂移？
         path: knowledge/d2/2-5/06.md
+    intro: 將穩定前綴快取、把提示拆成可治理模組，再用 Skills 封裝可重用工作知識。
 - id: ccar-p-d3
   kind: exam_domain
   title: 整合
@@ -412,6 +423,7 @@ tree:
       - id: ccar-p-3-1-06
         question: 工具整合的延遲、容量與失敗率如何影響整體架構？
         path: knowledge/d3/3-1/06.md
+    intro: 先診斷代理真正需要完成的工作，再把工具表面、權限、延遲與可靠性縮到剛好足夠。
   - id: ccar-p-3-2
     kind: objective
     title: 身分、授權與租戶隔離
@@ -437,6 +449,7 @@ tree:
       - id: ccar-p-3-2-04
         question: 如何驗證跨租戶存取控制有效？
         path: knowledge/d3/3-2/04.md
+    intro: 確認呼叫者身分後，仍要逐次判斷允許的資源與動作，並在所有資料層維持租戶隔離。
   - id: ccar-p-3-3
     kind: objective
     title: 用量、成本與延遲預算
@@ -459,6 +472,7 @@ tree:
       - id: ccar-p-3-3-03
         question: 哪些用量、成本或延遲邊界應觸發降級或停止？
         path: knowledge/d3/3-3/03.md
+    intro: 先建立每項工作會消耗多少模型、檢索、工具與人工資源的用量模型，再設定可接受邊界。
   - id: ccar-p-3-4
     kind: objective
     title: 整合可觀測性與追蹤
@@ -487,6 +501,7 @@ tree:
       - id: ccar-p-3-4-05
         question: 正式環境如何控制追蹤取樣、欄位基數與敏感資料？
         path: knowledge/d3/3-4/05.md
+    intro: 跨模型、檢索與工具的請求必須共享關聯資訊，才能從症狀追到真正失敗層。
   - id: ccar-p-3-5
     kind: objective
     title: RAG 資料與檢索品質
@@ -528,6 +543,7 @@ tree:
       - id: ccar-p-3-5-08
         question: 何時應完全跳過 RAG？
         path: knowledge/d3/3-5/08.md
+    intro: RAG 品質上限從分塊與索引時就形成，之後必須一路驗證搜尋、排序與召回結果。
   - id: ccar-p-3-6
     kind: objective
     title: 整合介面選型
@@ -565,6 +581,7 @@ tree:
       - id: ccar-p-3-6-08
         question: 何時適合透過 MCP 提供受控的程式碼執行能力？
         path: knowledge/d3/3-6/08.md
+    intro: 依互動對象、部署位置、同步需求與治理方式選擇介面，不把所有整合都包成同一種協定。
   - id: ccar-p-3-7
     kind: objective
     title: 能力發現與安全執行
@@ -593,6 +610,7 @@ tree:
       - id: ccar-p-3-7-05
         question: 代理間委派如何處理逾時與重試？
         path: knowledge/d3/3-7/05.md
+    intro: 介面選定後，還要讓能力可被找到、呼叫可被約束、逾時可被處理，並量測發現本身的代價。
 - id: ccar-p-d4
   kind: exam_domain
   title: 評估、測試與最佳化
@@ -631,6 +649,7 @@ tree:
       - id: ccar-p-4-1-07
         question: 如何判定評估結果足以阻擋發布？
         path: knowledge/d4/4-1/07.md
+    intro: 先把「做得好」改寫成可量測的品質、系統與業務指標，再用它們回答是否可以發布。
   - id: ccar-p-4-2
     kind: objective
     title: 評估資料集與評分規準
@@ -659,6 +678,7 @@ tree:
       - id: ccar-p-4-2-05
         question: 流程檢查與最終結果檢查各能發現什麼問題？
         path: knowledge/d4/4-2/05.md
+    intro: 門檻只有在資料具代表性、評分一致且未被提示範例污染時才有意義。
   - id: ccar-p-4-3
     kind: objective
     title: 分階段發布與線上實驗
@@ -684,6 +704,7 @@ tree:
       - id: ccar-p-4-3-04
         question: 如何以 A/B 測試驗證迭代是否改善？
         path: knowledge/d4/4-3/04.md
+    intro: 離線評估通過後，仍應先在不影響使用者或小流量範圍觀察，再逐步擴大。
   - id: ccar-p-4-4
     kind: objective
     title: 失敗分析與回歸案例
@@ -712,6 +733,7 @@ tree:
       - id: ccar-p-4-4-05
         question: 歷史正式環境事件如何成為回歸案例？
         path: knowledge/d4/4-4/05.md
+    intro: 平均分數只能顯示結果，真正改善需要知道哪類案例、哪個系統層與哪條長尾路徑失敗。
   - id: ccar-p-4-5
     kind: objective
     title: 品質、延遲與成本最佳化
@@ -741,6 +763,7 @@ tree:
       - id: ccar-p-4-5-04
         question: 如何在品質、延遲與成本間做最佳化？
         path: knowledge/d4/4-5/04.md
+    intro: 先定位延遲與成本真正來自哪裡，再依風險由低到高最佳化，而不是直接換小模型。
   - id: ccar-p-4-6
     kind: objective
     title: 正式環境監控與調查
@@ -766,6 +789,7 @@ tree:
       - id: ccar-p-4-6-04
         question: 如何用請求識別碼串連事件調查？
         path: knowledge/d4/4-6/04.md
+    intro: 上線後持續蒐集能重建單次請求與整體趨勢的訊號，讓異常可以被定位與回放。
 - id: ccar-p-d5
   kind: exam_domain
   title: 治理、安全與風險管理
@@ -824,6 +848,7 @@ tree:
       - id: ccar-p-5-1-11
         question: 安全保證如何從設計、測試、發布延伸到正式環境監控？
         path: knowledge/d5/5-1/11.md
+    intro: 先以縱深防禦配置機率性與決定性控制，再把防護放到輸入、上下文、輸出、工具與動作後。
   - id: ccar-p-5-2
     kind: objective
     title: 威脅建模與失敗模式
@@ -855,6 +880,7 @@ tree:
       - id: ccar-p-5-2-06
         question: 模型的非決定性、知識限制與流暢表達如何改變風險判斷？
         path: knowledge/d5/5-2/06.md
+    intro: 先知道要保護什麼、誰可能攻擊、從哪裡進入，才能選擇對應控制與測試。
   - id: ccar-p-5-3
     kind: objective
     title: 人工審查與責任歸屬
@@ -883,6 +909,7 @@ tree:
       - id: ccar-p-5-3-05
         question: 如何避免人工審查退化成橡皮圖章？
         path: knowledge/d5/5-3/05.md
+    intro: 人工審查應放在能改變結果的位置，並明確指定誰能決定、誰負責與如何留下紀錄。
   - id: ccar-p-5-4
     kind: objective
     title: 合規要求與技術控制
@@ -918,6 +945,7 @@ tree:
       - id: ccar-p-5-4-06
         question: 如何將合規要求對應到技術控制？
         path: knowledge/d5/5-4/06.md
+    intro: 先依資料、角色、產業與交付路徑判斷合規邊界，再把要求拆成可測試並能提供證據的技術控制。
   - id: ccar-p-5-5
     kind: objective
     title: 公平性、回饋與透明度
@@ -946,6 +974,7 @@ tree:
       - id: ccar-p-5-5-05
         question: 透明度與可解釋性應如何呈現？
         path: knowledge/d5/5-5/05.md
+    intro: 公平問題存在於資料、模型、規則與人工決策的整條流程，且必須持續監測回饋效應。
 - id: ccar-p-d6
   kind: exam_domain
   title: 利害關係人溝通與生命週期管理
@@ -998,6 +1027,7 @@ tree:
       - id: ccar-p-6-1-09
         question: 探索結果如何追蹤到後續架構決策與驗收標準？
         path: knowledge/d6/6-1/09.md
+    intro: 先完成探索再開始設計，透過不同訪談方式還原現行工作、衝突、限制與未知。
   - id: ccar-p-6-2
     kind: objective
     title: 架構選項與價值溝通
@@ -1036,6 +1066,7 @@ tree:
       - id: ccar-p-6-2-07
         question: 利害關係人回饋如何回到架構取捨？
         path: knowledge/d6/6-2/07.md
+    intro: 用利害關係人理解的成果、風險與可逆性比較方案，而不是只展示推薦技術。
   - id: ccar-p-6-3
     kind: objective
     title: 生命週期指標與持續改進
@@ -1070,6 +1101,7 @@ tree:
       - id: ccar-p-6-3-07
         question: 如何設定合理的使用者與利害關係人期望？
         path: knowledge/d6/6-3/07.md
+    intro: AI 系統從探索到退役都有不同證據與決策門檻，必須用回饋和指標持續判斷下一步。
   - id: ccar-p-6-4
     kind: objective
     title: 交接、圖表與營運準備
@@ -1095,6 +1127,7 @@ tree:
       - id: ccar-p-6-4-04
         question: 交接的結束條件是什麼？
         path: knowledge/d6/6-4/04.md
+    intro: 交接不是交出文件，而是讓接手團隊能理解、操作、診斷並知道何時工作真正完成。
   - id: ccar-p-6-5
     kind: objective
     title: 提案與可重用資產
@@ -1117,6 +1150,7 @@ tree:
       - id: ccar-p-6-5-03
         question: 哪些合作夥伴智慧財產可以安全重用？
         path: knowledge/d6/6-5/03.md
+    intro: 將本次方案的價值、範圍與風險說清楚，並把不含客戶機密的工作方法沉澱為可重用資產。
 - id: ccar-p-d7
   kind: exam_domain
   title: 開發者生產力與營運賦能
@@ -1174,6 +1208,7 @@ tree:
       - id: ccar-p-7-1-12
         question: 企業部署、憑證管理與模型固定策略如何配合推行階段？
         path: knowledge/d7/7-1/12.md
+    intro: 團隊採用前先決定資料、工具、設定與支出的邊界，再選擇共用資產和推行方式。
   - id: ccar-p-7-2
     kind: objective
     title: SDLC 整合與開發者採用
@@ -1212,6 +1247,7 @@ tree:
       - id: ccar-p-7-2-07
         question: 如何設計訓練與採用計畫？
         path: knowledge/d7/7-2/07.md
+    intro: 沿著探索、規劃、執行與驗證循環把 Claude 放進既有開發流程，而不是把整個需求一次交給模型。
   - id: ccar-p-7-3
     kind: objective
     title: 營運支援與自給能力
@@ -1240,3 +1276,4 @@ tree:
       - id: ccar-p-7-3-05
         question: 如何建立營運團隊的自給自足能力？
         path: knowledge/d7/7-3/05.md
+    intro: 讓支援團隊能從症狀定位層級、取得必要訊號、依操作手冊處理，並逐步不再依賴建置者。

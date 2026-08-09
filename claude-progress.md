@@ -2,13 +2,12 @@
 
 ## 目前已驗證狀態
 
-- 日期：2026-08-08
+- 日期：2026-08-09
 - 儲存庫根目錄：`/home/brad/anthropic-certified`
 - 分支：`main`
 - 標準啟動與 smoke test：`./init.sh`
 - 教材事實來源：`docs/zh-Hant/curriculum.yml`、各 domain 的 `domain.yml` 與 `knowledge/` Markdown。
-- 已發布 domain：Claude Basic（284 題）、CCAR-F（111 題／30 objectives）、CCAR-P（149 題／37 objectives），共 544 題。
-- Planned 且不可見：CCAO-F、CCDV-F。
+- 已發布 domain：CCAO-F（178 題／30 objectives）、CCDV-F（261 題／25 weighted skills）、CCAR-F（187 題／30 objectives）、CCAR-P（218 題／37 objectives），共 844 題。
 - 網站：全新樹狀問答、答案 lazy loading、全文搜尋、深連結、手動已掌握與聚合進度。
 - EPUB、長篇 `BOOK.md` reader、舊章節教材與舊 coverage table 已依使用者要求移除。
 
@@ -132,13 +131,87 @@
   五種工作流程模式、MCP 正式環境、評估資料集、OpenTelemetry Span 階層、延遲最佳化順序、
   憲法式分類器、安全保證生命週期、NIST AI RMF、需求分類與團隊安全預設等遺漏的判斷框架。
 
+## 工作階段 018：依核准故事樹發布 CCAO-F／CCDV-F
+
+- 使用者完成兩份故事樹 review 後，兩位 `gpt-5.6-luna` 子代理分別只在 `/tmp/ccao-f-drafts/` 與
+  `/tmp/ccdv-f-drafts/` 起草 178／261 個知識點；主審以實際抽讀拒絕跨題共用段落、題目插值回填、
+  技術題答非所問與完全重複正文，修正後才寫入 `docs/zh-Hant/`。
+- 新增 `scripts/materialize_story_tree.py`，只把已核准故事樹的 domain、objective、概念群與問題順序
+  轉為 `domain.yml`；它不產生教材文字。新 domain 各有逐點品質 audit 與初學者順序走讀。
+- CCAO-F 已發布 7 domains／30 objectives／178 題；CCDV-F 已發布 8 domains／25 weighted skills／261 題。
+  CCDV-F 的資料安全樹明確保留個人識別資訊（PII）的最小化、遮罩、代碼化與保存限制。
+- compiler 現明確驗證 CCAO-F 的 30 objectives 和 CCDV-F 的 25 weighted skills；繁中 manifest 現發布
+  四個 domain、844 個知識點。
+- 驗證通過：`build_curriculum.py`、`--check`、`validate_site.py`、`node --check assets/app.js`、
+  `package_site.py`、`validate_site.py --dist dist`、`./init.sh` 與 `git diff --check`。
+
+## 工作階段 019：精簡首頁學習入口
+
+- 首頁 hero 移除「每個 domain 都有自己的知識樹、術語與學習進度」的系統狀態描述；domain 卡片則只
+  顯示課程摘要，不重複顯示「依考綱與文件重建」的教材性質免責文字。domain 閱讀頁仍保留完整描述。
+- `node --check assets/app.js`、`validate_site.py`、compiler `--check`、`./init.sh` 與 `git diff --check`
+  通過。
+
+## 工作階段 020：修復 CCAO-F 1.1 概念群 A 截斷內容
+
+- 主審發現 CCAO-F 1.1 的三個提示基礎點含有先前草稿殘留的截斷片段，並依
+  `ref/CCAO-F/en/2.1 Writing Prompts Claude Understands.txt` 重寫為完整的背景、明確任務與輸出格式教學。
+- `build_curriculum.py`、`--check`、`validate_site.py`、`./init.sh` 與 `git diff --check` 通過。
+
+## 工作階段 021：去除 CCAO-F 1.1 重複範例
+
+- 走讀發現 1.1 的六個後續知識點仍重複使用同一個客訴案例，且含先前草稿的截斷模板。已將
+  1.1 的九個點逐題改為各自的教學例子：主管摘要、會議紀錄、零樣本分類、邊界案例、風格設定與
+  模糊會議需求等；保留客訴案例僅作 1.1.1 的整體提示示範。
+- `build_curriculum.py`、`--check`、`validate_site.py`、`./init.sh` 與 `git diff --check` 通過。
+
+## 工作階段 022：CCAO-F／CCDV-F 全量內容重審
+
+- 使用者要求不只檢查例子，而是逐一確認 CCAO-F 與 CCDV-F 移除重複後仍能獨立回答問題。基線掃描
+  發現 CCAO-F 有 105 篇非句號結尾的截斷正文及大量模板；CCDV-F 無截斷，但有 28 篇內容過短與模板／
+  重複群組。
+- 已逐點重寫 CCAO-F Domain 1 的 32 題（Objectives 1.1–1.4），移除模板、截斷片段與重複客訴例子；
+  Domain 1 的模板與未結束句掃描為零。CCAO-F Domain 2 Objective 2.1 的 6 題也已重寫。
+- 兩份唯讀逐檔報告分別保存於 `/tmp/ccao-remaining-audit.yml`（D2–D7：136/146 須重寫）與
+  `/tmp/ccdv-full-audit.yml`（200/261 須重寫）；它們是後續逐 objective 修正順序的依據，不是完成證據。
+- 完成後，`docs/zh-Hant/audits/ccao-f-content-review.yml` 與 `ccdv-f-content-review.yml` 分別保存
+  178／261 點的逐檔後審；兩者均為全數 pass。全量掃描確認兩個 domain 均無重複段落、重複句群、
+  模板或未結束句。
+- compiler 現驗證兩份後審的路徑、結果、審查說明與每篇 Markdown 的 SHA-256；內容一旦變動，
+  必須重做對應點審核。`build_curriculum.py`、`--check`、`validate_site.py`、JavaScript、發布包、
+  dist 驗證、`./init.sh` 與 `git diff --check` 均通過。
+
+## 工作階段 023：發布 Objective 導讀並微調閱讀頁
+
+- 比對 `ref/CCAO-F/en`、`ref/CCDV-F/en` 與已發布教材後，確認原課程的概念細節大致保留；主要敘事缺口是
+  已核准故事樹中的 Objective 導讀未進入正式網站。
+- `scripts/materialize_story_tree.py` 現解析並保存 Objective 的 `intro`；以 `--sync-intros` 將 CCAO-F
+  的 30 個、CCDV-F 的 25 個、CCAR-F 的 30 個與 CCAR-P 的 37 個導讀寫入各自 `domain.yml`，不修改任何
+  知識點 Markdown 或加入段落銜接文字。
+- 網站在展開 Objective 後、概念群之前顯示導讀；導讀取消過窄的字元寬度限制，首頁 hero 也可使用主內容全寬。
+  內頁頂端僅顯示課程摘要，不再重複顯示教材性質免責說明。
+- 驗證通過：`py_compile scripts/materialize_story_tree.py`、`node --check assets/app.js`、compiler、
+  `--check`、`validate_site.py`、`./init.sh` 與 `git diff --check`。
+
+## 工作階段 024：首次術語與拓撲圖的教材表達
+
+- 依使用者對 CCAR-F「中心輻射、管線與點對點三種多代理拓撲」的走讀回饋，改為三個各自有中文／英文
+  術語、資料流、優勢與失效模式的並列定義，再提供僅描繪通訊方向的小型 Mermaid 圖，最後才給選型判準。
+- 補強 `AUTHORING.md`：首次建立技術心智模型的中文名詞要附英文；Mermaid 僅用於拓撲、資料流、生命週期
+  或空間關係確實更清楚的情況，且文字離開圖仍必須完整可理解。
+
 ## 已知限制與下一步
 
+## 工作階段 025：CCAO-F 呈現品質重審
+
+- 兩位 Luna 在隔離目錄依主審規格重寫 CCAO-F 全部 178 點；主審後才以 H1 不變的 promotion script 合併。
+- 比較與多項清單改為表格／條列（62 點）；首次技術名詞補上英文；僅「蒐集→處理→整合」因資料流與回補路徑需要，加入一張 Mermaid，文字仍能獨立理解。
+- 更新 CCAO-F 內容審查雜湊。compiler、網站、發布包、dist、init 與 diff 檢查均通過。
+
 - 目前只有繁體中文；簡體中文與英文需各自完成整個 domain 後再加入語系 manifest。
-- CCAO-F、CCDV-F 只有 hidden planned catalog，尚無公開 Study Guide 或教材內容。
+- CCAO-F、CCDV-F 已依核准故事樹發布；內容仍需隨公開官方文件演進持續維護。
 - 內容仍是依公開文件重建，不是 Partner Academy 私有 lesson 翻譯。
 - Lab、端到端練習與情境題／模擬考仍未開始；下一優先級為 `exam-f-hands-on`，但開始前需再次確認環境成本。
-- 兩份故事樹尚待使用者內容 review；核准前不應用它們重排正式 YAML 或重寫知識點 Markdown。
 
 ## 工作階段 014：封存舊教材並重建 CCAR-F
 
@@ -154,3 +227,21 @@
 - 產生新的 `docs/zh-Hant/ccar-p/`、逐點品質 audit 與初學者走讀；現有繁中 manifest 發布 CCAR-F 187 題與 CCAR-P 218 題，共 405 題。
 - 建立新的繁中術語表，並將網站驗證改為依 manifest 中實際 published domain 驗證，避免把已移除的 Basic 寫死成必要項目。
 - `build_curriculum.py`、`--check`、`validate_site.py`、`node --check assets/app.js`、`./init.sh`、`package_site.py`、dist 驗證與 `git diff --check` 通過。Shell 無法連上使用者宣稱已開啟的 8000 服務，未將此當作內容或發布驗證失敗。
+
+## 工作階段 016：修正 domain 卡片與動態知識樹編號
+
+- CCAR-F／CCAR-P 的資料卡片現在以短代碼作 kicker，標題改為完整英文名稱，避免連續顯示兩次相同縮寫；描述保留「這是依考綱與文件重建的繁體中文教材」的範圍說明。
+- `assets/app.js` 依現有樹狀位置產生 domain 與 objective 顯示序號（例如 `1`、`1.1`），不以 YAML 的 objective metadata 當作介面序號；metadata 仍保留給 compiler 的官方考綱完整性檢查。初次進入 domain 時只展開第一個最外層 domain；深連結仍會展開其完整祖先路徑。
+- `python3 scripts/build_curriculum.py`、`node --check assets/app.js`、`python3 scripts/validate_site.py`、`./init.sh` 與 `git diff --check` 通過。執行環境無法連上使用者已啟動的瀏覽器側 8000 server，未重啟該服務。
+
+## 工作階段 017：CCAO-F／CCDV-F 教學故事樹
+
+- 下載並保存官方 CCAO-F 與 CCDV-F Exam Guide v1.0；兩份均為 2026 年 7 月生效的 8 頁 PDF，
+  來源 URL 與 SHA-256 記錄於各自 `ref/<domain>/official/README.md`。
+- 建立 `curriculum-blueprints/zh-Hant/ccao-f.md`：以官方 7 domains／30 objectives 限定範圍，
+  並以 `ref/CCAO-F` 66 個實質課程章節恢復教學節拍，目前有 178 個候選問題。
+- 建立 `curriculum-blueprints/zh-Hant/ccdv-f.md`：以官方 8 domains／25 weighted skills 限定範圍，
+  並以 `ref/CCDV-F` 29 個實質課程章節恢復教學節拍，目前有 261 個候選問題。
+- 兩份藍圖均附來源邊界與覆蓋／排除核對；Welcome、Quick Check-In、Practice Exam 與 Bonus
+  等行政或評量內容不轉成知識點。機械檢查確認 objective／skill 數量完整、題目零重複、縮排合法。
+- 當時功能維持 `in_progress` 等待使用者 review；其後已於工作階段 018 核准並發布，詳見後續紀錄。

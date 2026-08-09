@@ -16,6 +16,32 @@
   },
   "features": [
     {
+      "id": "ccao-f-ccdv-f-story-blueprints",
+      "priority": 1,
+      "area": "curriculum-architecture",
+      "title": "依故事樹發布 CCAO-F 與 CCDV-F 教材",
+      "user_visible_behavior": "使用者可在網站依已核准的繁中故事樹閱讀 CCAO-F／CCDV-F 的樹狀原子知識點教材。",
+      "status": "passing",
+      "verification": [
+        "保存兩份官方 Exam Guide v1.0，記錄下載來源與 SHA-256。",
+        "CCAO-F 故事樹完整涵蓋 7 個 domains／30 個 objectives，各出現一次。",
+        "CCDV-F 故事樹完整涵蓋 8 個 domains／25 個 weighted skills，各出現一次。",
+        "兩份故事樹均使用導讀、概念群、原子問題與必要綜合判斷，且沒有重複題目或錯誤縮排。",
+        "使用者核准後，每一個故事樹問題都有 H1 對應的繁中 Markdown，並由 domain.yml 保留相同順序與概念群。",
+        "新增 domain 通過逐點 audit、初學者走讀、compiler、網站與發布包驗證。"
+      ],
+      "evidence": [
+        "2026-08-09：從 Anthropic Partner Academy 公開來源下載 CCAO-F／CCDV-F Exam Guide v1.0，各為 8 頁 PDF，並在 ref/<domain>/official/README.md 記錄 URL 與 SHA-256。",
+        "2026-08-09：建立 curriculum-blueprints/zh-Hant/ccao-f.md，依官方 7 domains／30 objectives 與 ref/CCAO-F 的 66 個實質課程章節形成完整故事。",
+        "2026-08-09：建立 curriculum-blueprints/zh-Hant/ccdv-f.md，依官方 8 domains／25 weighted skills 與 ref/CCDV-F 的 29 個實質課程章節形成完整故事。",
+        "2026-08-09：機械檢查為 CCAO-F 30／30 objectives、178 個不重複候選問題；CCDV-F 25／25 skills、261 個不重複候選問題；兩份均無奇數縮排。",
+        "2026-08-09：使用者完成故事樹 review 後，由兩位 gpt-5.6-luna 子代理只在 /tmp 起草；主審退回跨題模板、題目回填與重複正文，通過後才產生 CCAO-F 178 點、CCDV-F 261 點、各自 domain.yml、逐點 audit 與初學者走讀。",
+        "2026-08-09：`python3 scripts/build_curriculum.py`、`--check`、`validate_site.py`、`node --check assets/app.js`、`package_site.py`、dist 驗證、`./init.sh` 與 `git diff --check` 通過；網站現發布 4 個 domains、844 個知識點。",
+        "2026-08-09：將兩份已核准故事樹的 30 個 CCAO-F 與 25 個 CCDV-F Objective 導讀同步到發布 catalog；網站在展開 Objective 後、概念群之前顯示導讀。同步後 compiler、網站驗證、JavaScript 檢查、init 與 diff 檢查通過。"
+      ],
+      "notes": "教材依公開考綱與文件重建，不是 Partner Academy 私有 lesson 翻譯，也不以 objective coverage 宣稱 exam readiness。"
+    },
+    {
       "id": "ccar-f-p-rebuild-from-story-trees",
       "priority": 1,
       "area": "curriculum-architecture",
@@ -37,7 +63,9 @@
         "2026-08-09：舊教材已移除；三位 gpt-5.6-luna 只以故事樹與 ref/docs-ori 起草 CCAR-F，主審退回 Domain 2 重複題與 Domain 4 泛用答案後，生成 187 個正式知識點、5 個 domain、30 個 objectives、品質 audit 與初學者走讀。",
         "2026-08-09：python3 scripts/build_curriculum.py 與 --check 在新單一 CCAR-F manifest 下通過（1 published domain、187 knowledge points）；完整網站驗證待 CCAR-P、Basic 與 Glossary 重建後恢復。",
         "2026-08-09：以同一基準重建 CCAR-P：7 個 domain、37 個 objectives、218 個不重複知識點；新增逐點 audit 與初學者走讀紀錄。CCAR-F（187）與 CCAR-P（218）合計 405 點。",
-        "2026-08-09：新增最小術語表，並讓 validate_site.py 依 curriculum.yml 的 published domains 動態驗證。python3 scripts/build_curriculum.py、--check、validate_site.py、node --check assets/app.js、./init.sh、package_site.py、validate_site.py --dist dist 與 git diff --check 全數通過。"
+        "2026-08-09：新增最小術語表，並讓 validate_site.py 依 curriculum.yml 的 published domains 動態驗證。python3 scripts/build_curriculum.py、--check、validate_site.py、node --check assets/app.js、./init.sh、package_site.py、validate_site.py --dist dist 與 git diff --check 全數通過。",
+        "2026-08-09：將已核准故事樹的 30 個 CCAR-F 與 37 個 CCAR-P Objective 導讀同步到發布 catalog；網站在展開 Objective 後、概念群之前顯示導讀。compiler、網站驗證、JavaScript 檢查與 diff 檢查通過。",
+        "2026-08-09：依走讀回饋重寫 CCAR-F 多代理拓撲點，首次術語加入中文／英文對照，並以一張不取代文字的小型 Mermaid 比較資料流；AUTHORING 規格同步限定 Mermaid 的適用條件。"
       ],
       "notes": "2026-08-09：使用者核准以故事樹＋ref/docs-ori 為唯一撰寫基準，並移除舊 docs/zh-Hant 教材。CCAR-F 與 CCAR-P 已完成重建並恢復網站驗證；Claude Basic 與其後續證照 domain 依使用者優先級另行規劃。"
     },
@@ -56,14 +84,15 @@
         "2026-08-08：以 `knowledgeDomainCurriculumV1` 保存四段式字體大小（90%、100%、112%、125%），並從舊 Claude key 自動讀取既有進度。",
         "2026-08-08：本機預覽確認四個 A 的實際字級為 11、13、15、17px，並可直接選取；問題連結改為答案右上角的複製圖示。compiler、網站驗證、發布包與 JavaScript 檢查通過。",
         "2026-08-08：依既有公開網站的視覺語言恢復暖白、青綠與細邊框風格，重設為緊湊上方工具列；Playwright 確認桌面及 390px 行動版無水平溢位。",
-        "2026-08-08：程式碼區塊恢復既有閱讀頁的深色面板、語言標籤與複製按鈕；本機瀏覽器確認內層 code 為透明底與高對比文字。"
+        "2026-08-08：程式碼區塊恢復既有閱讀頁的深色面板、語言標籤與複製按鈕；本機瀏覽器確認內層 code 為透明底與高對比文字。",
+        "2026-08-09：首頁卡片以短代碼作 kicker，並顯示完整英文名稱與課程本身的摘要；移除首頁的 domain／術語／進度介紹與每張卡片的教材狀態免責文字。知識樹的 domain 與 objective 序號改由 app.js 依位置動態產生（1、1.1），不依賴 YAML 的顯示序號。node --check、curriculum compiler、validate_site.py 與 init.sh 通過。"
       ]
     },
     {
       "id": "curriculum-quality-remediation",
       "priority": 1,
       "status": "passing",
-      "description": "逐一重編並獨立複核已發布的 544 個知識點，消除殘段、跨 objective 重複、扁平樹與技術版本漂移；僅採公開官方文件。",
+      "description": "逐一重編並獨立複核已發布的知識點，消除殘段、跨 objective 重複、扁平樹與技術版本漂移；僅採公開官方文件。",
       "acceptance": [
         "每個已出版知識點都有可獨立回答的問題與具定義、條件或風險／例子的回答",
         "同一題目或回答不跨 objective 重複，且 YAML 樹能表達主題脈絡",
@@ -75,7 +104,8 @@
         "2026-08-08：build_curriculum.py 新增逐點 audit、100 字正文下限、遺留導航題、題目／回答完全重複與格式錯誤的阻擋檢查。",
         "2026-08-08：python3 scripts/build_curriculum.py、--check、python3 scripts/validate_site.py、node --check assets/app.js、package_site.py、validate_site.py --dist dist、git diff --check 與 ./init.sh 通過。",
         "2026-08-08：第二輪由三個獨立代理逐題語意複核，移除 Basic 179 個與 CCAR-P 64 個共用補字段，並將殘留泛化題改成可獨立回想的問題；上層抽讀後再完成 MCP 安全責任與一般英文術語補修。",
-        "2026-08-08：全量程式驗收 544 點的 audit 精確對映、H1／YAML 一致、至少 100 字正文、無完全重複題／答案與已知模板殘留；編譯、靜態驗證、發布包、JavaScript 檢查、diff 與 init 全數通過。"
+        "2026-08-08：全量程式驗收 544 點的 audit 精確對映、H1／YAML 一致、至少 100 字正文、無完全重複題／答案與已知模板殘留；編譯、靜態驗證、發布包、JavaScript 檢查、diff 與 init 全數通過。",
+        "2026-08-09：CCAO-F 178 點與 CCDV-F 261 點完成全量重寫後的逐檔語意複核。`*-content-review.yml` 保存每點的結果、理由與內容 SHA-256；compiler 強制驗證審核路徑、通過狀態及雜湊，並以全量掃描確認兩個 domain 無重複段落或句群。"
       ]
     },
     {

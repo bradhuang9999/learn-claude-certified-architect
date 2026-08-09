@@ -1,6 +1,10 @@
 schema_version: 1
 default_locale: zh-Hant
 domains:
+  - id: ccao-f
+    path: ccao-f/domain.yml
+  - id: ccdv-f
+    path: ccdv-f/domain.yml
   - id: ccar-f
     path: ccar-f/domain.yml
   - id: ccar-p

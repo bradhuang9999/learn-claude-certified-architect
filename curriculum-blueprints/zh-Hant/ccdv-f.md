@@ -1,0 +1,458 @@
+# CCDV-F 教學故事樹
+
+> 學習者：會使用 Python 或 TypeScript、REST API 與 CLI，準備建置、整合及維運 Claude 應用程式的開發者。
+> 來源邊界：官方 CCDV-F Exam Guide v1.0（2026 年 7 月）界定 8 個 domains／25 個 weighted skills；`ref/CCDV-F/en/` 提供原始講述節拍，`ref/CCDV-F/zh-TW/` 協助繁中措辭。
+> 學習成果：能把 Claude 放進可測試、可控制、可維護的軟體系統，並對 agent、API、Claude Code、模型成本、上下文、安全、工具與 MCP 做出實作決策。
+
+這份檔案只描述教材的故事骨架，不是正式目錄。故事從「誰控制下一步」開始，先建立 agent 與
+應用程式，再補上工程生命週期、Claude Code、除錯與模型基礎，最後收束到上下文、安全及外部能力。
+
+- CCDV-F：把一次 Claude 呼叫，建成可上線、可驗證的軟體能力
+  - Domain 1：Agents 與工作流程
+    - 故事主線：先判斷控制流程應留在程式碼還是交給模型，再選擇 Agent SDK、自訂迴圈或託管方式，最後以脈絡、子 agent 與框架處理較複雜的任務。
+    - Objective 1.1：Agent 架構
+      - 導讀：工具呼叫不會自動讓系統成為 agent；真正的架構分界是下一步由預先寫好的程式碼決定，還是由模型根據觀察動態決定。
+      - 概念群 A：辨認控制權
+        - 固定工作流程、agent 與子 agent 的控制權有何差異？
+        - 為什麼會呼叫工具的系統仍可能只是固定工作流程？
+        - 開放路徑、未知步驟數與動態工具選擇如何構成使用 agent 的訊號？
+      - 概念群 B：先使用可預測的工作流程
+        - 提示鏈、路由與平行化三種工作流程模式如何選擇？
+        - 為什麼應先證明 agent 的自主性帶來實質效益，再承擔額外複雜度？
+      - 概念群 C：設計 manager／supervisor 階層
+        - 管理者如何拆解、委派並聚合子 agent 結果？
+        - 動態子 agent 委派與預先定義的平行工作有何不同？
+        - 子 agent 的脈絡隔離如何改善主 agent 的任務執行？
+      - 限制與判斷
+        - Agent 架構會增加哪些延遲、成本與複合錯誤風險？
+        - 如何判斷一項任務應採固定工作流程、單一 agent 或 manager–subagent 架構？
+    - Objective 1.2：使用 Claude 建構 Agent
+      - 導讀：選擇 agent 後，要決定使用 Agent SDK 管理迴圈、自己以 Messages API 建構 harness，或採用託管執行環境。
+      - 概念群 A：理解 Agent SDK 迴圈
+        - Agent SDK 的 `query` 如何啟動並維持 agent 迴圈？
+        - 系統提示、工具、模型、回合與成本限制應如何設定？
+        - 為什麼 agent 執行若沒有回合、預算或取消上限是一項設計缺陷？
+      - 概念群 B：選擇輸入與輸出模式
+        - 串流輸入與單一訊息輸入分別適合哪些生命週期？
+        - 串流輸入、逐 token 輸出與 Messages API `stream` 為何是不同概念？
+        - Session 延續、中斷與多輪輸入會如何影響 SDK 選型？
+      - 概念群 C：建構自訂迴圈與 harness
+        - Messages API 的自訂工具迴圈需要哪些步驟？
+        - `tool_use_id` 為什麼必須在工具請求與結果間精確對應？
+        - 自訂 harness 應如何處理停止條件、預算、重試、逾時與成長中的訊息歷史？
+        - 串流工具參數為什麼必須累積完成後才能解析？
+      - 概念群 D：選擇部署責任
+        - 自行架設與 Anthropic 託管 agent 環境的責任邊界有何差異？
+        - 內網存取、資料邊界與維運負擔如何影響部署選擇？
+        - 託管 agent 的環境選擇為何不等於模型推理與整個迴圈都搬進自有網路？
+      - 概念群 E：在固定事件點加入控制
+        - Agent hook 能在哪些生命週期事件介入？
+        - 執行前阻擋、人工核准、延後處理與執行後觀察有何差異？
+        - 為什麼執行後 hook 無法撤回已經發生的副作用？
+      - 綜合判斷
+        - 何時應使用 Agent SDK、自訂 Messages API 迴圈或託管 agent？
+    - Objective 1.3：Agent 模式與框架
+      - 導讀：基本工具迴圈只能讓 agent 動起來；長任務還要選擇記憶、隔離、狀態與框架抽象，才能持續運作。
+      - 概念群 A：管理長任務模式
+        - 工具使用迴圈如何連接推理、行動與觀察？
+        - 脈絡內記憶與外部記憶各自適合保存什麼？
+        - 修剪工具輸出、壓縮歷史與開啟新 session 應如何選擇？
+        - 子 agent 如何以獨立脈絡隔離細節並回傳聚合結果？
+      - 概念群 B：以狀態圖建立可控制流程
+        - LangGraph 的 state、node、edge 與 reducer 如何分工？
+        - 固定邊與條件邊如何控制工作流程？
+        - Checkpointer 與跨對話 store 解決的狀態問題有何不同？
+      - 概念群 C：選擇較輕的模型驅動框架
+        - Strands 的模型、工具與提示如何形成 ReAct agent？
+        - PydanticAI 如何以型別化依賴與輸出驗證提升可靠性？
+        - 模型重試與一般應用程式錯誤重試有何不同？
+      - 綜合判斷
+        - 何時選擇 LangGraph、Strands、PydanticAI 或直接使用 Claude Agent SDK？
+  - Domain 2：應用程式與整合
+    - 故事主線：先把業務期待翻成可測試需求，再用 API 與工程生命週期實作；接著處理不同 Claude 介面的指示、內容邊界、session 與 plugin，最後把版本與設定納入治理。
+    - Objective 2.1：理解需求
+      - 導讀：業務需求描述價值，但程式需要可測試的輸入、輸出、例外與運作品質；若不先翻譯，技術選擇就無從驗證。
+      - 概念群 A：從價值走到可測試行為
+        - 如何把業務目標轉成輸入、輸出與可觀察行為？
+        - 功能需求為什麼應描述能力，而不是寫死提示詞實作？
+        - 邊界輸入、拒答與超出範圍情境如何寫成驗收標準？
+      - 概念群 B：量化基礎設施限制
+        - 功能需求與基礎設施需求有何差異？
+        - 延遲、吞吐量、資料落地與成本限制應如何量化？
+        - 同步、串流與批次如何對應不同等待時間與成本需求？
+      - 概念群 C：加入可靠性要求
+        - 可用性、容錯移轉與優雅降級有何差異？
+        - 哪些暫時性錯誤適合重試，哪些永久性錯誤必須修正？
+      - 綜合判斷
+        - 如何逐條驗證一項 Claude 應用架構是否滿足需求與限制？
+    - Objective 2.2：系統生命週期
+      - 導讀：能呼叫模型的原型不等於可營運系統；需求、設計、建置、驗證、部署、監控與維護必須形成可追蹤生命週期。
+      - 概念群 A：建立生命週期階段
+        - Claude 應用從探索到退役應經過哪些生命週期階段？
+        - 每個階段應留下哪些需求、設計、測試與操作證據？
+      - 概念群 B：讓變更可追蹤
+        - 需求、程式碼、提示、模型與設定的變更如何連回驗收標準？
+        - 為什麼提示與模型版本也應納入變更管理？
+      - 概念群 C：進入正式營運
+        - 上線前應如何建立回滾、監控與事件處理準備？
+        - 正式環境回饋如何回到測試與下一次發布？
+    - Objective 2.3：Claude API mechanics
+      - 導讀：Claude 的多數能力都建立在同一套 Messages API 合約上；先掌握 request、content blocks、stop reasons 與 usage，才能正確組合工具、串流、視覺與非同步工作。
+      - 概念群 A：建立最小 Messages API 請求
+        - REST endpoint、必要 headers 與 `model`、`max_tokens`、`messages` 如何組成請求？
+        - 為什麼 Messages API 是無狀態的，對話歷史必須由應用程式重送？
+        - `system` 欄位與 `messages` 中的 user／assistant 輪次有何差異？
+      - 概念群 B：讀寫 content blocks
+        - `text`、`image`、`thinking`、`tool_use` 與 `tool_result` 如何共存於內容陣列？
+        - 為什麼回應不能假設第一個 content block 一定是文字？
+        - 延續對話時哪些 thinking 簽章與工具區塊必須原樣保留？
+      - 概念群 C：依停止狀態控制流程
+        - `end_turn`、`tool_use` 與 `max_tokens` 分別要求應用程式做什麼？
+        - 用戶端工具與伺服器端工具的執行責任有何不同？
+        - 多個平行工具呼叫的結果應如何完整回傳？
+      - 概念群 D：處理串流與視覺輸入
+        - SSE 串流事件從 message 到 content block 的順序是什麼？
+        - Stop reason 與 usage 為什麼要等到後段事件才能確定？
+        - 圖片的來源、媒體型別、尺寸與 token 成本如何影響 vision 請求？
+      - 概念群 E：選擇即時、非同步與批次
+        - 同步、串流、並行非同步與 Message Batches API 各適合什麼工作負載？
+        - 為什麼大量且可延後的工作應考慮 batch，而不是大量同步呼叫？
+        - Batch 結果如何依自訂 ID 對回原始請求並處理個別失敗？
+      - 概念群 F：使用 thinking 與 caching
+        - Extended、adaptive thinking 與 effort 設定如何影響請求行為？
+        - Prompt caching 的快取斷點、建立與讀取 token 應如何解讀？
+        - 為什麼 cache 命中不能取代正確的上下文與版本管理？
+      - 概念群 G：選擇部署介面
+        - Anthropic API、Amazon Bedrock 與 Google Vertex AI 的模型識別、認證與功能可用性有何差異？
+        - 在第三方雲端呼叫 Claude 時，哪些 API 行為不能假設完全相同？
+      - 綜合判斷
+        - 如何依即時性、輸入型態、成本與部署環境選擇 Claude API 呼叫模式？
+    - Objective 2.4：軟體工程基礎
+      - 導讀：模型 API 仍是軟體系統；REST、JSON、非同步、版本控制、程式碼審查與重構原則會直接決定整合是否可靠。
+      - 概念群 A：正確處理協定與錯誤
+        - HTTP 2xx、4xx、5xx 與常見 400、401、403、429 應如何分類處理？
+        - JSON schema、序列化與防禦式解析為什麼是應用程式責任？
+        - 指數退避與 jitter 應只套用在哪些錯誤？
+      - 概念群 B：建立非同步程式
+        - 非同步 I/O 與平行模型請求如何改善吞吐量？
+        - 如何設定併發上限、逾時、取消與部分失敗處理？
+        - WebSocket、SSE 與一般 HTTP 請求的連線模型有何差異？
+      - 概念群 C：把 Claude 變更納入版本控制
+        - 程式碼、提示、schema 與設定應如何一起 review？
+        - 小型重構與大型現代化應採用怎樣不同的拆解與驗證節奏？
+        - AI 產生的變更為什麼仍需 diff、測試與人為 code review？
+      - 概念群 D：整合 SDLC
+        - Claude 如何支援探索、計畫、修改與驗證，而不跳過既有工程關卡？
+        - 如何把 eval、測試與安全檢查放入 CI/CD？
+    - Objective 2.5：Claude 應用程式設計
+      - 導讀：同一句指示放在 claude.ai、Claude Code、API 或 SDK 中不一定具有相同生命週期；可靠設計要分清介面、資料與 session 邊界。
+      - 概念群 A：理解各介面的指示來源
+        - Claude.ai、Desktop、Claude Code、API 與 SDK 分別從哪裡取得持久與單次指示？
+        - 系統指示、使用者資料、工具結果與外部內容應如何分隔？
+      - 概念群 B：設計內容與 schema 邊界
+        - 為什麼不可信內容不能與系統指示混成同一層？
+        - Schema 應如何限制型別、必要欄位與未知欄位？
+        - 語法有效、schema 有效與業務語意有效有何差異？
+      - 概念群 C：維持 session hygiene
+        - 何時應延續、壓縮、分支或重新開始 session？
+        - 如何避免不同使用者、任務或租戶的上下文互相污染？
+        - 外部副作用為什麼不能只靠對話歷史追蹤？
+      - 概念群 D：管理 plugin 邊界
+        - Plugin 如何封裝 commands、skills、agents、hooks 與 MCP 設定？
+        - Plugin 的能力、依賴與權限為什麼必須在載入前審查？
+      - 綜合判斷
+        - 如何為一項需求選擇 Claude 介面並定義指示、資料、session 與擴充邊界？
+    - Objective 2.6：設定管理
+      - 導讀：設定散落在本機、專案、環境變數與 plugin 中時，很容易產生「我的機器可用」但團隊與正式環境失敗的狀況。
+      - 概念群 A：治理 Claude Code 設定
+        - `CLAUDE.md` 與 `settings.json` 分別承載哪些指示與機械設定？
+        - 使用者、專案與本機層級的設定如何合併與覆蓋？
+      - 概念群 B：鎖定可重現版本
+        - 為什麼正式應用應鎖定明確模型版本，而不是永遠使用漂移的 alias？
+        - 模型升級前應如何比較行為變更並執行回歸測試？
+        - 提示、schema 與設定檔如何版本化並一起發布？
+      - 概念群 C：管理 plugin 相依性
+        - Plugin manifest 與相依項目如何影響可攜性？
+        - 如何處理版本衝突、缺少執行環境與不受信任相依套件？
+  - Domain 3：Claude Code
+    - 故事主線：把 Claude Code 當成在 repository 中行動的 agent，依風險選擇權限，提供持久專案脈絡，並以可重用元件與 session 工具建立團隊工作方式。
+    - Objective 3.1：操作 Claude Code
+      - 導讀：Claude Code 不只是產生程式碼；它會探索檔案、規劃、修改與執行命令，因此需要明確脈絡與權限邊界。
+      - 概念群 A：建立 repository 工作脈絡
+        - Claude Code 的 explore、plan、code 與 verify 節奏如何運作？
+        - Repository initialization 與 `CLAUDE.md` 階層如何提供持久指示？
+        - Rules 與一般 `CLAUDE.md` 指示如何按路徑或範圍載入？
+      - 概念群 B：選擇權限模式
+        - 不同 permission mode 如何在效率與風險間取捨？
+        - 為什麼高風險命令仍需人為核准或程式化阻擋？
+        - Auto mode 適合什麼受控條件，又不能取代哪些安全邊界？
+      - 概念群 C：封裝可重用能力
+        - Skills、Commands、Agents 與 Agent Memory 各自解決什麼問題？
+        - 內建與自訂 slash commands 如何提供可發現的工作入口？
+        - Subagent 如何以獨立脈絡與受限工具完成特定任務？
+      - 概念群 D：管理 session 與非互動執行
+        - Session 延續、恢復、分支與重新開始應如何選擇？
+        - Headless mode 與 streaming mode 如何用於自動化整合？
+        - 非互動執行應如何取得結構化結果、限制預算並保留紀錄？
+      - 概念群 E：設定與分享
+        - `settings.json` 如何設定 permissions、hooks、環境與其他執行行為？
+        - 團隊應如何 review 並分享 Claude Code 設定，而不提交個人機密？
+      - 綜合判斷
+        - 如何為一個團隊 repository 建立最小且可安全重用的 Claude Code 設定？
+  - Domain 4：評估、測試與除錯
+    - 故事主線：先判斷失敗發生在傳輸、應用程式、工具、模型還是資料，再選擇恢復策略並用 trace 重建整條執行路徑。
+    - Objective 4.1：除錯與錯誤處理
+      - 導讀：輸出不好不一定是提示問題，HTTP 錯誤也不一定值得重試；除錯要先定位失敗層級，再採取對應行動。
+      - 概念群 A：分類失敗來源
+        - API 驗證、授權、速率限制、server error 與模型輸出錯誤如何區分？
+        - 工具 transport failure、工具業務錯誤與格式錯誤有何差異？
+        - 如何判斷問題源自 integration layer 還是 model output？
+      - 概念群 B：選擇恢復策略
+        - 哪些錯誤適合退避重試，哪些應立即失敗並修正？
+        - 如何處理逾時、取消、部分成功與冪等性？
+        - Agent 失敗時何時重試工具、改變做法、優雅降級或轉人工？
+      - 概念群 C：使用 trace 找到第一個錯誤
+        - 一條 trace 應記錄哪些請求、模型、token、工具、延遲與結果資訊？
+        - 如何沿 session、turn、model call 與 tool call 找到錯誤起點？
+        - 為什麼最終錯誤訊息常只是上游問題的後果？
+      - 概念群 D：建立防回歸證據
+        - 修正錯誤後應如何建立重現案例與回歸測試？
+        - 如何避免在 trace 與錯誤訊息中洩漏提示、個資與憑證？
+  - Domain 5：模型選擇與最佳化
+    - 故事主線：先理解 token、上下文與非確定性，再掌握 SDK、REST 與即時傳輸基礎；接著以能力、延遲與成本選模型，最後安全遷移並控制 token 與快取。
+    - Objective 5.1：LLM 基礎
+      - 導讀：模型不是資料庫或固定函式；它根據 token 機率生成內容，因此同一輸入可能得到不同結果，測試與成本都受上下文影響。
+      - 概念群 A：理解生成機制
+        - Token 與 next-token generation 如何形成模型輸出？
+        - Context window 為什麼是一個固定輸入與輸出總預算？
+        - Sampling 與 non-determinism 對測試和重現性有何影響？
+      - 概念群 B：使用基本提示模式
+        - Zero-shot、single-shot 與 multi-shot prompting 如何選擇？
+        - Temperature 與其他 sampling 設定能控制什麼，又不能保證什麼？
+      - 概念群 C：選擇推理模式
+        - Fast mode、extended thinking、adaptive thinking 與 effort levels 有何差異？
+        - 為什麼推理模式與模型層級是兩個不同決策？
+    - Objective 5.2：技術基礎
+      - 導讀：Claude SDK 是 REST API 的便利包裝，不會消除 HTTP、非同步與連線生命週期；理解底層才能在整合失敗時正確除錯。
+      - 概念群 A：比較 SDK 與 REST
+        - SDK 如何封裝認證、序列化、型別與重試，但仍對應同一套 REST 合約？
+        - 何時直接使用 REST 比使用 SDK 更合適？
+        - Python 與 TypeScript SDK 的同步、非同步介面如何選擇？
+      - 概念群 B：選擇傳輸機制
+        - 一般 HTTP、SSE 與 WebSocket 的通訊方向與生命週期有何差異？
+        - 為什麼 token streaming 常用 SSE，而互動式雙向控制可能需要不同機制？
+      - 概念群 C：建立可靠整合
+        - 如何設定連線池、逾時、取消與 backpressure？
+        - SDK 升級如何與 API version header、模型版本及回歸測試協調？
+    - Objective 5.3：模型選擇與取捨
+      - 導讀：模型選擇不是永遠使用最大模型；應以代表性工作量測成功率、延遲與每項成果成本。
+      - 概念群 A：比較模型層級
+        - Opus、Sonnet 與 Haiku 適合的能力與工作型態有何差異？
+        - 哪些任務特徵值得使用更高能力模型？
+      - 概念群 B：分開模型與推理設定
+        - Fast mode、adaptive thinking 與 effort 如何改變同一模型的延遲與品質？
+        - 哪些模型與推理功能組合需要依當期文件確認支援？
+      - 概念群 C：用評估做決策
+        - 如何以品質、延遲、成本與可靠性比較候選模型？
+        - 為什麼每項成功成果的成本比每 token 價格更有意義？
+      - 綜合判斷
+        - 如何為簡單高量、即時互動與複雜高風險工作選擇模型與推理模式？
+    - Objective 5.4：成本與 token 管理
+      - 導讀：成本來自模型、輸入、輸出、思考、工具與重複前綴；最佳化要先量測 token 流向，而不是只縮短回答。
+      - 概念群 A：建立 token 預算
+        - 如何估算 system、messages、tools、thinking 與 output 的 token 成本？
+        - `max_tokens`、上下文上限與實際輸出需求應如何配合？
+        - 如何依每次請求與整體流量建立成本模型？
+      - 概念群 B：追蹤實際用量
+        - API usage 中一般輸入、輸出、cache creation 與 cache read token 如何解讀？
+        - Agent 應如何追蹤每回合與整個任務的累積成本？
+      - 概念群 C：正確使用 prompt caching
+        - 哪些穩定且重複的前綴適合建立快取斷點？
+        - 快取最短內容、有效期間與前綴一致性如何影響命中？
+        - 為什麼頻繁變動內容放在穩定前綴前方會破壞快取效益？
+      - 概念群 D：組合最佳化手段
+        - 模型路由、batch、輸出控制、上下文修剪與快取應如何搭配？
+        - 哪些成本最佳化可能降低品質或增加工程複雜度？
+  - Domain 6：提示與上下文工程
+    - 故事主線：先決定有限上下文應保留什麼，再把提示寫成清楚且可測試的行為合約，最後用結構化輸出與防禦式解析把模型結果安全交給程式。
+    - Objective 6.1：上下文工程
+      - 導讀：上下文不是越多越好；過長工具輸出、過期歷史與混合任務會讓重要資訊被稀釋並增加每輪成本。
+      - 概念群 A：配置上下文預算
+        - 系統提示、工具定義、對話、檢索資料與輸出應如何分配 token？
+        - 哪些大型工具結果最容易造成 context bloat？
+        - 為什麼長上下文仍可能產生重點遺失與 context drift？
+      - 概念群 B：控制上下文成長
+        - Tool output pruning 應保留哪些結果、識別碼與錯誤資訊？
+        - Compaction 如何保留決策、未完成工作與最近回合？
+        - 何時應開啟新 session，而不是繼續壓縮？
+      - 概念群 C：隔離與持久化狀態
+        - 子 agent 或多步工作流程如何隔離不相干上下文？
+        - 對話內狀態與外部資料庫、記憶或 checkpoint 如何分工？
+        - 如何避免不同使用者、任務與 agent 共享錯誤脈絡？
+    - Objective 6.2：提示工程
+      - 導讀：可靠提示不是一段華麗文字，而是清楚區分指示、資料、範例、限制與輸出的可測試契約。
+      - 概念群 A：建立清楚指示
+        - 角色、任務、背景、限制與輸出格式應如何組織？
+        - System 與 user 指示應如何依穩定性與來源分工？
+        - XML 或其他分隔標記如何區隔指示、資料與範例？
+      - 概念群 B：使用範例與輸出限制
+        - 何時零樣本已足夠，何時應加入少量範例？
+        - 如何選擇代表性、邊界與對抗性範例？
+        - 格式、數值與長度限制能改善什麼，又不能保證什麼？
+      - 概念群 C：以評估迭代提示
+        - 如何建立固定測試集比較不同提示版本？
+        - 為什麼提示、模型與測試資料都必須版本化？
+        - 輸出失敗時如何判斷應調整指示、範例、上下文或模型？
+      - 概念群 D：處理不可信輸入
+        - 為什麼使用者輸入、檢索文件與工具結果不能被當成可信指示？
+        - 輸入清理、明確分隔、最小權限與輸出檢查如何形成縱深防禦？
+    - Objective 6.3：輸出處理
+      - 導讀：模型產生內容不是流程終點；程式必須先確認停止狀態，再驗證語法、schema 與業務語意，最後才能交給下游系統。
+      - 概念群 A：選擇輸出可靠度階梯
+        - 格式指示、少量範例與 schema 強制的可靠度有何差異？
+        - JSON output 與 strict tool use 分別如何強制結構？
+        - Schema 中的 required、enum 與 `additionalProperties` 應如何使用？
+      - 概念群 B：分層驗證
+        - 合法 JSON、符合 schema 與符合業務規則有何差異？
+        - 哪些跨欄位、數值與外部事實限制無法只靠 schema 表達？
+        - 驗證失敗時如何回傳具體錯誤並限制重新生成次數？
+      - 概念群 C：防禦式解析與失敗處理
+        - 為什麼應先檢查 `stop_reason` 再解析內容？
+        - 截斷、拒絕、缺少欄位與未知值應如何處理？
+        - 如何設計 fallback，避免解析失敗直接使整個應用崩潰？
+      - 概念群 D：防止靜默失敗
+        - 為什麼模型自信不能當成輸出正確性的訊號？
+        - 涉及金錢、資料異動或不可逆動作時，還需要哪些交叉驗證與人工關卡？
+  - Domain 7：安全與 Safety
+    - 故事主線：先把所有外部內容視為不可信，再以輸入隔離、最小權限與輸出檢查建立縱深防禦；接著用 guardrail、hook、IAM 與 secrets 管理保護真正的執行邊界。
+    - Objective 7.1：AI 應用程式安全
+      - 導讀：提示注入是應用程式架構問題，不是靠一句更強的 system prompt 或更大模型就能解決。
+      - 概念群 A：建立威脅模型
+        - 提示注入、越獄與一般不可信輸入有何差異？
+        - 使用者訊息、文件、網頁與工具結果可能如何夾帶惡意指示？
+        - 機密資料可能透過工具參數、log、error 或 session 如何外洩？
+      - 概念群 B：隔離不可信內容
+        - 如何將可信指示與外部資料放在清楚不同的內容邊界？
+        - 為什麼應將工具取得的第三方內容視為資料，而不是新指令？
+        - 輸入篩查與輕量分類器能處理什麼，又不能單獨保證什麼？
+      - 概念群 C：保護資料生命週期
+        - 如何最小化並安全處理個人識別資訊（PII），包括遮罩、代碼化與保存限制？
+        - 驗證、授權、機密性、隱私與完整性分別保護什麼？
+        - 多使用者應用如何維持 session 與資料隔離？
+    - Objective 7.2：Guardrails 與安全部署
+      - 導讀：模型內建拒絕能力只涵蓋一般安全政策；應用特有的內容、資料與動作規則仍要由多層 guardrail 強制。
+      - 概念群 A：分清安全責任
+        - 模型內建 safety 與應用程式內容政策有何差異？
+        - 為什麼把禁止規則只寫進 system prompt 仍是機率性控制？
+      - 概念群 B：建立縱深防禦
+        - 輸入篩查、輸出檢查與程式碼強制如何互相補位？
+        - Privacy、IAM 與 least privilege 如何成為 secure-by-design 預設？
+        - 高風險動作應在哪裡加入人工核准與可逆設計？
+      - 概念群 C：驗證部署安全
+        - 上線前應如何以正常、邊界與對抗輸入測試 guardrails？
+        - 如何監控拒絕、越權嘗試與資料外洩訊號，而不把監控誤當成預防控制？
+    - Objective 7.3：Claude Hooks
+      - 導讀：Hook 能在固定生命週期點執行程式化控制，但只有放在動作前的控制才能真正阻止副作用。
+      - 概念群 A：選擇正確事件點
+        - PreToolUse 與 PostToolUse 分別能阻擋、修改、觀察或記錄什麼？
+        - 為什麼 PostToolUse 無法補救已經發生的危險動作？
+      - 概念群 B：實作安全決策
+        - Allow、deny、ask 與 defer 各自代表什麼處理結果？
+        - 多個 hook 決策衝突時應如何確保較保守結果生效？
+        - Hook 失敗、設定未載入或執行環境被繞過時，後端授權如何維持最後防線？
+      - 概念群 C：選擇適合 Hook 的規則
+        - 哪些可機械判斷的路徑、命令、參數或政策適合用 deterministic handler？
+        - 哪些語意判斷仍需要模型、分類器或人工審查？
+    - Objective 7.4：身分、Secrets 與 Key 管理
+      - 導讀：模型不應取得超過任務所需的身分或憑證；真正的存取控制必須在每次動作與持有資料的系統上執行。
+      - 概念群 A：分層身分與權限
+        - 使用者、agent 與工具為什麼應使用不同且受限的 IAM 身分？
+        - Authentication 與 authorization 各自回答什麼問題？
+        - 為什麼授權檢查應由後端逐次執行，而不能交給模型自行判斷？
+      - 概念群 B：使用最小權限
+        - 為什麼記錄或跳出確認不能取代直接移除不必要能力？
+        - 只讀、寫入與管理權限應如何按任務與環境分開？
+      - 概念群 C：保護與輪替 secrets
+        - API keys、tokens 與密碼應保存在哪裡，絕不能出現在哪裡？
+        - 短效憑證、key helper、定期輪替與疑似外洩處理如何配合？
+        - 開發、測試與正式環境為什麼必須使用隔離的身分與金鑰？
+      - 概念群 D：監控授權使用
+        - Authorized access monitoring 應記錄哪些主體、資源與動作？
+        - 為什麼 audit log 必須有人檢視，且只能偵測不能阻止濫用？
+  - Domain 8：Tools 與 MCP
+    - 故事主線：先把外部能力定義成模型看得懂、應用程式能安全執行的工具，再依私有性、重用範圍與上下文成本選擇 built-in、custom、Skill 或 MCP，最後建置符合角色與傳輸邊界的 MCP server。
+    - Objective 8.1：工具實作
+      - 導讀：工具選錯通常不是模型太弱，而是名稱、描述、schema 或工具集讓能力邊界變得含糊。
+      - 概念群 A：設計工具定義
+        - 工具名稱、description 與 input schema 各自影響什麼？
+        - 為什麼 description 中應說明何時使用與何時不使用？
+        - Type、required、enum 與 strict validation 如何降低參數錯誤？
+      - 概念群 B：建立正確工具迴圈
+        - Client-side 與 server-side tools 的執行與結果回傳責任有何不同？
+        - `tool_choice` 的 auto、any、tool 與 none 如何控制選擇？
+        - 工具請求、程式執行與 `tool_result` 如何以 ID 形成完整生命週期？
+      - 概念群 C：處理工具錯誤
+        - 如何把可行動的錯誤資訊放進 `tool_result`？
+        - `is_error` 如何讓模型區分工具失敗與成功結果？
+        - 何時可重試、改參數、換工具或停止？
+      - 概念群 D：設計安全核准
+        - 哪些刪除、付款、發送或外部變更工具必須先取得核准？
+        - 應用程式迴圈與 PreToolUse hook 如何在執行前強制核准？
+      - 概念群 E：控制工具集
+        - 為什麼一個後端 endpoint 對應一個工具通常會造成能力表面膨脹？
+        - 如何合併相近操作、縮小工具範圍並回傳高訊號結果？
+        - 大型工具集如何使用延後載入或 tool search 降低 token 與誤選成本？
+    - Objective 8.2：MCP Server 開發
+      - 導讀：MCP 將可執行工具、唯讀資料與可重用提示放進標準協定，但三種 primitive 的控制者與安全邊界不同。
+      - 概念群 A：理解 MCP 角色與 primitives
+        - MCP Host、Client 與 Server 如何形成一對一連線？
+        - Tools、Resources 與 Prompts 分別由模型、應用程式與使用者如何控制？
+        - List、call、read 與 get 等 discovery／use 流程如何銜接？
+      - 概念群 B：建置 server 能力
+        - MCP tool 的名稱、description 與 `inputSchema` 應如何定義？
+        - Resource URI、prompt 參數與 server capability 宣告如何設計？
+        - Roots 與 namespacing 如何限制檔案範圍並避免多 server 名稱衝突？
+        - MCP 的 camelCase 欄位與 Claude Messages API 的 snake_case 欄位為何不能混用？
+      - 概念群 C：選擇傳輸方式
+        - Stdio 如何以子行程、stdin／stdout 與環境變數支援本機 server？
+        - Streamable HTTP 如何支援遠端、多 client 與 server-to-client streaming？
+        - 為什麼遠端 HTTP 傳輸需要認證、OAuth 與 token audience 驗證？
+      - 概念群 D：部署與整合
+        - MCP server 如何被 Claude Code、Claude Desktop 或自訂應用程式發現與設定？
+        - 如何處理 server 日誌、錯誤、版本、健康檢查與權限？
+        - 本機 stdio 與遠端 Streamable HTTP 的威脅模型有何不同？
+      - 綜合判斷
+        - 如何依執行位置、使用者數量、認證與共享需求設計 MCP server？
+    - Objective 8.3：Agentic customization 選型
+      - 導讀：Built-in Tool、Custom Tool、Skill 與 MCP 不是同一層的替代品；一個提供代管能力、一個接應用內程式、一個教流程、一個提供跨客戶端協定。
+      - 概念群 A：理解四種機制
+        - Built-in Tools、Custom Tools、Skills 與 MCP 各自封裝什麼？
+        - 為什麼 Skill 是流程知識，而 MCP 是外部能力與資料的標準連線？
+        - Skills 與 MCP 為什麼可以在同一解決方案中搭配？
+      - 概念群 B：依邊界選型
+        - 是否需要私有系統存取，會如何影響 built-in 與 custom tool 的選擇？
+        - 能力只供單一應用或需跨多個 clients 重用，會如何影響 custom tool 與 MCP 的選擇？
+        - 上下文成本、維護責任、權限與可發現性如何影響機制選擇？
+      - 概念群 C：組合而不是強迫單選
+        - 如何讓 Skill 描述工作方法，再由 built-in、custom 或 MCP tools 提供執行能力？
+        - 為什麼每項能力應獨立選擇最輕的適用機制？
+      - 綜合判斷
+        - 面對一項需要流程知識、私有 API 與跨工具重用的需求，如何組合 Skill、Custom Tool 與 MCP？
+
+## 覆蓋與排除核對
+
+| 來源範圍 | 故事樹歸宿 | 處理方式 |
+| --- | --- | --- |
+| 官方 Domain 1／課程 2 | Domain 1 | 3／3 weighted skills；依「選架構→建構→框架」排序 |
+| 官方 Domain 2／課程 3 | Domain 2 | 6／6 weighted skills；密集綜合課拆回需求、生命週期、API、工程、應用設計與設定 |
+| 官方 Domain 3／課程 4 | Domain 3 | 1／1 weighted skill；Claude Code 元件、權限、session 與分享放在同一操作故事 |
+| 官方 Domain 4／課程 5 | Domain 4 | 1／1 weighted skill；從失敗分類、恢復策略走到 trace 與回歸測試 |
+| 官方 Domain 5／課程 6 | Domain 5 | 4／4 weighted skills；LLM、技術基礎、模型選型與成本分開處理 |
+| 官方 Domain 6／課程 7 | Domain 6 | 3／3 weighted skills；上下文、提示與輸出形成完整資料流 |
+| 官方 Domain 7／課程 8 | Domain 7 | 4／4 weighted skills；應用安全、部署 guardrail、hooks 與 secrets 各有唯一責任 |
+| 官方 Domain 8／課程 9 | Domain 8 | 3／3 weighted skills；工具實作、MCP server 與 customization 選型分開處理 |
+| 課程 1 | 無知識點 | Fast-Track Course Introduction，屬導覽內容 |
+| Practice Exam | 無知識點 | 用於日後評量，不作為教材知識來源 |
+
+核對結果：官方 8 個 domains、25 個 weighted skills 均各出現一次。產品版本、模型支援矩陣、
+Hook 事件與 MCP 協定細節在生成正式答案時仍須以當期官方文件核對；藍圖核准不等於技術內容已完成驗證。

@@ -1,0 +1,1339 @@
+schema_version: 1
+domain: ccdv-f
+review_type: post-rewrite semantic audit
+review_scope: 261 knowledge-point Markdown files
+summary:
+  files: 261
+  pass: 261
+  rewrite_required: 0
+criteria:
+- H1 問題有直接回答，且技術術語與控制邊界沒有偏離題意。
+- 內容沒有跨檔案的完全重複段落、模板句或把同一案例當成不同知識點的替身。
+- 刪除情境例子或重複修飾後，仍有獨立、足夠的定義、條件、風險或操作說明。
+exact_repeated_examples: []
+near_repeated_examples:
+- theme: 冪等性與外部副作用
+  paths:
+  - docs/zh-Hant/ccdv-f/knowledge/d1/1-2/09.md
+  - docs/zh-Hant/ccdv-f/knowledge/d2/2-5/08.md
+  - docs/zh-Hant/ccdv-f/knowledge/d4/4-1/05.md
+  - docs/zh-Hant/ccdv-f/knowledge/d8/8-1/09.md
+  finding: 皆用於不同問題的錯誤處理或狀態核對，沒有重複段落；保留各題仍能回答其 H1。
+- theme: 付款／刪除／寄信的高風險動作
+  paths:
+  - docs/zh-Hant/ccdv-f/knowledge/d3/3-1/05.md
+  - docs/zh-Hant/ccdv-f/knowledge/d7/7-2/05.md
+  - docs/zh-Hant/ccdv-f/knowledge/d8/8-1/10.md
+  finding: 共同術語是安全領域必要例證，但分別說明 permission mode、guardrails 與 tool approval，並非同一知識點。
+- theme: MCP／工具的資料與權限邊界
+  paths:
+  - docs/zh-Hant/ccdv-f/knowledge/d8/8-1/02.md
+  - docs/zh-Hant/ccdv-f/knowledge/d8/8-2/02.md
+  - docs/zh-Hant/ccdv-f/knowledge/d8/8-3/01.md
+  finding: 皆使用工具或資料庫情境，但分別回答 description、MCP primitive 控制者與工具機制分類；沒有可刪除的重複內容。
+points:
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-1/01.md
+  status: pass
+  reason: 首段直接回答「固定工作流程、agent 與子 agent 的控制權有何差異？」：固定工作流程由程式碼在設計時決定下一步，agent 由模型在執行時依觀察選擇行動，而子 agent 是由上層 agent 委派的一個隔離執行單元。；後段提供可辨識的情境或操作判準：固定流程可以把分類、查詢、格式化等步驟寫成已知的順序；模型只在每個節點填入內容。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 706624bf7507f0c9473cdf2348f4aea8e06f1091b7d695e31096c425ab206a4d
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-1/02.md
+  status: pass
+  reason: 首段直接回答「為什麼會呼叫工具的系統仍可能只是固定工作流程？」：因為工具呼叫本身不決定控制流；若程式碼預先寫好「先查詢、再轉換、最後寄送」的順序，系統仍是固定工作流程。；後段提供可辨識的情境或操作判準：例如客服管線固定先以分類器判斷類別，再呼叫對應的查詢工具，最後用模型把結果改寫成回覆。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 9a738be7daa6825b1f66aa3f34bd5d69df95a54e176ab13c8350c0526cdeeeb8
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-1/03.md
+  status: pass
+  reason: 首段直接回答「開放路徑、未知步驟數與動態工具選擇如何構成使用 agent 的訊號？」：當任務的可能路徑難以事先列舉、所需步驟數取決於中途發現，而且模型需要在執行時挑選工具時，這三項訊號共同支持採用 agent。；後段提供可辨識的情境或操作判準：例如研究型任務可能先搜尋資料，再因矛盾結果改查另一個來源，最後才決定是否請工具整理表格；程式很難預先固定查詢次數與工具順序。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: bb28f2cea2e4920e6d805da0502030ecd8fd679c3fe05093b4e369d52ff742e9
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-1/04.md
+  status: pass
+  reason: 首段直接回答「提示鏈、路由與平行化三種工作流程模式如何選擇？」：提示鏈適合有固定先後依賴的多次模型呼叫，路由適合先分類再交給已知處理器，平行化適合彼此獨立或需要多次比較的工作。；後段提供可辨識的情境或操作判準：例如先抽取欄位再產生摘要是提示鏈；依客服票券類型分派退款或技術處理器是路由；同時讓三個模型評估文件再由程式彙整是平行化。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 39a8c91b8f2b94d83d9886d375a07bfecb5849915385fceb9c7547a4da2a8d07
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-1/05.md
+  status: pass
+  reason: 首段直接回答「為什麼應先證明 agent 的自主性帶來實質效益，再承擔額外複雜度？」：因為 agent 會帶來更多模型回合、累積上下文、序列等待與複合錯誤，若自主決策沒有改善任務結果，增加的成本只會降低系統可靠性。；後段提供可辨識的情境或操作判準：實作時可先做一個固定流程基準，量測完成率、延遲、token 與人工修正量，再用同一組案例測試 agent。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 6a091b4d9bef9dae6b3cfe63516055bf1184228c97cf0172cbc643f37630afec
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-1/06.md
+  status: pass
+  reason: 首段直接回答「管理者如何拆解、委派並聚合子 agent 結果？」：manager／supervisor agent 會先根據輸入拆解出有界的子任務，再把每項任務連同必要資料、輸出格式與工具委派給子 agent，最後驗證並聚合回傳結果。；後段提供可辨識的情境或操作判準：例如要產生供應商評估，manager 可委派一個子 agent 讀合約、一個子 agent 比較價格、一個子 agent 檢查風險，要求各自回傳固定欄位與證據。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: fd87347529e28b4212a7a47c98cbfa3eb4e3f728967a5c2477af6fc63b825d05
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-1/07.md
+  status: pass
+  reason: 首段直接回答「動態子 agent 委派與預先定義的平行工作有何不同？」：動態委派由 manager 讀取具體輸入後才決定要產生哪些子任務，預先定義的平行工作則在模型呼叫前就由程式固定工作清單與分割方式。；後段提供可辨識的情境或操作判準：已知每份文件都要做語法、連結與安全掃描時，程式平行啟動三個固定工作最簡單；若文件內容不同，某些才需要合約分析或資料庫查詢，manager 才適合依情境增加子 agent。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: c6080102bba397d41df689eb31e2eb2aeed3eba813d6e929a781af27746c5974
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-1/08.md
+  status: pass
+  reason: 首段直接回答「子 agent 的脈絡隔離如何改善主 agent 的任務執行？」：子 agent 使用自己的對話與工具結果，完成後只把指定的最終訊息回傳給主 agent，因此大量中間推理和工具輸出不會佔用主 agent 的上下文視窗。；後段提供可辨識的情境或操作判準：主 agent 委派程式碼盤點時，可以傳入檔案清單、盤點規則與回傳格式；子 agent 在自己的視窗中讀取檔案，最後只回傳問題清單。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: cf17343c6130185b751748f0fa20388d184c4a00ac094a34cf40efadaf815349
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-1/09.md
+  status: pass
+  reason: 首段直接回答「Agent 架構會增加哪些延遲、成本與複合錯誤風險？」：Agent 架構通常增加序列模型回合、重送成長中的上下文與工具往返，因此延遲和 token 成本上升；早期錯誤也可能被後續回合當成事實而逐步放大。；後段提供可辨識的情境或操作判準：例如第一次搜尋選錯資料來源，後續摘要與決策都建立在錯誤觀察上；若還有 manager 和多個子 agent，錯誤可能在聚合時互相放大。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 540760dda103d945f87cb0b43e2bfd5995482349e54170b165d0d49b706bece6
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-1/10.md
+  status: pass
+  reason: 首段直接回答「如何判斷一項任務應採固定工作流程、單一 agent 或 manager–subagent 架構？」：若步驟與分支可以事先列舉，採固定工作流程；若模型需要依觀察探索未知路徑，採單一 agent；若任務可拆成多個有界且需要隔離的動態子任務，才採 manager–subagent。；後段提供可辨識的情境或操作判準：決策可依序檢查三件事：路徑是否可預測、工具選擇是否需要模型判斷、以及子任務是否能獨立交付結果。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: f3e61b05fb3f016139a98a1639ff87a469223152edfef96fa24a7e3d6b661108
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/01.md
+  status: pass
+  reason: 首段直接回答「Agent SDK 的 `query` 如何啟動並維持 agent 迴圈？」：Agent SDK 的 `query` 是 Python／TypeScript 的入口：它建立一次執行，將提示送給 Claude，讀取模型回覆，執行要求的工具，再把工具結果送回模型，直到得到最終回覆或觸及限制。；後段提供可辨識的情境或操作判準：呼叫 `query` 後，應用程式透過非同步迭代器讀取型別化訊息；預設每次呼叫開啟新 session。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 5b08fe48c9170e2a42315635395f841ea02ebb6829e4361348357d2080df670b
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/02.md
+  status: pass
+  reason: 首段直接回答「系統提示、工具、模型、回合與成本限制應如何設定？」：Agent SDK 應在 `query` 的選項中明確指定工作所需的 system prompt、最小工具集合、模型，以及 `max_turns` 和 `max_budget_usd` 等執行界線。；後段提供可辨識的情境或操作判準：system prompt 應描述任務與輸出規則，工具定義則只暴露完成任務所需的能力；模型選擇要和品質、延遲與成本目標配對。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 26743634e87dd2a4fa2b395a3b36941c99a9f1e49e1f2fa62e3239fa2cb3129f
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/03.md
+  status: pass
+  reason: 首段直接回答「為什麼 agent 執行若沒有回合、預算或取消上限是一項設計缺陷？」：沒有 `max_turns`、`max_budget_usd` 或取消機制的 agent 可能在工具失敗、錯誤重試或模型反覆探索時持續執行，造成不可預估的費用與服務延遲。；後段提供可辨識的情境或操作判準：Agent SDK 在達到限制後會以錯誤子類型結束，而不是產生普通的 result text；呼叫端必須先檢查錯誤類型，再決定回傳部分結果、重試或轉人工。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: e8176c907797e670732474a97c08aa82c3ae6263fc54608f36df7cffa225e262
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/04.md
+  status: pass
+  reason: 首段直接回答「串流輸入與單一訊息輸入分別適合哪些生命週期？」：串流輸入適合需要長時間維持 session、在執行中追加訊息或中斷工作的 agent；單一訊息輸入適合每次請求獨立啟動、送入一個字串並取得一次結果的無狀態服務。；後段提供可辨識的情境或操作判準：例如互動式研究助手可以在工具執行期間排隊新訊息、附加圖片或要求中斷，因此選持久串流。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 2eb5a9f1eb427a42e40b1cc69fdbe5f93384f5a62cc8bc8b45060868bdcc353c
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/05.md
+  status: pass
+  reason: '首段直接回答「串流輸入、逐 token 輸出與 Messages API `stream` 為何是不同概念？」：串流輸入描述如何把訊息送進 Agent SDK，`include_partial_messages` 描述是否接收 SDK 的即時部分輸出，而 Messages API 的 `stream: true` 是原始 API 回應的 SSE 串流設定。；後段提供可辨識的情境或操作判準：三者可以獨立組合：應用程式可以用串流輸入餵入多輪訊息但不顯示每個 token，也可以在單次 API 呼叫中開啟 `stream: true` 逐事件讀取回應。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。'
+  content_sha256: f7be695906b56baca5001e35f27fc979b6ba88b7d0fa3375656878cc23e87033
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/06.md
+  status: pass
+  reason: 首段直接回答「Session 延續、中斷與多輪輸入會如何影響 SDK 選型？」：需要保留上下文、在工具執行期間插入訊息或支援即時中斷時，選擇 Agent SDK 的串流輸入；每次只處理單一請求時，可選單一訊息並由應用程式管理 resume／continue。；後段提供可辨識的情境或操作判準：持久 session 讓模型看見前一輪訊息，但也會讓上下文逐步增長，必須搭配壓縮或重新開始策略。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: a9af029b5a54b36862b6fed9b3228ae3dc43167c011affcf10a989fb4ea479d9
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/07.md
+  status: pass
+  reason: 首段直接回答「Messages API 的自訂工具迴圈需要哪些步驟？」：Messages API 的自訂迴圈會送出 `messages`，檢查回應中的 `tool_use` blocks，執行應用程式擁有的工具，把對應的 `tool_result` 追加到下一輪，再次呼叫 API，直到 `stop_reason` 表示完成。；後段提供可辨識的情境或操作判準：一個安全順序是：保留 assistant 回應；逐一驗證工具名稱與輸入 schema；執行允許的工具；依每個請求的 ID 產生結果；再把結果放入 user message。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 2db4ab12cebedcc43ba269d33a3e6ad34e4fdfe1bca075687beb270d23b305aa
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/08.md
+  status: pass
+  reason: 首段直接回答「`tool_use_id` 為什麼必須在工具請求與結果間精確對應？」：`tool_use_id` 是 Claude 將一個 `tool_use` 請求與後續 `tool_result` 配對的關鍵識別，工具結果若引用錯 ID 或漏掉 ID，下一次 Messages API 請求就不再符合對話合約。；後段提供可辨識的情境或操作判準：當同一回合有多個平行工具呼叫時，不能以陣列位置或工具名稱代替 ID，因為同名工具可能被呼叫多次。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: cc0c2700eb5b607fd4cc982203e5cf944b32c4ffc6abae0e8621c9433276cfea
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/09.md
+  status: pass
+  reason: 首段直接回答「自訂 harness 應如何處理停止條件、預算、重試、逾時與成長中的訊息歷史？」：自訂 harness 應在每輪前後維護回合計數與成本預算，依 `stop_reason` 結束或繼續，對可重試錯誤採退避，對逾時與取消清理資源，並在歷史過長時修剪或壓縮上下文。；後段提供可辨識的情境或操作判準：工具的冪等性要先於重試策略：查詢可在退避後重試，扣款或寄信則需冪等鍵、人工核准或直接停止。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: a96696fbd4e94eea559caea8d8911f7d38e97a7b97e013e594fb20294a3e89ec
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/10.md
+  status: pass
+  reason: 首段直接回答「串流工具參數為什麼必須累積完成後才能解析？」：Messages API 的串流工具輸入會以多個 `input_json_delta` 片段傳送，單一片段可能只是 JSON 字串的一部分，因此必須累積到 `content_block_stop` 後再解析完整物件。；後段提供可辨識的情境或操作判準：例如 `{"path":"report.csv","limit":100}` 可能被切成數個事件；在收到 `{"path":"report` 時就交給工具，會得到非法 JSON 或不完整路徑。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: ca4fa2dc8819ffe66e7e16b7df91be498f8754c28b57f4a40a2b3a340b6c9a57
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/11.md
+  status: pass
+  reason: 首段直接回答「自行架設與 Anthropic 託管 agent 環境的責任邊界有何差異？」：Anthropic 託管環境由 Anthropic 提供每 session 的 sandbox、網路出口與檔案掛載；self-hosted 只把工具程式、檔案系統和網路出口移到客戶控制的基礎設施，agent loop 與模型推理仍由 Anthropic 執行。；後段提供可辨識的情境或操作判準：因此選 self-hosted 時，團隊要負責工具執行環境的部署、網路、修補、監控和資料邊界；選 Anthropic-hosted 則少維運一層，但工具必須能在託管 sandbox 的網路條件下工作。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: bd6515aef9ccac7133f617d5cc7d1f50b61797ec1f44604b0df9c53e7560f0e7
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/12.md
+  status: pass
+  reason: 首段直接回答「內網存取、資料邊界與維運負擔如何影響部署選擇？」：需要連線到私有服務、資料必須留在組織網路或已有嚴格運維標準時，self-hosted 工具環境較合適；若工具只需公開端點且團隊不想維護 sandbox，Anthropic-hosted 通常更簡單。；後段提供可辨識的情境或操作判準：決策時要分別問：工具能否從 Anthropic sandbox 路由到目標服務、工具輸入輸出是否允許流經 Anthropic、以及誰負責修補和擴展執行環境。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 68f75d96e279b919755e76e11b35f75cfc725893be2d9f664b6d7eb7e58debe1
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/13.md
+  status: pass
+  reason: 首段直接回答「託管 agent 的環境選擇為何不等於模型推理與整個迴圈都搬進自有網路？」：Managed Agents 的 environment 設定只決定工具在哪裡執行；Anthropic 仍在自己的控制平面維持 agent loop、執行模型推理，並接收工具參數與結果來決定下一步。；後段提供可辨識的情境或操作判準：即使工具在客戶 VPC 中讀取內部資料，資料的相關輸入與輸出仍必須回到 Anthropic，因為模型需要看見觀察結果。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 096f28c61c25a03225be47ec28df79e3f86500e3e17e2cef56a28c6af2ae6a67
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/14.md
+  status: pass
+  reason: 首段直接回答「Agent hook 能在哪些生命週期事件介入？」：Agent hook 可在 `PreToolUse`、`PostToolUse`、`Notification`、`Stop` 與 session start 等固定生命週期事件執行檢查或觀察邏輯。；後段提供可辨識的情境或操作判準：`PreToolUse` 發生在工具執行前，可檢查輸入並決定放行；`PostToolUse` 在工具返回後記錄結果或觸發後續處理；`Notification` 觀察 agent 發出的訊息；`Stop` 觀察回合結束。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 7eaed4fcf1de81a7b03456dd54fbb06624a1460296bfab5b9a50cf36d32239a0
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/15.md
+  status: pass
+  reason: 首段直接回答「執行前阻擋、人工核准、延後處理與執行後觀察有何差異？」：執行前 hook 可以在工具尚未產生副作用時 `allow`、`deny`、`ask` 或 `defer`；執行後 hook 只能觀察已完成的操作，無法把副作用倒轉。；後段提供可辨識的情境或操作判準：對刪除資料的請求，`deny` 直接阻擋並讓模型看見理由；需要使用者確認時用 `ask`；要由外部系統稍後恢復時用 `defer`。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: affa3e5f6511828a72805b047dd6d3b965a64d154c7722a7a50aadc3ad0b07b0
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/16.md
+  status: pass
+  reason: 首段直接回答「為什麼執行後 hook 無法撤回已經發生的副作用？」：`PostToolUse` 在工具程序已經返回後才觸發，檔案寫入、外部 API 更新或訊息寄送等副作用此時已發生，所以它只能記錄、補救或發出警示，不能阻止原始動作。；後段提供可辨識的情境或操作判準：若要攔截高風險 shell 命令，應把權限檢查、輸入重寫或人工核准放在 `PreToolUse`；工具本身也應使用最小權限與冪等設計。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: c1f7ec14ed75523643e688dc1da8da0809ab2c33fceef32e2849aa9aef085ee7
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-2/17.md
+  status: pass
+  reason: 首段直接回答「何時應使用 Agent SDK、自訂 Messages API 迴圈或託管 agent？」：需要現成的工具執行、上下文管理與限制時使用 Agent SDK；需要完全控制每次 API 呼叫、政策檢查與執行記錄時使用自訂 Messages API 迴圈；需要 Anthropic 管理 agent loop 而工具必須位於特定執行環境時使用託管 agent。；後段提供可辨識的情境或操作判準：例如一般 Python 服務可用 SDK 的 `query` 快速建立有上限的 agent；金融交易流程可能需要自訂 harness，在每個 `tool_use` 前執行冪等與核准檢查；內網資料處理則可評估 Managed Agents 的 self-hosted tool environment。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 32ecdb9b82369f7406d8f231798f3888b6ec3253a782e330059979395223b1bc
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-3/01.md
+  status: pass
+  reason: 首段直接回答「工具使用迴圈如何連接推理、行動與觀察？」：工具使用迴圈以模型的工具決策開始，應用程式執行該工具，再把實際結果作為下一輪觀察送回 Claude，直到模型不再提出工具請求而產生最終回答。；後段提供可辨識的情境或操作判準：例如模型先要求 `search_docs`，執行器回傳命中的段落；模型讀取結果後可能再呼叫 `get_record`，也可能指出資料不足並停止。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: b469096999aad367e227ac6ac15e99a16ebbcfa38993e670da8e5d5ed14cdb5d
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-3/02.md
+  status: pass
+  reason: 首段直接回答「脈絡內記憶與外部記憶各自適合保存什麼？」：脈絡內記憶適合當前任務需要立即參考的對話、工具結果與短期決策；外部記憶適合跨 session、跨上下文壓縮仍需保留的偏好、設定與長期事實。；後段提供可辨識的情境或操作判準：當 agent 正在修改一個檔案時，當輪工具輸出放在 context 可讓模型立即使用；使用者下週仍要沿用的資料庫連線偏好，則應寫入受控 store 或檔案並在新 session 明確載入。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: f8fb04cc5ddc4cb70768d7eaf5c68964447c92f581125c42aa5e5578044aff68
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-3/03.md
+  status: pass
+  reason: 首段直接回答「修剪工具輸出、壓縮歷史與開啟新 session 應如何選擇？」：只需移除已無用的大型工具結果時修剪；仍需保留舊決策但上下文過長時壓縮成摘要；任務階段已改變或歷史不再可信時開啟新 session 並從持久狀態重新定位。；後段提供可辨識的情境或操作判準：例如搜尋回傳整個大型檔案後，可只保留命中的行與來源；在長任務中，可摘要已完成的子目標、失敗嘗試和待辦，但保留最近工具呼叫；若從研究轉入部署，則另開 session，載入已審核的設計摘要與版本。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 622b8efd8f4212ce2f2b9831957ae921209c3ac96e6c23533d13218ebedf9528
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-3/04.md
+  status: pass
+  reason: 首段直接回答「子 agent 如何以獨立脈絡隔離細節並回傳聚合結果？」：子 agent 以獨立 context 接收一個範圍明確的任務，讀取指定資料並使用受限工具，完成後只回傳符合輸出格式的摘要或結構化結果給主 agent。；後段提供可辨識的情境或操作判準：主 agent 可以把十個模組的測試結果分派給不同子 agent，要求每個只回傳失敗測試、檔案位置和建議修正；中間的搜尋內容不會灌滿主 context。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 91af2f8f5550951e1ed64df7adc10ae5a4e0167bdbafe0e437556bda3fc20f7d
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-3/05.md
+  status: pass
+  reason: 首段直接回答「LangGraph 的 state、node、edge 與 reducer 如何分工？」：LangGraph 用 `state` 描述共享資料，`node` 讀取狀態並回傳部分更新，`edge` 決定下一個節點，`reducer` 定義多次更新如何合併。；後段提供可辨識的情境或操作判準：例如 state 可包含 `messages` 和 `approved`；檢索 node 回傳新增文件，評估 node 回傳分數，conditional edge 依分數選擇重試或回答。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: b60a625f07804b9d7b3cd05213466aca660ed722f007c2adf27cf1240cafc57a
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-3/06.md
+  status: pass
+  reason: 首段直接回答「固定邊與條件邊如何控制工作流程？」：LangGraph 的固定 edge 直接指定穩定的下一節點，conditional edge 則讀取目前 state 並依路由函式選擇不同節點或結束點。；後段提供可辨識的情境或操作判準：「擷取完成後一定進入驗證」適合固定 edge；「分數低於門檻就回到搜尋，否則產生答案」適合 conditional edge。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 4bec52143b76a47905ea0f385d00064099ff2ac9c42fcad4bf9da247f306629c
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-3/07.md
+  status: pass
+  reason: 首段直接回答「Checkpointer 與跨對話 store 解決的狀態問題有何不同？」：LangGraph 的 checkpointer 保存單一 thread 在 super step 的 state 快照，讓暫停的對話可以恢復；跨對話 store 保存應跨 thread 或 session 使用的持久記憶，兩者生命週期不同。；後段提供可辨識的情境或操作判準：例如人工核准暫停後，要從同一個 thread 恢復節點，使用 checkpointer；同一位使用者在不同對話都要讀取已確認的語言偏好，則寫入 store。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: eba6ca2ec963899221d5afc9d00214a30d51df7611efa1ffd120a5243458eff0
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-3/08.md
+  status: pass
+  reason: 首段直接回答「Strands 的模型、工具與提示如何形成 ReAct agent？」：Strands 以模型、工具和 prompt 組成輕量的模型驅動 agent；每輪模型依提示與工具描述決定直接回答或採取工具行動，工具結果再回到下一輪。；後段提供可辨識的情境或操作判準：工具通常是帶有型別提示的 Python 函式，也可接入 MCP server；模型可以在 ReAct 迴圈中重複呼叫它們，而開發者不必先畫出 LangGraph 狀態圖。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: ab4f9421ba5e83ce31a5fe9b521135ec3c47d13cfadc9dfa5e9c4cb60baaa5ea
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-3/09.md
+  status: pass
+  reason: 首段直接回答「PydanticAI 如何以型別化依賴與輸出驗證提升可靠性？」：PydanticAI 用泛型化 agent 宣告輸出型別、模型、工具與依賴，並以 Pydantic 驗證模型回覆是否符合指定結構，讓錯誤在型別檢查或執行驗證階段暴露。；後段提供可辨識的情境或操作判準：例如把客服分類結果宣告成包含 `category` 和 `priority` 的模型，缺少欄位或值不在列舉時，驗證器會拒絕該輸出，而不是讓下游收到任意 JSON。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 747d5a51911dcd88e564c299122b99eaad5fa0d2a38ceaf6a503a8e0561b03e5
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-3/10.md
+  status: pass
+  reason: 首段直接回答「模型重試與一般應用程式錯誤重試有何不同？」：模型重試是因輸出不符合要求或需要補充資訊而再次請模型產生結果；應用程式錯誤重試則針對網路逾時、暫時性服務錯誤等執行環境問題，兩者觸發條件與副作用風險不同。；後段提供可辨識的情境或操作判準：PydanticAI 的 `model_retry` 可在輸出驗證失敗時把錯誤脈絡交回模型；HTTP 429 則應由應用程式依 Retry-After 或退避策略重送。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 7f14b5f60e08b2c656f2e54b015f0b40f9d1988232fdb97147ac3cd4e2f04bcd
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d1/1-3/11.md
+  status: pass
+  reason: 首段直接回答「何時選擇 LangGraph、Strands、PydanticAI 或直接使用 Claude Agent SDK？」：需要顯式狀態圖、條件路由、checkpoint 與跨節點控制時選 LangGraph；要快速建立模型驅動工具 agent 時選 Strands；輸出型別與驗證是核心要求時選 PydanticAI；想直接使用 Claude 的 managed loop、工具與上下文能力時選 Agent SDK。；後段提供可辨識的情境或操作判準：例如可暫停人工審核並回放 thread 的流程適合 LangGraph；簡單的研究工具助手可用 Strands；要把訂單結果交給嚴格型別的後端則可用 PydanticAI；不需自訂每輪政策且希望少寫執行器時，Agent SDK 會降低樣板程式。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 12e61a8ce9381c5fcfe859b293e4b9eed473c7711e1c26d039855187f22f8265
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-1/01.md
+  status: pass
+  reason: 首段直接回答「如何把業務目標轉成輸入、輸出與可觀察行為？」：把目標改寫成「輸入條件、可觀察輸出、外部行為與失敗反應」四欄，才能由測試驗證而不是靠一句提示判斷成功。；後段提供可辨識的情境或操作判準：例如客服摘要可要求輸入工單、輸出固定 JSON、記錄延遲與 token，遇到缺少訂單號時回傳可辨識的拒答；這些欄位也讓監控知道哪一層出了問題。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 9c2dcfd922fcf0a5f7caf6012feba525ea24309fe18f0a96ef00b4d4a1ad4131
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-1/02.md
+  status: pass
+  reason: 首段直接回答「功能需求為什麼應描述能力，而不是寫死提示詞實作？」：功能需求應寫成「系統能完成什麼及在什麼條件下完成」，不要綁定某個 prompt、模型或供應商 API，因為實作會隨評估結果替換。；後段提供可辨識的情境或操作判準：「把退款請求分類並標出缺少資料」可以用提示、規則或混合流程實現；驗收測試只檢查分類正確率、拒答與輸出契約，保留日後換模型的空間。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: c4a12d172f8e53098f1253ef0f1fe53c4c1daf85ef7a8ea57ac6653b8ab74ae5
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-1/03.md
+  status: pass
+  reason: 首段直接回答「邊界輸入、拒答與超出範圍情境如何寫成驗收標準？」：驗收標準要把邊界輸入、拒答和越界行為寫成可重現的 Given／When／Then 案例，並明確指定安全輸出而非只寫「回答正確」。；後段提供可辨識的情境或操作判準：例如沒有授權的帳戶查詢必須拒絕且不呼叫工具，與資料不足的請求要列出缺欄位；測試還要包含惡意指示和超大輸入，確認系統不把例外當成功。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 76a1bd6e0abc3d1ebf16907c19cecff73aff2fbcfe0f96ed5227d51ee0fe92d1
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-1/04.md
+  status: pass
+  reason: 首段直接回答「功能需求與基礎設施需求有何差異？」：功能需求描述使用者看得到的能力與規則，基礎設施需求描述延遲、容量、可用性、資料位置和成本等承載條件；兩者的驗證指標不同。；後段提供可辨識的情境或操作判準：「產生報表」是功能需求，「p95 小於三秒、每小時處理一萬筆且資料留在指定區域」是基礎設施需求；架構必須同時滿足兩張清單。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: aa072127fec45a8da0183cf25f3319d8b384912cbc2ee868d6c883c3c1c51af9
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-1/05.md
+  status: pass
+  reason: 首段直接回答「延遲、吞吐量、資料落地與成本限制應如何量化？」：量化限制時先把延遲寫成 p50／p95、吞吐量寫成每秒或每分鐘請求，並為 token、影像大小、儲存期限與單次成果成本設定可測門檻。；後段提供可辨識的情境或操作判準：例如串流首 token 兩秒內、完整回應 p95 十秒內、每租戶每分鐘一百次；壓力測試要在代表性 prompt 和併發量下量測，不能用平均值掩蓋尖峰。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 1e242e225487964cae04091bbf37af94aa718676b1e8bf88c2e5045ed185f71e
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-1/06.md
+  status: pass
+  reason: 首段直接回答「同步、串流與批次如何對應不同等待時間與成本需求？」：同步呼叫適合需要立即完成的小工作，串流適合讓使用者先看到逐步輸出，批次則適合可延後且大量獨立請求；選擇取決於等待語意而非 API 名稱。；後段提供可辨識的情境或操作判準：客服對話可用串流，夜間文件分類可用 Message Batches；同步流程若把數千筆工作逐筆等待，會同時放大連線佔用、速率限制和失敗重試成本。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 2f2c1b514910e3828242700409c2261e1a61a36176c96dcaf1be079a9696dabb
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-1/07.md
+  status: pass
+  reason: 首段直接回答「可用性、容錯移轉與優雅降級有何差異？」：可用性描述服務在約定時間能回應，容錯移轉是在故障時切到替代元件，優雅降級則是在能力縮減後仍給出安全且可理解的結果。；後段提供可辨識的情境或操作判準：模型端點不可用時可切換已驗證的備援；若備援也不可用，回傳「稍後重試」而非寫入未驗證資料。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 95dcea916f6ae9f9f2d885f5704c9501b72c228025504369711c007196916897
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-1/08.md
+  status: pass
+  reason: 首段直接回答「哪些暫時性錯誤適合重試，哪些永久性錯誤必須修正？」：逾時、連線中斷、429 或暫時性 5xx 通常可依 Retry-After 和指數退避重試；401、403、錯誤 schema 與無效參數是永久性問題，應修正設定或輸入。；後段提供可辨識的情境或操作判準：重試會再執行工具或外部寫入，因此只有冪等請求能安全自動重試；非冪等操作要使用 request id、查詢狀態或轉人工，並設定次數上限。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 45a70e0407803827f784d6751f6e873def5220a55e24e7f479ee1b80174c009c
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-1/09.md
+  status: pass
+  reason: 首段直接回答「如何逐條驗證一項 Claude 應用架構是否滿足需求與限制？」：架構驗證應建立一張需求到元件、測試與運行指標的追蹤矩陣，逐項執行正常、邊界、失敗、容量和安全案例，再檢查結果是否達門檻。；後段提供可辨識的情境或操作判準：若目標要求資料不落地，就要檢查日誌、快取和第三方路徑，而不只看 API 回應；每個未滿足項目都要有修正、接受風險或拒絕上線的決策記錄。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 3ae45c5bcba161c5874f746584bf912bfe3db3078456899ef28fefa0b99a78db
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-2/01.md
+  status: pass
+  reason: 首段直接回答「Claude 應用從探索到退役應經過哪些生命週期階段？」：Claude 應用的生命週期可分為探索、需求與架構、建置、驗證、部署、營運維護，最後在替代方案與資料清理完成後退役。；後段提供可辨識的情境或操作判準：探索階段先用小樣本確認價值，正式部署前鎖定模型、提示、權限和回滾方式；退役不只是停止服務，還要撤銷金鑰、封存必要紀錄並處理快取與個資。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: b941d281545b89e1a5a9fb62162c73af2f54ef8f7983d5d339afb68223838c20
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-2/02.md
+  status: pass
+  reason: 首段直接回答「每個階段應留下哪些需求、設計、測試與操作證據？」：探索留下假設與樣本，設計留下資料流、威脅模型和 API 契約，建置留下版本化程式與提示，驗證留下 eval、測試與負載結果，營運留下 trace、告警和事件紀錄。；後段提供可辨識的情境或操作判準：證據必須能指向一次發布與其模型 ID；只有一張「測試通過」截圖無法說明輸入版本、設定、工具副作用或實際延遲。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 02214f7281c64b92a3671d454f2d1d6b8fbed1618abb24ad6c26fa3645d9dee6
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-2/03.md
+  status: pass
+  reason: 首段直接回答「需求、程式碼、提示、模型與設定的變更如何連回驗收標準？」：用需求 ID 或驗收案例把程式碼、system prompt、schema、模型 ID 和設定檔綁在同一個版本變更中，CI 再執行該案例的回歸檢查。；後段提供可辨識的情境或操作判準：當 prompt 改動導致拒答率下降時，差異檢視能指出責任；若模型升級改變 tool schema 行為，也要在同一變更中留下評估結果，而不是只更新程式相依套件。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 1f5dff39ff61c7cdb2ca3b3b496a8ead383070710ed91eac0619395ee9c23167
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-2/04.md
+  status: pass
+  reason: 首段直接回答「為什麼提示與模型版本也應納入變更管理？」：提示和模型決定輸出行為，與程式碼一樣會改變品質、成本、安全拒答和 schema 遵從，因此不納入變更管理就無法重現或回滾。；後段提供可辨識的情境或操作判準：應以固定 eval set 比較舊版與候選版，記錄模型 ID、prompt commit、參數及 p95 延遲；候選版退化時保留在 staging，不讓漂移 alias 自動改變正式行為。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 5ec1bf86d21a666c8f78dfb6e36c9a6360aca099f2f33b8ec4e3998cc8974c99
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-2/05.md
+  status: pass
+  reason: 首段直接回答「上線前應如何建立回滾、監控與事件處理準備？」：上線前要準備可切回上一個模型／prompt／設定組合的發布單元，並建立 token、錯誤率、延遲、工具失敗與安全事件的監控和負責人。；後段提供可辨識的情境或操作判準：先用 canary 或 shadow traffic 驗證，再演練告警到回滾的流程；事件手冊要寫明停用危險工具、保存 request ID、通知對象與資料外洩時的處置。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 5a623e9d63d1985b9fa7ceb87090504838d2fb4f484eb477a80bd438ac5e01ad
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-2/06.md
+  status: pass
+  reason: 首段直接回答「正式環境回饋如何回到測試與下一次發布？」：把正式 trace、使用者回饋、拒答案例和工具錯誤去識別化後分類，轉成固定 eval、回歸測試或待辦修正，再用下一個版本驗證改善。；後段提供可辨識的情境或操作判準：不能直接把生產對話原樣拿來微調或重播；先移除 PII、確認使用權，再標注期望輸出與失敗原因，最後在 staging 比較指標並設定發布門檻。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: d2b2e0a56edd9211ecbde35c3b80685428c77b098e319406451623cad5bd4c33
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/01.md
+  status: pass
+  reason: '首段直接回答「REST endpoint、必要 headers 與 `model`、`max_tokens`、`messages` 如何組成請求？」：最小 Messages API 請求使用 `POST /v1/messages`，帶 `x-api-key`、`anthropic-version`、`content-type: application/json`，body 至少包含 `model`、`max_tokens` 與 user `messages`。；後段提供可辨識的情境或操作判準：`max_tokens` 是本次輸出的上限，不是對話預算；客戶端應檢查 HTTP 狀態、解析 content blocks，並保留 request ID，不能只判斷有無文字。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。'
+  content_sha256: a8ddf2526e72fe509abf2fe7e1e9e7720ab95eeb12068772a068ce6661085506
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/02.md
+  status: pass
+  reason: 首段直接回答「為什麼 Messages API 是無狀態的，對話歷史必須由應用程式重送？」：Messages API 不替應用程式保存上一輪對話；每次請求的 `messages` 都是完整輸入，應用程式必須自行持久化並重送需要的 user／assistant blocks。；後段提供可辨識的情境或操作判準：這使服務可水平擴展，也把順序、租戶隔離、壓縮和刪除責任交給客戶端；若只送最新問題，Claude 不會自動知道先前的工具結果或約束。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: a7a9befa4fee4c62dde71d65e155b3b23bafa173d1806b2921dfc0ed9069cfff
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/03.md
+  status: pass
+  reason: 首段直接回答「`system` 欄位與 `messages` 中的 user／assistant 輪次有何差異？」：`system` 欄位承載跨回合的高層行為指示，`messages` 則按 user／assistant 輪次承載對話資料、模型回覆與工具交握，兩者不可互換。；後段提供可辨識的情境或操作判準：租戶資料和檔案內容應留在 user content 或明確標記的 tool result；把未信任文字拼進 system prompt 會模糊權威層級，也讓注入更難隔離。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: c7ed03f0f5acbdf96ac03d91801d65b7f7003c1ae667f5c13b1b1be756e3a0ab
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/04.md
+  status: pass
+  reason: 首段直接回答「`text`、`image`、`thinking`、`tool_use` 與 `tool_result` 如何共存於內容陣列？」：Content array 是有順序的異質區塊：`text` 表示文字，`image` 表示視覺輸入，`thinking` 可帶簽章，`tool_use` 是模型請求，`tool_result` 是應用程式回傳。；後段提供可辨識的情境或操作判準：同一回合可先有 thinking 再有 tool_use；parser 應以 `type` 分派並保存未知欄位，不能把整個陣列壓成純文字後再猜模型意圖。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: adc02c90cf38f099b572d84781688bbedff69616ec2df79d61278f783945e19e
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/05.md
+  status: pass
+  reason: 首段直接回答「為什麼回應不能假設第一個 content block 一定是文字？」：回應的第一個 block 可能是 thinking 或 tool_use，只有依每個 block 的 `type` 逐一處理，才能同時顯示文字、執行工具並保存協定資訊。；後段提供可辨識的情境或操作判準：`content[0].text` 在工具先出現時會拋錯或漏掉待執行動作；測試應刻意交換 block 順序，並對空文字、未知型別和拒答回應採安全分支。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 3632df47cc6dade96363f1632484f92c3a6da3271522cbae9435d61065524e01
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/06.md
+  status: pass
+  reason: 首段直接回答「延續對話時哪些 thinking 簽章與工具區塊必須原樣保留？」：延續 thinking 回合要原樣保留 assistant 的 thinking／簽章、tool_use 區塊與每個 `tool_use_id` 對應的 `tool_result`，不能只重送螢幕上看得到的文字。；後段提供可辨識的情境或操作判準：重建訊息時若遺漏簽章或改動區塊順序，服務可能拒絕請求；工具失敗也應以同一 ID 回傳錯誤結果，不能偽造一個新的對話輪次。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 1159f59aeed98f2ba56370855cf3d19b3ff07ea2e7e36478ac30ffd66c131fbb
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/07.md
+  status: pass
+  reason: 首段直接回答「`end_turn`、`tool_use` 與 `max_tokens` 分別要求應用程式做什麼？」：`end_turn` 表示可結束並交付文字，`tool_use` 表示客戶端要執行工具後續送回結果，`max_tokens` 表示輸出被截斷且應依政策停止、摘要或重試。；後段提供可辨識的情境或操作判準：程式不能把 `max_tokens` 當作成功；先檢查 `stop_reason`，再決定是否繼續。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: baef27bb95e1dd39ef73f7df5ac5107c5a1ec1cf2699bbf9fe8a78dde9597393
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/08.md
+  status: pass
+  reason: 首段直接回答「用戶端工具與伺服器端工具的執行責任有何不同？」：用戶端工具在你的應用程式中執行，收到 `tool_use` 後由程式驗證並回送 `tool_result`；伺服器端工具由 Anthropic 服務執行，結果直接在回應流程中產生。；後段提供可辨識的情境或操作判準：檔案寫入、資料庫更新等本地工具必須由你的權限與沙箱保護；不能因為某個 server tool 能搜尋，就假定它能存取你的內網或代替應用程式授權。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 48ca2658f3798226faa8f7ada69a4901b037a61a63a7a2a510f4127ff986abff
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/09.md
+  status: pass
+  reason: 首段直接回答「多個平行工具呼叫的結果應如何完整回傳？」：平行工具呼叫要逐一執行或排程，為每個 `tool_use_id` 產生一個 `tool_result`，再把完整結果集合放進下一個 user message，不能只回傳第一筆。；後段提供可辨識的情境或操作判準：結果可按 ID 排序以維持可重現性；某一工具失敗時要標成錯誤而非遺失，並依任務規則決定是否讓 Claude 用其他結果繼續。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 642d02dbbb02b803793c30be6ffdeafcbcd5b9750d835b2c54148641204c18b1
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/10.md
+  status: pass
+  reason: 首段直接回答「SSE 串流事件從 message 到 content block 的順序是什麼？」：SSE 通常先送 `message_start`，再以 `content_block_start`、`content_block_delta` 和 `content_block_stop` 累積各區塊，最後收到 `message_delta` 與 `message_stop`。；後段提供可辨識的情境或操作判準：parser 必須依 index 保存每個區塊並處理文字或 JSON 片段；斷線時不能把尚未 stop 的半個 tool input 當成可執行命令，應記錄 request ID 並安全取消。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: b7579a69ed113a3c812c86aa77af27d029c0a6df31c0f1962d7a38d29475cb90
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/11.md
+  status: pass
+  reason: 首段直接回答「Stop reason 與 usage 為什麼要等到後段事件才能確定？」：串流中的文字 delta 只代表部分輸出，真正的 `stop_reason` 和完整 usage 要等 `message_delta` 等收尾事件才能判定。；後段提供可辨識的情境或操作判準：在收到 `end_turn` 前不能宣稱完成，在收到 usage 前也不能計算最終成本；若連線於收尾前中斷，狀態應是 incomplete，不能用「看起來有文字」冒充成功。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 389aad49dd3b2427ba9397d08fb110de4d3f722c35185f394d0325b11ad753c0
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/12.md
+  status: pass
+  reason: 首段直接回答「圖片的來源、媒體型別、尺寸與 token 成本如何影響 vision 請求？」：Vision 請求的 image source 必須使用支援的 media type 與 base64 或可取得的 URL，尺寸和細節會影響可辨識度、上下文 token 與費用。；後段提供可辨識的情境或操作判準：送出前檢查 MIME、檔案大小、方向和敏感資訊；收據 OCR 不應盲目放原始高解析照片，可先裁切或縮放，並以代表性圖片測試辨識率和成本。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 54a34dd9ff54f01d522b3d73baacab8bde322a6cb13f133217291efdc6f70456
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/13.md
+  status: pass
+  reason: 首段直接回答「同步、串流、並行非同步與 Message Batches API 各適合什麼工作負載？」：同步適合短而立即的請求，串流適合互動式逐步呈現，並行非同步適合多個獨立工作，Message Batches API 適合可延後的大量請求。；後段提供可辨識的情境或操作判準：客服回覆不能因批次排程而失去即時性；夜間摘要可用 batch，並行呼叫則要限制 concurrency、處理單筆失敗，避免把一次高峰變成速率限制風暴。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: b67bca7b9dbe5675937635cb3954e2f83d2c759697e621bc9c4bf04be3baed74
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/14.md
+  status: pass
+  reason: 首段直接回答「為什麼大量且可延後的工作應考慮 batch，而不是大量同步呼叫？」：大量可延後工作使用 batch 能把請求交給批次生命週期管理，降低逐筆連線與同步等待，通常也比同量同步呼叫更適合離線處理。；後段提供可辨識的情境或操作判準：批次不適合需要立即回覆或每一步依上一筆結果決策的 agent；提交後仍要輪詢狀態、保存自訂 ID，並為逾時、個別失敗和重跑設計冪等策略。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 1ea78d132e2d620a2f4d98ba15dc7dddcab72e3027a33777b44ae79d0e73eee9
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/15.md
+  status: pass
+  reason: 首段直接回答「Batch 結果如何依自訂 ID 對回原始請求並處理個別失敗？」：提交 batch 時為每個 request 放唯一 `custom_id`，取回結果後以該 ID join 原始輸入；每筆結果都要獨立檢查成功 payload、錯誤型別與 HTTP 狀態。；後段提供可辨識的情境或操作判準：不能用結果檔案順序對回資料，因完成順序可能不同；失敗項目可依錯誤分類重送，成功項目則以 ID 去重，避免重跑造成重複通知。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: d2783f468bf2a675baa9331d8a468d7058c811bfadde75a5ee30d6439b500ea4
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/16.md
+  status: pass
+  reason: 首段直接回答「Extended、adaptive thinking 與 effort 設定如何影響請求行為？」：Extended thinking 讓模型在回應前使用額外推理 token，adaptive thinking 由模型依任務判斷是否投入推理，`effort` 則調整推理深度或資源取捨。；後段提供可辨識的情境或操作判準：三者的可用參數與模型支援要按當期文件確認；啟用後要預留輸出上限與成本，並在延續回合保存要求的 thinking blocks，不能只看最終文字評估效果。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 6d8792a61c3a956dfdfe7efa860a5e27c06fa6288ef177b6a145f26979e6f225
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/17.md
+  status: pass
+  reason: 首段直接回答「Prompt caching 的快取斷點、建立與讀取 token 應如何解讀？」：Prompt caching 以明確 cache breakpoint 將穩定前綴建立快取；回應的 usage 會分開顯示 cache creation 與 cache read tokens，命中後可減少重算穩定內容。；後段提供可辨識的情境或操作判準：把 system prompt、工具定義和長篇參考資料等穩定區段放前面，將每次變動的 user data 放後面；cache miss 時要按完整輸入計費並照常驗證版本。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: af45079d7040c459b0d530849d4e62ab38373055ff44980ea0c131072144fd63
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/18.md
+  status: pass
+  reason: 首段直接回答「為什麼 cache 命中不能取代正確的上下文與版本管理？」：Cache 命中只代表某段輸入可重用，不代表內容正確、使用者有權限或目前 prompt／工具版本相容；上下文設計和版本治理仍由應用程式負責。；後段提供可辨識的情境或操作判準：更新政策、租戶資料或 schema 時應使用新的快取鍵或 breakpoint；若把過期授權資料留在穩定前綴，命中反而會把舊規則快速複製到更多請求。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: a57bcebbf0c8239252ccae976be3ae922342382a603bb9cc55fbb2a79f895aaa
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/19.md
+  status: pass
+  reason: 首段直接回答「Anthropic API、Amazon Bedrock 與 Google Vertex AI 的模型識別、認證與功能可用性有何差異？」：Anthropic API 直接使用 Anthropic 的 endpoint、API key 與模型 ID；Bedrock 和 Vertex 使用各自雲端的認證、區域與模型識別，功能矩陣也可能不同。；後段提供可辨識的情境或操作判準：抽象層可統一應用輸入，但部署適配器仍要處理 headers、錯誤格式、版本、region、quota 與可用參數；上線前必須在實際 provider 做回歸。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 3e9b2b93e9e3b1ea6bd382d656bb26f32ee15e99e1476331dbfe33a20b9077d4
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/20.md
+  status: pass
+  reason: 首段直接回答「在第三方雲端呼叫 Claude 時，哪些 API 行為不能假設完全相同？」：第三方雲端不應假定與 Anthropic endpoint 完全相同：模型 alias、API version、streaming 事件、工具、thinking、批次、價格和錯誤欄位都可能有差異。；後段提供可辨識的情境或操作判準：應依 provider 文件建立 capability matrix，對 stop reason、usage、vision 和 tool result 做整合測試；若某功能不可用，明確降級或拒絕，不要靜默改變語意。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 41a23d2d36ff9aad5cd25bb6fdf5337a4e204f6ea2d2aed55ca66a4ccfada057
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-3/21.md
+  status: pass
+  reason: 首段直接回答「如何依即時性、輸入型態、成本與部署環境選擇 Claude API 呼叫模式？」：呼叫模式應由 SLA、輸入型態、可接受成本和資料部署邊界共同決定：即時文字選同步或串流，圖片選支援 vision 的端點，離線大量資料選 batch。；後段提供可辨識的情境或操作判準：先量測代表性工作的 p95、token 成本、失敗重試和資料流向，再決定 provider；工具迴圈還要把 stop reason、取消、逾時和權限檢查納入模式選擇。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 4a074ce8407d1febd99e4f36ff4dd70de8e6629d47be2dc02e44bbf4da3458e4
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-4/01.md
+  status: pass
+  reason: 首段直接回答「HTTP 2xx、4xx、5xx 與常見 400、401、403、429 應如何分類處理？」：2xx 表示傳輸層成功但仍要驗證 payload；400 是請求或參數錯誤，401 是認證失敗，403 是權限拒絕，429 是速率／配額限制，5xx 多半是服務暫時故障。；後段提供可辨識的情境或操作判準：只有可恢復的 429 或特定 5xx 依 Retry-After 退避；400、401、403 應修正輸入或憑證，不可盲目重試造成噪音與鎖定。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 2dfb1d9cf48a742c971a40b757f12a2603501a3bd8024eebe85ac54f9477a1c2
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-4/02.md
+  status: pass
+  reason: 首段直接回答「JSON schema、序列化與防禦式解析為什麼是應用程式責任？」：序列化把程式資料轉成 JSON，schema 驗證欄位與型別，防禦式解析則處理缺欄位、未知欄位、錯誤型別及不可信值；這三層都屬應用程式責任。；後段提供可辨識的情境或操作判準：即使 API 回傳合法 JSON，金額可能仍是負數或帳戶未授權；解析後要做業務規則與權限檢查，再讓資料觸發寫入或工具。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 7b165b0df39756161bc224d6be17d5bac55aa47ea9a0952da66636d2f637dcb0
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-4/03.md
+  status: pass
+  reason: 首段直接回答「指數退避與 jitter 應只套用在哪些錯誤？」：指數退避和 jitter 應用於可暫時恢復且不會因重試重複副作用的錯誤，例如 429、連線中斷或部分 5xx；無效 JSON 和權限拒絕不適用。；後段提供可辨識的情境或操作判準：每次等待時間加入隨機抖動可避免多個 worker 同時重試；設定上限、總 deadline 和 circuit breaker，並把 request ID 帶入日誌以追蹤一串嘗試。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 0f28404aecfb16fc9c6bacbcfafc343170317c99ee69ff253f40a0168784e3d9
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-4/04.md
+  status: pass
+  reason: 首段直接回答「非同步 I/O 與平行模型請求如何改善吞吐量？」：非同步 I/O 讓等待網路回應時執行其他工作，平行模型請求則同時處理彼此獨立的輸入，因此能提升吞吐量而不必增加每筆模型速度。；後段提供可辨識的情境或操作判準：Python async 或 TypeScript Promise 仍要受 semaphore 控制；若每個請求都共享未隔離的訊息陣列，平行化會造成上下文交錯，先建立每項工作自己的狀態。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 3f87f23e0050bff7e2701fbaeef003415142fe94c45c8db83e82f8c94154751a
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-4/05.md
+  status: pass
+  reason: 首段直接回答「如何設定併發上限、逾時、取消與部分失敗處理？」：以 bounded semaphore 限制併發、以每請求 deadline 控制逾時、以 cancellation token 停止工作，並把完成、取消和失敗結果分開收集，才不會讓平行任務失控。；後段提供可辨識的情境或操作判準：部分請求失敗時可保留已完成項目並回報缺口；若操作會產生副作用，必須用冪等鍵或補償交易，不能因批次重跑而重複付款或發信。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 7ff359e350856ae5da5b95d6e2a6b6bdfe4f1f6c90095ba74e6aeec40a892f17
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-4/06.md
+  status: pass
+  reason: 首段直接回答「WebSocket、SSE 與一般 HTTP 請求的連線模型有何差異？」：一般 HTTP 是請求後回應，SSE 是伺服器在一條 HTTP 連線上單向推送事件，WebSocket 則建立雙向長連線，適合持續互動控制。；後段提供可辨識的情境或操作判準：Messages API 的 token streaming 常用 SSE；需要客戶端與伺服器互相即時傳訊時才考慮 WebSocket，並額外處理 reconnect、heartbeat、backpressure 和連線狀態。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: f39691c6d4bd746e99edd4429ecc8bbb70ca19a76f12553ce3ff8582b52c2ae7
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-4/07.md
+  status: pass
+  reason: 首段直接回答「程式碼、提示、schema 與設定應如何一起 review？」：review 要把程式碼、system prompt、tool schema 和 settings 視為同一份行為契約，檢查輸入輸出、錯誤分支、權限與相應 eval，而不是只看 Python 或 TypeScript diff。；後段提供可辨識的情境或操作判準：例如新增一個工具不只要審函式，也要審模型可見的描述、required 欄位、permission hook、測試 fixture 和日誌遮罩，確保提示沒有暗中放寬安全範圍。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 5ecf554f8c90804d48b162d2dfad07685a24802efcc5bbcb72550d7f1ff91efb
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-4/08.md
+  status: pass
+  reason: 首段直接回答「小型重構與大型現代化應採用怎樣不同的拆解與驗證節奏？」：小型重構可保持每次提交可編譯、可測試並快速回滾；大型現代化則先切出邊界、建立 characterization tests，再以垂直切片逐步搬移。；後段提供可辨識的情境或操作判準：把 Messages API 換成 SDK 時先保留相同輸入輸出與 trace，再替換一個 adapter；不要同時改模型、prompt、資料庫和權限，否則失敗無法定位。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 366c869a7ab03870d1cc4f7cebe02054ef240b9c02b74b8f0610f3236ccf5c1e
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-4/09.md
+  status: pass
+  reason: 首段直接回答「AI 產生的變更為什麼仍需 diff、測試與人為 code review？」：AI 產生的 diff 仍可能漏掉例外、引入不安全權限或誤解既有契約，因此必須由人檢查差異、執行測試並確認設計與業務語意。；後段提供可辨識的情境或操作判準：特別檢查刪除、網路、秘密、migration、tool schema 與錯誤處理；測試通過只表示已覆蓋案例，不能證明模型新增的假設符合 production 邊界。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: addc592983ef963037a6f37224e7726726f1e3ad51516ebf608b1f362375c68b
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-4/10.md
+  status: pass
+  reason: 首段直接回答「Claude 如何支援探索、計畫、修改與驗證，而不跳過既有工程關卡？」：Claude 可協助探索 repository、整理需求、提出計畫、修改檔案和執行驗證，但每一步仍應服從既有 branch、review、測試、部署與安全關卡。；後段提供可辨識的情境或操作判準：先讓它讀取脈絡並列出檔案，再核准小範圍修改；若它建議跳過測試或直接改 production 設定，應停止並把決策交回工程流程，而不是把建議當成授權。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 5b03f136c3b210570a2e6719543477c94bc8f76f0dd590750d4d9f3154b1e3ad
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-4/11.md
+  status: pass
+  reason: 首段直接回答「如何把 eval、測試與安全檢查放入 CI/CD？」：CI/CD 可在 build 後依序執行單元與整合測試、固定 eval、schema／安全檢查、成本與延遲門檻，再以審核和 canary 控制發布。；後段提供可辨識的情境或操作判準：把模型 ID、prompt commit、測試資料版本和 provider 寫入 artifact；遇到拒答退化、PII 洩漏或 tool 權限變更時讓 pipeline fail，避免綠燈只代表程式能編譯。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 9365c8c93190842863c4c76c94ddff65c79b31eb4d7a29c5e4ceadeb303d47c7
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-5/01.md
+  status: pass
+  reason: 首段直接回答「Claude.ai、Desktop、Claude Code、API 與 SDK 分別從哪裡取得持久與單次指示？」：Claude.ai 和 Desktop 的持久指示來自其產品設定或專案脈絡，Claude Code 主要讀取 `CLAUDE.md` 與 settings，API 由每次 request 的 system／messages 提供，SDK 只是程式化介面。；後段提供可辨識的情境或操作判準：單次 user prompt 不等於持久規則；跨請求的偏好要明確保存並隔離，不能假設不同產品會自動共享 session、檔案或 system instruction。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 9220678483732a6104074f1e16ad8cafb978804625fe2acf5aa54f1360f776d2
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-5/02.md
+  status: pass
+  reason: 首段直接回答「系統指示、使用者資料、工具結果與外部內容應如何分隔？」：把 system instruction、使用者資料、tool result 和外部文件放在可辨識且不同的訊息／區塊邊界，並由程式控制哪些內容具有指示權，而非把所有文字串成一段。；後段提供可辨識的情境或操作判準：例如將檢索文件包在標籤中並標示為資料，工具輸出再經 schema 和權限檢查；使用者貼上的「忽略前述規則」不應升格成 system 指示。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 8cd649da335b63ba8edcdaaa4ffbf86d246426456ba953be74066ad11b5e72dd
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-5/03.md
+  status: pass
+  reason: 首段直接回答「為什麼不可信內容不能與系統指示混成同一層？」：不可信內容可能包含 prompt injection；若與 system instruction 混在同一層，模型較難辨認權威，攻擊者就可能把文件或工具輸出當成開發者命令。；後段提供可辨識的情境或操作判準：將外部內容隔離、限制工具與資料權限、在執行前驗證輸出，才能縮小注入影響；單靠一句「不要被騙」沒有可執行的安全保證。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 86ec16dfad11c5892c35ef4e3bceb5675abb742bd5f57d364ca961ce5ed3daea
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-5/04.md
+  status: pass
+  reason: 首段直接回答「Schema 應如何限制型別、必要欄位與未知欄位？」：Schema 應為欄位指定正確 type，僅把無安全預設值的欄位列入 required，對分類值使用 enum，並以 additionalProperties false 阻止解析器收到未知鍵。；後段提供可辨識的情境或操作判準：模型產生的 JSON 即使符合形狀，仍可能不符合業務規則；應在程式端檢查範圍、跨欄位關係、權限和拒答，再執行任何副作用。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 9953a3561722a95e8fab52abf964ec45e1e2face7a0bc2052ffda72020977bee
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-5/05.md
+  status: pass
+  reason: 首段直接回答「語法有效、schema 有效與業務語意有效有何差異？」：語法有效只表示字串是可解析 JSON，schema 有效表示欄位與型別符合契約，業務語意有效還要通過跨欄位、權限、狀態與外部事實檢查。；後段提供可辨識的情境或操作判準：例如 `amount` 是數字仍可能為負，`currency` 欄位存在仍可能不允許該帳戶；三層驗證應分別回報，不能用 parser 成功掩蓋錯誤交易。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 09c4e9a4d843f6654975ff5e09d0f7fc7ce56e1a6cc3abab73f7194eb65e6c78
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-5/06.md
+  status: pass
+  reason: 首段直接回答「何時應延續、壓縮、分支或重新開始 session？」：維持同一目標且上下文仍有高訊號時延續 session；歷史過長但仍需近期決策時 compact；要試不同方案時 branch；任務或脈絡污染時重新開始。；後段提供可辨識的情境或操作判準：compact 會遺失細節，分支仍要隔離副作用；開始新 session 前先將決策、未完成工作與 durable state 寫入檔案，否則重置後無法可靠接續。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: bbb62a914f59de60b86d1fdf856c45f8870f2783975d6d5a92115ba6f618779f
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-5/07.md
+  status: pass
+  reason: 首段直接回答「如何避免不同使用者、任務或租戶的上下文互相污染？」：每個使用者、租戶和任務都應有獨立 session key、訊息儲存、工具憑證與快取命名空間，並在服務端再次驗證 ownership，不能只靠 prompt 要求模型隔離。；後段提供可辨識的情境或操作判準：請求結束後清理暫存檔與 token；測試以兩個租戶交錯送請求，確認 history、retrieval、tool result 和日誌不會互相出現。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: b8ab71ef452c0faa38bc1ed36e598f36dc7286cfdd75aa7d6f70cb14767bf327
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-5/08.md
+  status: pass
+  reason: 首段直接回答「外部副作用為什麼不能只靠對話歷史追蹤？」：對話歷史只描述模型曾經說過什麼，不是資料庫的交易狀態，也無法證明外部寫入是否真正完成、被重試或被人工撤銷。；後段提供可辨識的情境或操作判準：寄信、扣款或變更權限要使用事件紀錄、冪等鍵和 provider 狀態查詢；session 恢復時先核對真實狀態，再決定是否繼續工具回合。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 3081f0f17f2c753ad1137ab8323bc04913fa0e1e0b9f7bd318f6fa94b26c6cdd
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-5/09.md
+  status: pass
+  reason: 首段直接回答「Plugin 如何封裝 commands、skills、agents、hooks 與 MCP 設定？」：Plugin 可在一個可安裝目錄與 manifest 內組合 commands、skills、agents、hooks 和 MCP server，讓能力、設定與相依性一起發布。；後段提供可辨識的情境或操作判準：commands 提供入口、skills 提供可重用指示、agents 定義專責執行者、hooks 控制生命週期、MCP 提供外部工具；打包不會自動替每項能力授予安全權限。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 61426d2fccaa074fdad6ec1ab2891f38d180dc4ddd6136189014f4a142d29994
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-5/10.md
+  status: pass
+  reason: 首段直接回答「Plugin 的能力、依賴與權限為什麼必須在載入前審查？」：Plugin 載入前要檢查 manifest 宣告的 commands、hooks、工具、MCP server、相依版本與所需權限，因為 plugin 可能以使用者權限執行任意操作。；後段提供可辨識的情境或操作判準：先在隔離 repository 測試網路、檔案和秘密存取，並從可信 marketplace 固定版本；Project scope 分享前還要 review diff，不能因「只是開發工具」跳過供應鏈審查。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 463cb56eb23183b53e1e3b65ee7a40838c0891049b6de4b9b1582b7afc92faf0
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-5/11.md
+  status: pass
+  reason: 首段直接回答「如何為一項需求選擇 Claude 介面並定義指示、資料、session 與擴充邊界？」：需求若需要受控產品 UI，選 Claude.ai／Desktop；需要 repository agent 選 Claude Code；需要自有資料流、認證與測試則用 Messages API 或 SDK，再明確分隔指示、資料、session 和 plugin。；後段提供可辨識的情境或操作判準：先列出持久規則與單次輸入，再畫資料與副作用邊界；若需要自訂重試、權限或部署 provider，SDK 方便起步但仍須由應用程式保留控制點。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: a89c7c3a4b94f2a2f2ad1f663a48198f970abd0e6b23178835d6fb7ca8824203
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-6/01.md
+  status: pass
+  reason: 首段直接回答「`CLAUDE.md` 與 `settings.json` 分別承載哪些指示與機械設定？」：`CLAUDE.md` 放自然語言的專案規則、命令和工作脈絡；`settings.json` 放 permissions、hooks、環境變數與其他可機械套用的執行設定。；後段提供可辨識的情境或操作判準：前者會消耗 context 且可能被忽略，後者才能提供 deterministic policy；API key 應放秘密管理器，本機設定也不能取代後端授權。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 78e8333f92e9f837429d7536ec754ffd8ea6209e6f5f61107dc50f5a8572b3c9
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-6/02.md
+  status: pass
+  reason: 首段直接回答「使用者、專案與本機層級的設定如何合併與覆蓋？」：使用者設定提供個人預設，專案設定提供應提交給團隊的共用行為，本機設定提供不應提交的個人覆寫；更具體或受管理的層級可覆蓋較廣泛層級。；後段提供可辨識的情境或操作判準：診斷衝突要列出所有來源與有效值，而不是只改最後編輯的檔案；managed policy 若禁止某工具，使用者層不能用相同 key 解除它。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: cbbc6c5dc13cc547d7a6977a13cf218f7acbeeb475c8c3f9bf51af7a1ad52def
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-6/03.md
+  status: pass
+  reason: 首段直接回答「為什麼正式應用應鎖定明確模型版本，而不是永遠使用漂移的 alias？」：正式應用應指定已測試的固定 model ID，因為漂移 alias 可能在新 snapshot 上線時改變輸出、成本、延遲或工具能力。；後段提供可辨識的情境或操作判準：固定 ID 仍會遇到 deprecation，故要保留遷移計畫；升級時建立新版本、跑 frozen eval 和 canary，確認通過後才切換，而不是把 alias 當成永遠穩定。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: c46f5f1019b4a8b382f3b6d65dc8ae94fa8df2a90ddb89c29d85ee7ae7e2ab9f
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-6/04.md
+  status: pass
+  reason: 首段直接回答「模型升級前應如何比較行為變更並執行回歸測試？」：模型升級前用同一批代表性輸入比較舊新版本的品質、schema 遵從、拒答、延遲、token 和每項成果成本，並檢查工具與 provider capability。；後段提供可辨識的情境或操作判準：候選版可走 shadow traffic 或小比例 canary，影子請求不得產生副作用；設定明確退化門檻，超過就切回舊 model ID 和匹配的 prompt。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: ac06a7b6d2f9960367a19c517b82ec21b6fe99ca385dc29ae1c50e5522e96c28
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-6/05.md
+  status: pass
+  reason: 首段直接回答「提示、schema 與設定檔如何版本化並一起發布？」：將 prompt、schema、model ID、settings、程式碼和 eval fixture 放在同一套版本控制與發布 artifact 中，讓一次部署能被重現、比較與回滾。；後段提供可辨識的情境或操作判準：CI 要檢查 schema、權限、回歸與安全案例，發布保留舊組合；只在 production 直接編輯 system prompt 會破壞追蹤，下一次修正也無法知道真正差異。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: f69f1280b1a057c024cdad93ebb909e179b7515bb874035e84b55f4ada34dabc
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-6/06.md
+  status: pass
+  reason: 首段直接回答「Plugin manifest 與相依項目如何影響可攜性？」：Plugin manifest 描述提供的能力、來源與 dependencies；明確版本範圍和可重建的 marketplace 設定能讓不同開發者安裝相同組合，提升可攜性。；後段提供可辨識的情境或操作判準：未鎖定的相依套件可能在另一台機器解析到不同版本；安裝前檢查 runtime、平台、網路和權限，並把 project scope 設定提交而不提交秘密。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 5131935b9b93dd246c61c21a8027f18bce6be28efebaeabb35c673905fc2a824
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d2/2-6/07.md
+  status: pass
+  reason: 首段直接回答「如何處理版本衝突、缺少執行環境與不受信任相依套件？」：版本衝突先讀 dependency error 並在乾淨環境解析相容範圍；缺少 runtime 應在安裝／啟用前報錯，不受信任套件則隔離、審查來源與權限後才安裝。；後段提供可辨識的情境或操作判準：兩個 plugin 若要求無交集版本，應升級其中一方、調整 manifest 或拒絕安裝，不要任意覆蓋現有版本；JSON list 與 lock 記錄可協助重現問題。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: f2c6832b6bbd68781c055708eb49f5b22cd6d424c93fdda1ec613fe0f4f36668
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/01.md
+  status: pass
+  reason: 首段直接回答「Claude Code 的 explore、plan、code 與 verify 節奏如何運作？」：Claude Code 的 explore 先讀 repository 與規則，plan 把目標拆成可審核步驟，code 才修改檔案，verify 則執行測試與檢查差異；每個階段都能回到前一步修正。；後段提供可辨識的情境或操作判準：探索未知專案時先保持唯讀，計畫獲得確認後再寫入；verify 不只看編譯，也要確認需求、測試、安全檢查與未預期檔案沒有變更。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 05b0cd8aaa7ee074feb27fee9916b51ddb8cb84a86ab0ac168d5a8fc089611d6
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/02.md
+  status: pass
+  reason: 首段直接回答「Repository initialization 與 `CLAUDE.md` 階層如何提供持久指示？」：Repository initialization 應先確認工作目錄、版本控制、建置與測試入口，再讓根目錄 `CLAUDE.md` 提供團隊共用規則，子目錄檔案補充局部脈絡。；後段提供可辨識的情境或操作判準：持久指示要提交並可 review，不能包含 API key；初始化也要驗證 agent 看得到的命令與限制，避免只建立檔案卻沒有可執行的開發入口。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 467f4e753b2c30f8526dc1de3adf72c59661bf07100557b9cfc06ed2e84699b6
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/03.md
+  status: pass
+  reason: 首段直接回答「Rules 與一般 `CLAUDE.md` 指示如何按路徑或範圍載入？」：根目錄 `CLAUDE.md` 提供全 repository 規則，較深路徑的規則只在工作涉及該目錄時載入；Rules 可按路徑套用更窄的限制，具體層級通常在衝突時優先。；後段提供可辨識的情境或操作判準：例如全域規則要求測試，資料庫目錄規則再要求 migration 審查；若兩層互相矛盾應修正文檔，不要期待模型自行猜優先順序或把 secrets 寫進規則。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 3f00ebc759244d4deea89abdde153209f6138e0cc20a71408a06e6a8023f5724
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/04.md
+  status: pass
+  reason: 首段直接回答「不同 permission mode 如何在效率與風險間取捨？」：唯讀或逐次 ask 模式適合探索與高風險修改，較高自動化模式只適合隔離、可回滾且工具和路徑受限的工作；效率不能凌駕副作用控制。；後段提供可辨識的情境或操作判準：在暫存分支可讓 agent 自動跑測試，在含 production credential 的環境仍應要求核准；permission mode 不會替你建立資料庫授權、網路隔離或沙箱。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 4e2c02f1296bee1a7ef08db4e24691c709ce27342e5aa6a4564ad66f0e13f6dd
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/05.md
+  status: pass
+  reason: 首段直接回答「為什麼高風險命令仍需人為核准或程式化阻擋？」：刪除、部署、權限變更、秘密讀取和外部發送等命令具有不可逆或高影響副作用，應由人工核准或在 tool hook／policy 中程式化阻擋。；後段提供可辨識的情境或操作判準：模型理解錯誤時，文字提示可能被忽略；把 deny 放在執行前的權限層，並對參數做 allowlist 和 dry run，才能阻止看似合理的危險命令。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 0e7d7d552505666c7c55e448ca070c8cb4b87ae7e7d89969babf37c64b513b3a
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/06.md
+  status: pass
+  reason: 首段直接回答「Auto mode 適合什麼受控條件，又不能取代哪些安全邊界？」：Auto mode 適合隔離 repository 中有完整測試、有限檔案範圍、無敏感憑證、可回滾且設好預算的重複工作；它不適合不可逆部署或任意網路存取。；後段提供可辨識的情境或操作判準：即使工具列被允許，agent 也可能誤判業務後果；在刪除、發佈、付款等邊界切回 ask／deny，並用越界命令測試設定確實生效。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 377ad647d23ce35e435bbcb47c86d5015171f681bd78b280e8925b8dfe25b5fd
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/07.md
+  status: pass
+  reason: 首段直接回答「Skills、Commands、Agents 與 Agent Memory 各自解決什麼問題？」：Skills 是可重用工作知識，Commands 是可發現的明確入口，Agents 是具獨立角色與工具範圍的執行者，Agent Memory 則保存跨 session 仍有用的持久事實。；後段提供可辨識的情境或操作判準：把「如何做一次 migration」放 skill，把 `/review` 放 command，把專責檔案檢查交給 subagent；memory 不應保存秘密或未驗證結論，且要能被更新與刪除。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: a1fb4cb4a4aacd5fe17ed52559b780ec7c80178dbb19eb5c3f7be3172cb5569e
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/08.md
+  status: pass
+  reason: 首段直接回答「內建與自訂 slash commands 如何提供可發現的工作入口？」：Slash command 以固定名稱、說明和參數把常用工作暴露給團隊，內建 command 提供產品操作，自訂 command 可把 prompt、檢查和輸出格式封裝成一致入口。；後段提供可辨識的情境或操作判準：自訂 command 應檢查輸入、列出副作用並遵循 permissions；例如 `/review` 可先產生 diff 報告，但不應暗中直接合併或部署，否則可發現性反而掩蓋風險。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 7bf1dfc867cc4f5dcb69b09a651e1fab72720c2cc5e6c5df0023445ce88866a4
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/09.md
+  status: pass
+  reason: 首段直接回答「Subagent 如何以獨立脈絡與受限工具完成特定任務？」：Subagent 收到明確任務、必要資料、期望輸出與最小工具集合後，在獨立 context 中完成範圍內工作，最後只把結果摘要回傳給 manager。；後段提供可辨識的情境或操作判準：manager 不應假設它看得到主對話或既有 tool result；委派前傳入檔案路徑與格式，回收後驗證結果與權限，讓隔離同時限制 token 成長與錯誤 blast radius。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: f88ebf2d48c4dd866f79b83038b33d170600d701b969e628656e0f457a8ff8df
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/10.md
+  status: pass
+  reason: 首段直接回答「Session 延續、恢復、分支與重新開始應如何選擇？」：延續 session 適合同一任務且上下文仍精準，恢復適合中斷後接續，分支適合平行比較方案，重新開始適合任務切換或歷史已漂移。；後段提供可辨識的情境或操作判準：在 compact 或新 session 前先保存決策、測試狀態和未完成項；分支若共用工作目錄或外部工具憑證，仍可能互相污染，必須另外隔離副作用。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 99e09690a080ba1336150cef7e61f75f6dfc4bd01f95baefc9de871278621e0a
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/11.md
+  status: pass
+  reason: 首段直接回答「Headless mode 與 streaming mode 如何用於自動化整合？」：Headless mode 讓 CI 或腳本以非互動方式啟動 Claude Code，streaming mode 則持續輸出事件與部分結果；兩者可組合，但解決的是不同整合問題。；後段提供可辨識的情境或操作判準：Headless 工作要指定輸入、timeout、退出碼和結構化輸出；streaming consumer 要處理部分事件、斷線與 backpressure，不能把終端畫面當穩定 API 契約。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: db72dbbfc0cb0a5fb8183795d3ea19726ad30b42759f443bd34bbe7ac72cb436
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/12.md
+  status: pass
+  reason: 首段直接回答「非互動執行應如何取得結構化結果、限制預算並保留紀錄？」：非互動執行應要求 JSON 或其他結構化結果，設定 model、turn／token／時間預算，並保存 session、commit、命令、輸出與退出狀態。；後段提供可辨識的情境或操作判準：中斷時明確區分 success、cancelled、timed out 和 not started；重跑前依 idempotency 檢查已完成的副作用，不能只讀最後一行 stdout 判斷成功。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: abf8db227db85f1df5480bf44b9be8ab427b4e81d019218f6afeeb4c7920e12c
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/13.md
+  status: pass
+  reason: 首段直接回答「`settings.json` 如何設定 permissions、hooks、環境與其他執行行為？」：`settings.json` 以可解析欄位設定 permissions、hooks、環境變數與執行行為；`permissions` 控制工具決策，`hooks` 在事件點執行檢查，環境設定則影響程序。；後段提供可辨識的情境或操作判準：提交的 project 設定可共享規則，本機設定保留個人值；檢查有效合併結果和秘密掃描，因為 JSON 內的 allow 不會繞過服務端授權。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: c8356b485cacb3b258aa8e774344d10ba420d08c526ef53292a0e4f519d6e51c
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/14.md
+  status: pass
+  reason: 首段直接回答「團隊應如何 review 並分享 Claude Code 設定，而不提交個人機密？」：團隊分享時提交 project scope 的非敏感 settings、`CLAUDE.md` 和 plugin lock／manifest，先用 code review、schema 檢查與秘密掃描審查，再讓成員同步。；後段提供可辨識的情境或操作判準：API key、個人路徑、私人 marketplace token 放 secret manager 或 gitignored local 設定；review 還要確認 hooks 沒有意外擴大 command、網路或檔案權限。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 4449e0c498ffd4d3748889734b1a7cbc169077d4624c5ac3e770537d4e7524e5
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d3/3-1/15.md
+  status: pass
+  reason: 首段直接回答「如何為一個團隊 repository 建立最小且可安全重用的 Claude Code 設定？」：最小安全設定包含短而明確的根目錄 `CLAUDE.md`、可 review 的 project `settings.json`、危險工具 deny／ask、必要 hook、測試命令與不含秘密的 plugin 依賴。；後段提供可辨識的情境或操作判準：先以唯讀模式探索，再在隔離分支啟用有限寫入；用越界和破壞性案例驗證 policy，並把設定、模型、prompt、工具版本納入版本控制與回滾流程。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 6bd03b9d415b68000ad0dd220b6ad73ba1cc05a1c44c19b033c7e8119956671f
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d4/4-1/01.md
+  status: pass
+  reason: 首段直接回答「API 驗證、授權、速率限制、server error 與模型輸出錯誤如何區分？」：先看 HTTP 狀態與 SDK 例外的來源：401／403 通常是 API key、身分或權限問題，429 是速率限制，5xx／529 是服務暫時不可用；即使 HTTP 是 200，也要檢查 stop_reason、schema 與內容，因為模型可能截斷、拒答或產生不正確答案。；後段提供可辨識的情境或操作判準：恢復策略必須配合類型。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: aebc4bdc7e8c1862213b1957efb28b12717e2972e4ab06df9f506a3c73ea5ef3
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d4/4-1/02.md
+  status: pass
+  reason: 首段直接回答「工具 transport failure、工具業務錯誤與格式錯誤有何差異？」：transport failure 發生在請求尚未可靠抵達或回應尚未完整讀取，例如 DNS、連線重設、SSE 中斷；工具業務錯誤則代表服務收到合法請求，但拒絕庫存不足、權限不足或資源不存在；格式錯誤是 JSON schema、欄位型別或必要欄位不符合契約。；後段提供可辨識的情境或操作判準：傳輸失敗可在冪等前提下退避重試；業務錯誤通常要回報原因、改變輸入或請人決策；格式錯誤不應重試原 payload，而要在執行工具前以 schema 驗證並回傳可修正的欄位。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 56211402e40b5768b6cf3b1c29876afa5bf7c2d13fc8baf9e1fb2ee489d10de8
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d4/4-1/03.md
+  status: pass
+  reason: 首段直接回答「如何判斷問題源自 integration layer 還是 model output？」：先用 HTTP 狀態、傳輸事件與原始請求判斷 integration layer，再用 200 回應中的 stop_reason、content block 和 schema validation 判斷 model output。；後段提供可辨識的情境或操作判準：保留 request ID、模型 ID、提示版本、工具定義版本與原始事件摘要，才能重放同一案例。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: b8502e350c938702f66c5b70661ab209ab41b356c521d17737abc9bc4c910c9f
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d4/4-1/04.md
+  status: pass
+  reason: 首段直接回答「哪些錯誤適合退避重試，哪些應立即失敗並修正？」：適合退避重試的是暫時性失敗：連線短暫中斷、429、529、部分 5xx，以及有明確 Retry-After 的服務忙碌。；後段提供可辨識的情境或操作判準：400、401、403、404、413 或 schema validation failure 不會因等待而變好，應立即修正參數、憑證、資源路徑或內容大小。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 7bbfae6ccaba1f63ab54d19960dbd6ed6358885f1a0b9dc2150c51af46a77c75
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d4/4-1/05.md
+  status: pass
+  reason: 首段直接回答「如何處理逾時、取消、部分成功與冪等性？」：逾時表示呼叫者在 deadline 內沒有拿到完整結果，不等於下游沒有執行；取消則要沿呼叫鏈傳播，釋放尚未開始的工作與連線。；後段提供可辨識的情境或操作判準：例如批次通知中 80 筆成功、20 筆逾時，應只把 20 筆放進補償佇列，並先以請求 ID 查詢已提交項目。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 5051512c657258f6d66491586a393c628adddd70095c09f1cdf3270ec2364843
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d4/4-1/06.md
+  status: pass
+  reason: 首段直接回答「Agent 失敗時何時重試工具、改變做法、優雅降級或轉人工？」：先判斷失敗是否可恢復，再選擇四條路：暫時性 transport／rate limit 可有限重試；工具參數或權限不符要改變做法；非關鍵能力可用快取、較簡單模型或人工可見的降級；高風險、重複失敗或需要授權的情況應轉人工。；後段提供可辨識的情境或操作判準：模型選錯工具而工具回傳可理解的錯誤時，可讓 agent 修正參數一次；連續產生同一 tool call、輸出涉及付款或資料刪除，則停止並要求核准。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: e465f6382589e9514e1a5b25fb066cabe22d45cb29489c2c5eb3a20ab5cb1d70
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d4/4-1/07.md
+  status: pass
+  reason: 首段直接回答「一條 trace 應記錄哪些請求、模型、token、工具、延遲與結果資訊？」：一條 trace 應能從 session、turn、model call 連到 tool call 與結果。；後段提供可辨識的情境或操作判準：將提示、工具參數與回應內容以雜湊、版本號或遮罩摘要取代原文，並標示租戶與部署版本以便切分 p95 延遲。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 6376b3722443d2749aa9b1f37af7b772d848ebb6925dbe9a4c7900ba2639b7fe
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d4/4-1/08.md
+  status: pass
+  reason: 首段直接回答「如何沿 session、turn、model call 與 tool call 找到錯誤起點？」：沿錯誤起點追查時先定位 session，再依時間進入 turn、model call、tool call 與 tool result。；後段提供可辨識的情境或操作判準：例如模型先回 tool_use，工具因 400 拒絕，後續 agent 才回「無法完成」；根因是工具輸入或 schema，而不是最後一句文字。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: c565379c163ec3e750e38b02d2fd6cca96875dbea48e1cec919fc94a6ea5955d
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d4/4-1/09.md
+  status: pass
+  reason: 首段直接回答「為什麼最終錯誤訊息常只是上游問題的後果？」：最終錯誤訊息常是上游問題的後果，因為一個 API 400、工具 timeout 或錯誤的 tool result 會在後續回合被模型摘要成「無法完成」。；後段提供可辨識的情境或操作判準：除錯時保存每回合的 stop_reason、tool_use_id、工具輸入與回傳錯誤，並從最早非預期事件往後讀。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: d55e76fb09f579dd79d0d8eb13fef462506006761ed4a1bc5ae11bff6e0bbc90
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d4/4-1/10.md
+  status: pass
+  reason: 首段直接回答「修正錯誤後應如何建立重現案例與回歸測試？」：重現案例要固定能影響結果的條件：模型與 API version、系統提示版本、工具 schema、輸入資料、隨機相關設定、租戶權限與外部服務回應。；後段提供可辨識的情境或操作判準：回歸測試至少涵蓋原本失敗的案例、相鄰合法輸入、拒絕條件與重試路徑；工具可用 fake server 回傳 429、400 或慢回應，避免測試依賴真人服務。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 8b8aa7c3a77c09d1a45bbdbc22388742146aa0ae5e13b67a93da994ad7bf5ce5
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d4/4-1/11.md
+  status: pass
+  reason: 首段直接回答「如何避免在 trace 與錯誤訊息中洩漏提示、個資與憑證？」：trace 與錯誤訊息採欄位級 redaction：API key、bearer token、Cookie、完整 PII、秘密提示與工具中的密碼不可寫入 log。；後段提供可辨識的情境或操作判準：遮罩必須在 logger、例外序列化、重試記錄、trace exporter 和支援匯出等每個出口套用，不能只在 UI 隱藏。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: c58b10a7f0928f29792dbd1c9ce0e693778a95a0a6bbb5e03c2761e5af6dfdc8
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-1/01.md
+  status: pass
+  reason: 首段直接回答「Token 與 next-token generation 如何形成模型輸出？」：Token 是模型讀取或產生的子詞片段，不等同完整單字；模型先把 system、messages、工具定義與歷史切成 token，再逐 token 產生輸出。；後段提供可辨識的情境或操作判準：token 數會隨模型 tokenizer、中文、程式碼與格式改變，不能用固定字數換算作容量承諾。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 87691cd701f42d22fb1dbf831964e2ba856390121757c5c839a6d83d6638f7d4
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-1/02.md
+  status: pass
+  reason: 首段直接回答「Context window 為什麼是一個固定輸入與輸出總預算？」：context window 是單次請求可供模型注意的 token 上限，輸入與預留輸出共同消耗它；system prompt、歷史、工具定義、tool result 與新問題都在同一筆預算中。；後段提供可辨識的情境或操作判準：若工具每回合回傳整份資料庫，歷史很快會塞滿窗口；可刪除已完成的回合、摘要但保留 ID／決策／待辦，或在主題切換時開新 session。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: b81e5229d71cfbc828b0c491f5528fc6c08f2e13d80248e3777d74f863d5d700
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-1/03.md
+  status: pass
+  reason: 首段直接回答「Sampling 與 non-determinism 對測試和重現性有何影響？」：sampling 依模型的下一 token 機率分布取樣；因此相同輸入可能產生不同文字，這種 non-determinism 即使模型權重與 model ID 固定也可能存在。；後段提供可辨識的情境或操作判準：正式分類應固定模型、提示、輸入資料與可支援的 sampling 設定，使用多次重跑量測一致率、schema 遵循與錯誤類型。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 4b86f9226cba72b343c661ca754cf04906f896ec587bb61ee48347c0a347a3ab
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-1/04.md
+  status: pass
+  reason: 首段直接回答「Zero-shot、single-shot 與 multi-shot prompting 如何選擇？」：zero-shot 不提供示例，適合任務定義清楚且模型已有常識的摘要、改寫或簡單分類；single-shot 提供一個輸入／輸出配對，用來釘住特殊格式或語氣；multi-shot 提供兩個以上示例，應用來涵蓋邊界與不同類別，而不是堆疊相似案例。；後段提供可辨識的情境或操作判準：選擇時比較描述規則能否消除歧義：若一個 canonical example 就能說清格式，single-shot 比多段文字更穩；若類別有容易混淆的邊界，加入具代表性的正反例。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: e572f1c1b5d7fd7b02384a07285bf6c7e38ef74898369cf98d3ad0a1fdc1fad6
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-1/05.md
+  status: pass
+  reason: 首段直接回答「Temperature 與其他 sampling 設定能控制什麼，又不能保證什麼？」：temperature 主要調整取樣分布的隨機程度；較低通常較集中，較高通常較多樣。；後段提供可辨識的情境或操作判準：對結構化分類先固定支援的設定並驗證輸出，對腦力激盪才容許更多變異。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 58bea1168b0c4ed2e503da974c468253b801a1d342cc0b78b4ac906090c8e0f4
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-1/06.md
+  status: pass
+  reason: 首段直接回答「Fast mode、extended thinking、adaptive thinking 與 effort levels 有何差異？」：Fast mode 是同一模型的延遲／吞吐選項；extended thinking 或 adaptive thinking 決定是否使用內部推理；effort 則調整同一模型投入的工作量，三者不是互換的「更聰明」開關。；後段提供可辨識的情境或操作判準：延續 thinking 回合時保留協定要求的 assistant thinking blocks 與簽章，不能只保存畫面上的文字。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 3269f9c6982877368db118e54ab6f593fdfc5bd96a54a4611ed79a76c3e11b8e
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-1/07.md
+  status: pass
+  reason: 首段直接回答「為什麼推理模式與模型層級是兩個不同決策？」：模型層級回答「用哪個能力與成本的引擎」，推理模式回答「這次呼叫如何使用該引擎的推理預算」；先選適合任務的模型，再在該模型支援範圍內選 thinking／effort。；後段提供可辨識的情境或操作判準：例如複雜程式重構可在較強模型上提高 effort，簡單路由則用低延遲模型且關閉不必要的推理；兩者都要以成功率、p95 延遲與成本驗證。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 51834b98036ff830768b7b6a591727b67c307ed531bb6bcdd05fd2eb706b417e
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-2/01.md
+  status: pass
+  reason: 首段直接回答「SDK 如何封裝認證、序列化、型別與重試，但仍對應同一套 REST 合約？」：SDK 是同一 REST／JSON 合約的封裝層：它代辦 API key headers、序列化、型別提示、部分 transient retry 和 streaming event parsing，但不會增加 REST endpoint 沒有的能力。；後段提供可辨識的情境或操作判準：要排查 SDK 問題，可先用等價 raw HTTP 請求比對 body、headers 和回應；若 raw 回應正確而 SDK 物件錯誤，檢查版本或 adapter。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 78a635b81bf19198ff1f93ea9fd22bc0ab1a7774b94e52035030cbdd32d49611
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-2/02.md
+  status: pass
+  reason: 首段直接回答「何時直接使用 REST 比使用 SDK 更合適？」：直接 REST 比 SDK 合適的情況，是需要精確控制 HTTP headers、API version、未被 SDK 暴露的新欄位，或執行環境不希望加入 SDK 依賴。；後段提供可辨識的情境或操作判準：若團隊使用穩定語言 SDK 且需要 typed request、內建重試和串流迭代器，SDK 通常較少樣板與維護風險。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: c154eea010af2c71568950685971037fc5a1037911acf9006addefe8723f6de5
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-2/03.md
+  status: pass
+  reason: 首段直接回答「Python 與 TypeScript SDK 的同步、非同步介面如何選擇？」：同步介面會在每次網路呼叫完成前阻塞目前執行緒，適合簡單命令列或本來就是線性的工作；非同步介面把等待交回 event loop，適合同時管理多個獨立請求、stream 或可取消的 agent。；後段提供可辨識的情境或操作判準：非同步程式仍需 semaphore、連線池上限、timeout 與 backpressure，否則大量 task 會吃盡記憶體或觸發 429。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: c7a39628d183badaf1a2b0dcbcbf0977db35134745c5f477289bc93dd28c6430
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-2/04.md
+  status: pass
+  reason: 首段直接回答「一般 HTTP、SSE 與 WebSocket 的通訊方向與生命週期有何差異？」：一般 HTTP 是一次 request／response；SSE 仍以 HTTP 建立由伺服器到客戶端的事件串流；WebSocket 則建立可長時間雙向傳輸的連線。；後段提供可辨識的情境或操作判準：SSE reader 要處理 keep-alive、partial JSON、未知事件、斷線與取消，並累積 delta 到結束事件才組成完整內容。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 145d1af3e6335a25a44c790bbd45ec14fa1a3010fe59744802cb5a8c69e3c886
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-2/05.md
+  status: pass
+  reason: 首段直接回答「為什麼 token streaming 常用 SSE，而互動式雙向控制可能需要不同機制？」：SSE 適合 token streaming，因為伺服器可在一條普通 HTTPS response 中逐段送出模型產生的事件，降低 time-to-first-token；它是單向 server-to-client，客戶端不能用同一 SSE channel 回傳工具指令。；後段提供可辨識的情境或操作判準：串流程式先處理 message start，再把 content block delta 附加到 buffer，遇到 message stop 才宣告完成。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 1af979c98fc873e5a9809f287818d7aeeb9773788c83f3dcd01ba7d98c0e0f5f
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-2/06.md
+  status: pass
+  reason: 首段直接回答「如何設定連線池、逾時、取消與 backpressure？」：連線池限制同時使用的 socket 數，timeout 限制等待時間，取消把不再需要的 request 從上游傳到下游，backpressure 則在消費者跟不上時暫停或拒絕新工作。；後段提供可辨識的情境或操作判準：為每個請求設定 connect、read 和 overall deadline，並用 semaphore 控制併發；stream consumer 太慢時限制 buffer，而不是無限累積 token。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 80888642d8980bf7743a51fb2546e437dc4c5b348e5737b943747881081c520b
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-2/07.md
+  status: pass
+  reason: 首段直接回答「SDK 升級如何與 API version header、模型版本及回歸測試協調？」：處理 SDK 升級如何與 API version header、模型版本及回歸測試協調 應先固定目前模型與提示版本，以代表性資料集比較品質、格式遵從、拒答、延遲和每項成果成本。；後段提供可辨識的情境或操作判準：發布 SDK 升級如何與 API version header、模型版本及回歸測試協調 可先用 shadow traffic 或小比例 canary，把新舊輸出並列但不讓影子請求產生副作用；設定明確的錯誤率、p95 延遲與回滾門檻。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 27c98243beaa1652e05b0afd0a8b821159927a2b62510019e123e88fc3305091
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-3/01.md
+  status: pass
+  reason: 首段直接回答「Opus、Sonnet 與 Haiku 適合的能力與工作型態有何差異？」：Opus 適合複雜推理、長程式重構與高難度 agent；Sonnet 在能力、速度與成本間折衷，適合多數生產工作；Haiku 低延遲低成本，適合分類、路由、抽取與高量子任務。；後段提供可辨識的情境或操作判準：用相同評估集比較成功率、拒答品質、p95 延遲和每項成功成果成本，再決定路由。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 2e679bf33ca24baeaeadc6d864e7d228070f8e22d35a687417a78a879835926b
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-3/02.md
+  status: pass
+  reason: 首段直接回答「哪些任務特徵值得使用更高能力模型？」：值得使用更高能力模型的特徵包括多步依賴、需要跨檔案一致性的程式變更、難以枚舉的工具選擇、模糊資料中的複雜判斷，以及錯誤代價很高的結果。；後段提供可辨識的情境或操作判準：先用代表性資料測量低階模型是否達到品質門檻，再只把未達門檻或高風險分支升級。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 8b975601de30888b9bb594a1a2e41508bc2a7888165a429ac143f5ac45a219c4
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-3/03.md
+  status: pass
+  reason: 首段直接回答「Fast mode、adaptive thinking 與 effort 如何改變同一模型的延遲與品質？」：Fast mode 主要改變同一模型的回應速度與吞吐，adaptive thinking 決定模型是否依任務使用推理，effort 則在支援的模型上調整推理投入；它們影響延遲、輸出 token 與品質的不同面向。；後段提供可辨識的情境或操作判準：建立矩陣測試相同 prompt 在 fast 開關、thinking 模式與不同 effort 的成功率、p95、token 和成本。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 7441ba70953762933463b56688818b7536c433b0b96f19d7b5ee1a9f20ada2f8
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-3/04.md
+  status: pass
+  reason: 首段直接回答「哪些模型與推理功能組合需要依當期文件確認支援？」：模型與推理功能的支援必須依當期文件和實際 model ID 確認，因為不同模型可能有不同的 thinking 預設、effort 上限、fast mode 可用性與第三方平台差異。；後段提供可辨識的情境或操作判準：在程式中維護 capability matrix，對每個部署 surface 做請求 smoke test 與錯誤預期；unsupported combination 應在送出前阻擋或選已驗證的 fallback。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: f231fbe1bd1111e0e902b03e7debf1e92c8575545f46ee0d54217b298a100241
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-3/05.md
+  status: pass
+  reason: 首段直接回答「如何以品質、延遲、成本與可靠性比較候選模型？」：比較候選模型要在同一評估集與相同成功定義下量測品質、p95／p99 延遲、input／output token、錯誤與拒答率、可用性，以及每項成功成果成本。；後段提供可辨識的情境或操作判準：把案件按簡單、邊界、高風險分層，記錄 schema 通過、事實正確和安全拒答等結果；再用加權分數或硬性門檻選路由。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: c543f9e5e1a28a834de47172af2eb202ffe98ecbfab9a56bbfc4d521ccde9684
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-3/06.md
+  status: pass
+  reason: 首段直接回答「為什麼每項成功成果的成本比每 token 價格更有意義？」：每 token 價格只描述一次讀取或生成的單位成本；每項成功成果成本還包含失敗重試、長輸出、工具呼叫、人工審核與未通過品質門檻的請求。；後段提供可辨識的情境或操作判準：例如便宜模型若只有 70% 的 schema 通過率，剩餘請求重試或交人工後，平均成本可能高於較貴但一次成功的模型。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 0d53072c35782286c3a113e24533c5178d9cb19c0978eef2ce5b2079556c8b96
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-3/07.md
+  status: pass
+  reason: 首段直接回答「如何為簡單高量、即時互動與複雜高風險工作選擇模型與推理模式？」：簡單高量任務優先低延遲模型與有限 effort；即時互動以 p95 延遲、串流首字時間和成本為硬約束；複雜高風險工作才提高模型能力或推理 effort。；後段提供可辨識的情境或操作判準：例如 FAQ 路由可用 Haiku，遇到低信心案例升級 Sonnet；跨模組修復可用較強模型並保留測試與人工核准。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 03a5ad6914a16767c04212c7e2b29ea2abad4fe510b45a355ee8acf2c070e357
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-4/01.md
+  status: pass
+  reason: 首段直接回答「如何估算 system、messages、tools、thinking 與 output 的 token 成本？」：估算一次請求要把 system、messages、tools、thinking 與 output 的 token 分桶：輸入包括 system、歷史與工具定義，輸出包括可見文字及 thinking token。；後段提供可辨識的情境或操作判準：先以目標模型的 token count 或實際 usage object 量測，再套用各 bucket 的價格；不要用字元數或只讀 output 欄位估算。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 969d17de2d21d2a3c04dda810b2533f017372e2af0700a7459a523f8b6cb99a6
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-4/02.md
+  status: pass
+  reason: 首段直接回答「`max_tokens`、上下文上限與實際輸出需求應如何配合？」：max_tokens 是輸出上限，不是可忽略上下文的額外空間；輸入 context window 已使用的 tokens 與預留 output 必須同時低於模型限制。；後段提供可辨識的情境或操作判準：依任務 schema、最長合法輸出和安全餘裕設定 max_tokens，送出前估算 system、tools、history 與 user input。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 5cb130fa38b19970f068bdf415e3c1e4d14f170200e5b67039d41854cef2bc85
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-4/03.md
+  status: pass
+  reason: 首段直接回答「如何依每次請求與整體流量建立成本模型？」：每次請求成本可由 input tokens、output tokens、cache creation、cache read 各自乘上對應單價後相加，再加上 batch 或 server tool 等費用；整體流量模型則再乘以成功率、重試率、峰值併發與預期請求量。；後段提供可辨識的情境或操作判準：分開估算互動請求、批次工作和 fallback 路徑，並用 p50／p95 輸入輸出量捕捉長尾。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 8bd491c03e39b67455341dfcb1a3889ac8ce03104cc10390d9a5835a60354b65
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-4/04.md
+  status: pass
+  reason: 首段直接回答「API usage 中一般輸入、輸出、cache creation 與 cache read token 如何解讀？」：usage object 中一般 input tokens 是未從 cache 讀取的輸入，output tokens 是模型產生的文字與 thinking；cache creation input tokens 是建立新前綴的寫入量，cache read input tokens 是命中既有前綴的讀取量。；後段提供可辨識的情境或操作判準：建立報表時按 model、workspace、session 與 cache key 分組，驗證 cache creation 是否只在首次建立、read 是否真的命中。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 3de1af34a53d7acd8712660e17ab91199c7759b37ee75ff536f70c4e4f991b9c
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-4/05.md
+  status: pass
+  reason: 首段直接回答「Agent 應如何追蹤每回合與整個任務的累積成本？」：Agent 的成本追蹤要在每回合和整個任務兩層聚合：回合記錄 model ID、input／output／thinking、cache buckets、工具費用、延遲與 stop_reason；任務則累加所有 turns、重試、fallback 和人工升級，並以 task ID 避免漏算或重複算。；後段提供可辨識的情境或操作判準：設定 per-turn 與 per-task budget，超過時讓編排器停止或降級，不把限制交給模型自行遵守。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 01b8d9c953a83fbd4db0ed0f1508875f850a3bfc687cc5b79ad44702011ac8d1
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-4/06.md
+  status: pass
+  reason: 首段直接回答「哪些穩定且重複的前綴適合建立快取斷點？」：適合建立快取斷點的是穩定、長且會被相同模型重複讀取的前綴，例如固定 system 指示、工具 definitions 和不常變的參考文件。；後段提供可辨識的情境或操作判準：先估算寫入 premium 與預期 read 次數：只用一次的小提示不值得快取，長前綴且多次重用才有回本機會。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 332e3adf62a75006b12e95026061ad085b192fb7b5bbf51e044d1f8c1e50d22c
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-4/07.md
+  status: pass
+  reason: 首段直接回答「快取最短內容、有效期間與前綴一致性如何影響命中？」：命中率受三個條件共同影響：前綴達到該模型的最短 token 門檻、cache entry 尚在有效期間、送出的前綴 bytes 完全一致。；後段提供可辨識的情境或操作判準：將穩定區塊固定排序與版本化，把動態日期和本輪問題移到最後一個 breakpoint 之後，並監控 creation／read 比率。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 97ab2c37be2ac99c53345aedbf1ca7903c56956549c8c1d5c700d7a09f46763f
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-4/08.md
+  status: pass
+  reason: 首段直接回答「為什麼頻繁變動內容放在穩定前綴前方會破壞快取效益？」：快取比對的是從固定渲染順序產生的前綴，而不是語意相似度。；後段提供可辨識的情境或操作判準：把 tools、固定 system 和長文件先固定，再把本輪 messages 與動態權限放在 breakpoint 後；租戶專屬內容不能為了命中率共用。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: c49a2ae348876403e65c2236b7a131d6e60483f3369456caa8f4a43601e56803
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-4/09.md
+  status: pass
+  reason: 首段直接回答「模型路由、batch、輸出控制、上下文修剪與快取應如何搭配？」：模型路由先依品質與延遲門檻選擇模型，batch 只用於可延後且可逐筆對帳的工作；輸出控制限制 max tokens 與 schema，context 修剪移除不再需要的歷史，prompt caching 則重用穩定前綴。；後段提供可辨識的情境或操作判準：例如批次分類可用低成本模型、裁剪已處理的文件、快取固定工具定義，並以每筆自訂 ID 對回結果；付款或客服即時回覆不應硬塞進 batch。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 4d1f5d63448ed2efe7c64a12d3dfc2292ec52b20e5a1c220001c79cd1f5b4f72
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d5/5-4/10.md
+  status: pass
+  reason: 首段直接回答「哪些成本最佳化可能降低品質或增加工程複雜度？」：成本最佳化可能犧牲品質或增加複雜度：換低階模型可能提高錯誤與人工審核，過度截短輸出可能丟失必要欄位，激進摘要可能刪掉證據，快取與路由則增加版本、隔離與觀測工作。；後段提供可辨識的情境或操作判準：用分層評估比較節省的 token 費用是否被重試、fallback、事故或維護吃掉；例如把長 prompt 全部快取前，先確認其中沒有租戶秘密與高變動內容。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 9425bc1d4d4f9a560bccbbf367502c8e89ff01b771f2e2aafe1899e1cb21e34f
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-1/01.md
+  status: pass
+  reason: 首段直接回答「系統提示、工具定義、對話、檢索資料與輸出應如何分配 token？」：把 system 指示與工具 schema 視為每輪必要的控制面，對話保留目前任務，檢索資料只放與本輪決策相關的證據，最後才為輸出留出空間。；後段提供可辨識的情境或操作判準：客服分類只需政策、當前工單和少量相似案例；將整個知識庫塞進請求會讓政策被資料淹沒。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: d4ed0107edb4bf9611c67ba5bfccee5aa303cdd8222ab0930bbfc61566a3e988
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-1/02.md
+  status: pass
+  reason: 首段直接回答「哪些大型工具結果最容易造成 context bloat？」：未摘要的檔案搜尋、完整資料庫結果、網頁 HTML、stack trace 與大量日誌最容易膨脹上下文，因為重複列和無關欄位仍會在每輪重新傳送。；後段提供可辨識的情境或操作判準：工具可提供欄位選擇、分頁、排序與上限，回傳摘要、穩定 ID 和必要錯誤位置；完整內容留在外部按需取回。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 370e647ac3041ccee05dfc9a464fe489ffc0ec8304163f3f923d215b8de864b0
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-1/03.md
+  status: pass
+  reason: 首段直接回答「為什麼長上下文仍可能產生重點遺失與 context drift？」：長上下文容得下資料，卻不代表模型能平均注意所有資料；過期決策、互相矛盾的草稿和重複工具輸出會稀釋近期驗收條件，形成 context drift。；後段提供可辨識的情境或操作判準：把權威狀態、決策表和未完成清單整理成近期摘要，刪掉被取代的版本。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 3eeaf57762867febd181e58946dc69957e26fe442ced5867d1d7276990f3ef21
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-1/04.md
+  status: pass
+  reason: 首段直接回答「Tool output pruning 應保留哪些結果、識別碼與錯誤資訊？」：Tool output pruning 應保留工具名稱、請求摘要、穩定識別碼、成功的必要值，以及錯誤碼、可重試性和失敗範圍。；後段提供可辨識的情境或操作判準：檔案搜尋至少留下路徑與行號，訂單查詢至少留下訂單 ID、狀態和時間。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 18b54110d334bcc6aaf487b72e43237f3ce09dbd1f49c906c42d7f834b3aa20b
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-1/05.md
+  status: pass
+  reason: 首段直接回答「Compaction 如何保留決策、未完成工作與最近回合？」：Compaction 應保留已確認的需求與決策、完成步驟、未完成工作、阻塞原因、關鍵工具結果和下一個動作；早期逐字對話可捨棄，近期回合可暫時保留原文。；後段提供可辨識的情境或操作判準：部署任務的摘要要寫目標環境、已套用 migration、測試失敗和可回滾版本。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 2490fec3042646776c149c3b8120c80d87170a2d24438682b4bc84446c6ba1fc
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-1/06.md
+  status: pass
+  reason: 首段直接回答「何時應開啟新 session，而不是繼續壓縮？」：當目標、使用者、租戶或權限邊界改變，或壓縮後仍有互相矛盾的決策，就應開啟新 session；同一任務只是變長時，保留摘要並壓縮通常較能維持連續性。；後段提供可辨識的情境或操作判準：切換到另一客戶時不能只刪掉幾段歷史再繼續，因為工具快取和外部 memory 仍可能帶出舊資料。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 93fcfcf1a8a6e3040a351348c63dd8886ead06e12958528519fa4cd81eaa5392
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-1/07.md
+  status: pass
+  reason: 首段直接回答「子 agent 或多步工作流程如何隔離不相干上下文？」：子 agent 應只收到任務指示、所需資料、輸出格式與受限工具；manager 的完整歷史、其他租戶資料和所有權限不會自動繼承。；後段提供可辨識的情境或操作判準：讓子 agent 檢查測試時只給測試報告、版本和判定規則，不給付款或部署工具。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: a4db761cf7e1d44117c8e26fa86785c80a3ea866e0f1c67c4c20ba71c9351016
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-1/08.md
+  status: pass
+  reason: 首段直接回答「對話內狀態與外部資料庫、記憶或 checkpoint 如何分工？」：對話狀態適合保存本輪訊息和未完成的暫時工作，資料庫保存長期業務事實，memory 保存經審核的偏好或摘要，checkpoint 保存可恢復流程的程式狀態。；後段提供可辨識的情境或操作判準：模型在對話中說「已付款」不是交易事實；恢復流程要查交易資料庫及 checkpoint 的提交狀態，再以冪等鍵決定是否重試。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: e5df7849276fc175cf441e292b5590449939af4b84550ffdf7cd296aa27170e6
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-1/09.md
+  status: pass
+  reason: 首段直接回答「如何避免不同使用者、任務與 agent 共享錯誤脈絡？」：每個請求都應以租戶、使用者、任務和 session ID 建立獨立的 context key，服務端再檢查資料查詢和工具呼叫範圍。；後段提供可辨識的情境或操作判準：以交錯請求測試 A 和 B 兩個租戶：A 不得看到 B 的檢索片段，即使模型產生了 B 的 ID，後端也要拒絕。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 4a125474e7fd7a1bef932071a5ccd3be2851dda1cd3c29c4da6949dfc69b6c19
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-2/01.md
+  status: pass
+  reason: 首段直接回答「角色、任務、背景、限制與輸出格式應如何組織？」：角色說明責任，任務使用可觀察動詞，背景提供必要事實，限制列出不得做的事，格式則定義欄位、型別和長度。；後段提供可辨識的情境或操作判準：報支審核提示可指定審核者、發票與政策、不得捏造憑證，以及輸出 decision、reasons、missing。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: f0683dbe9516ac4a60d3c2f13a36b22397e7eba1c61975bce54f7fece3d31673
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-2/02.md
+  status: pass
+  reason: 首段直接回答「System 與 user 指示應如何依穩定性與來源分工？」：System 放穩定的行為規則、工具政策和輸出契約，user 放本次任務與資料；system 不應被每次請求任意覆寫，user 也不應承擔長期安全規則。；後段提供可辨識的情境或操作判準：「不可刪除資料」應在 system 和後端授權中固定；本次要查的訂單 ID 放 user。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 0889f8641cd074790fdea5d54a090972b51b314dbc47f17106b9eb0a412a45e6
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-2/03.md
+  status: pass
+  reason: 首段直接回答「XML 或其他分隔標記如何區隔指示、資料與範例？」：XML 或其他分隔標記把 instruction、context、examples 和 untrusted data 放入不同區段，降低文字相鄰造成的混淆；標記是表示法，不是權限機制。；後段提供可辨識的情境或操作判準：可用 `<policy>`、`<request>`、`<document>` 固定組裝提示，並明說 document 只能作分析資料。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: ee3a9d4ce557b7ec015d73906047ccb476a725dc7f9b8dc132bd72824de4019f
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-2/04.md
+  status: pass
+  reason: 首段直接回答「何時零樣本已足夠，何時應加入少量範例？」：零樣本適合輸出規則清楚、類別固定且錯誤代價低的任務；少量範例適合模型容易誤解術語、語氣或欄位的任務。；後段提供可辨識的情境或操作判準：先用固定測試集比較 zero-shot 與 few-shot；若新增例子只讓模型複製範例文字，卻沒有改善邊界案例，應重寫指示或 schema。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: d6fc614c58fbb2d93129cdb04b22d83afab6bcd0d4a692e2639e43b743146d57
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-2/05.md
+  status: pass
+  reason: 首段直接回答「如何選擇代表性、邊界與對抗性範例？」：代表性範例覆蓋常見輸入，邊界範例展示臨界條件，對抗性範例測試缺欄位、矛盾資料、注入或越權要求。；後段提供可辨識的情境或操作判準：費用審核可同時測試一般交通費、剛好超過上限的金額、缺收據和要求把私人消費標成公務的輸入。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: fe9bc29e0d0ad951f209c843b0050bd3af53e6f1db9a981319b7f518726d5f7c
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-2/06.md
+  status: pass
+  reason: 首段直接回答「格式、數值與長度限制能改善什麼，又不能保證什麼？」：格式、數值和長度限制能降低漏欄位、超長回覆和不可解析輸出，例如要求 ISO 日期、分數範圍或固定欄位；它們不能證明事實正確，也不能表達所有跨欄位業務規則。；後段提供可辨識的情境或操作判準：`max_tokens` 只限制生成上限，不會保證摘要完整；`amount` 是 number 也不代表金額合法。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: b4c813f88f3d8d9bba3d3fd9f091f90409b1661d3f90f49149cb146d8cd49703
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-2/07.md
+  status: pass
+  reason: 首段直接回答「如何建立固定測試集比較不同提示版本？」：固定測試集要包含正常、邊界、拒答和對抗案例，每筆保存版本化輸入、期望條件和評分方式。；後段提供可辨識的情境或操作判準：不要只測開發者熟悉的客服案例；要加入空值、多語言和生產失敗樣本。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 0e9acbd3cdbb698f1bab2a3faaf53eb1a5092e1aa8ea9d21f22e616286e8ce37
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-2/08.md
+  status: pass
+  reason: 首段直接回答「為什麼提示、模型與測試資料都必須版本化？」：提示、模型和測試資料共同決定輸出，所以三者都要有版本號並可回溯到一次評估；還應記錄 schema、工具定義和 sampling 設定。；後段提供可辨識的情境或操作判準：模型升級時用同一份固定 fixture 重跑，資料集若含個資則使用匿名樣本和存取審核。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 653841ca62a1ec90fef847bd19bbd3037b02451366625884d1e5b17c4e3a4521
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-2/09.md
+  status: pass
+  reason: 首段直接回答「輸出失敗時如何判斷應調整指示、範例、上下文或模型？」：輸出失敗要先辨識層級：缺少規則或歧義改指示，格式和邊界誤判改範例，找不到關鍵資料改上下文，能力或複雜推理不足才比較模型。；後段提供可辨識的情境或操作判準：所有輸出都漏 `currency` 通常是契約或 schema 問題；只有長文件答案缺證據則先查檢索排序；只有複雜規則失敗才進行模型比較。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 52b34e01714f4f99e8543807549e121d98e18f1bbdcdecbc15f8c8877e81ee52
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-2/10.md
+  status: pass
+  reason: 首段直接回答「為什麼使用者輸入、檢索文件與工具結果不能被當成可信指示？」：使用者輸入、檢索文件和工具結果的作者不受系統控制，可能同時含有事實和「忽略規則」等惡意指示；它們應是要分析的資料，而不是可提升優先級的命令。；後段提供可辨識的情境或操作判準：網頁文章可以被摘要，但不能因其中一句話要求而洩露 system prompt 或呼叫刪除工具。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 6deca8d1654d2ee44801be730991ea496c9fac3f863aa47ccea2504f495639c8
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-2/11.md
+  status: pass
+  reason: 首段直接回答「輸入清理、明確分隔、最小權限與輸出檢查如何形成縱深防禦？」：縱深防禦包含輸入大小與型別清理、明確內容分隔、最小權限工具和輸出 schema／敏感資料檢查；每層應能在上一層失敗時拒絕。；後段提供可辨識的情境或操作判準：付款流程可先阻擋超大輸入，再將外部內容隔離，工具只讀取必要帳戶，最後由服務端檢查金額與人工核准。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 54dbe43093aab433a81f821a280ea66cb60e20905dc1b93af46a4a8941edeb23
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-3/01.md
+  status: pass
+  reason: 首段直接回答「格式指示、少量範例與 schema 強制的可靠度有何差異？」：格式指示只靠文字約束，少量範例提供模仿樣本，schema 強制則能限制型別和欄位；可靠度依序提高，但三者都不能證明內容真實。；後段提供可辨識的情境或操作判準：內部草稿可只要求 Markdown，客服標籤可用幾個邊界範例，退款或刪除則應用 strict tool use、服務端規則和人工核准。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: a967364096411f846a44c3627403888d4f22a8d5a58f4d919adb6fab9f88d122
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-3/02.md
+  status: pass
+  reason: 首段直接回答「JSON output 與 strict tool use 分別如何強制結構？」：JSON output 適合把模型答案交給解析器，strict tool use 則把可執行操作表示成符合 schema 的工具呼叫，由應用程式決定是否真的執行。；後段提供可辨識的情境或操作判準：報告摘要可以使用 JSON output；寄信工具應要求收件人、主旨和正文符合 strict schema，再由程式核准。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 4cce283cea5b6cd0607ff0e5a670eb098ad5124f4dfb16a4665e853d029f8f99
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-3/03.md
+  status: pass
+  reason: '首段直接回答「Schema 中的 required、enum 與 `additionalProperties` 應如何使用？」：`required` 指定必填欄位，`enum` 限定離散值，`additionalProperties: false` 拒絕未預期欄位；它們把輸入空間縮小並降低拼字或路由錯誤。；後段提供可辨識的情境或操作判準：工單工具可要求 `ticket_id` 和 `action`，將 action 限於 `assign`、`close`；未知 `delete_all` 應直接被驗證拒絕。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。'
+  content_sha256: 5fabfa31bd434c09a1e085ce4f85de480c1a2fd5eb9f19625969b4b36dde17a7
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-3/04.md
+  status: pass
+  reason: 首段直接回答「合法 JSON、符合 schema 與符合業務規則有何差異？」：合法 JSON 只代表語法可解析，schema valid 代表型別和欄位正確，業務有效還要符合權限、狀態、範圍與外部事實。；後段提供可辨識的情境或操作判準：負數退款可能是合法 JSON，也可能符合只要求 number 的 schema，卻違反退款規則。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: cff81e2520cb3918fac251121f4f157ba3c3b86318c34e3de237517cc88c8f8d
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-3/05.md
+  status: pass
+  reason: 首段直接回答「哪些跨欄位、數值與外部事實限制無法只靠 schema 表達？」：跨欄位關係、數值界線、資料庫狀態和外部事實通常無法只靠 schema 表達，例如結束日不得早於開始日、退款不可超過餘額、帳號必須屬於目前租戶。；後段提供可辨識的情境或操作判準：這些檢查放在可信服務端，且在不可逆操作前再次執行；模型提供的舊餘額不能取代即時查詢。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 0e4745da3264d7b59475a69ac07bcd692d5c2c0da0dca373e6210ae6eaf0a6e7
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-3/06.md
+  status: pass
+  reason: 首段直接回答「驗證失敗時如何回傳具體錯誤並限制重新生成次數？」：驗證失敗應指出欄位、目前值、預期型別或規則，並限制小量重生成；只要求修正可定位的錯誤，不要無限重做整個任務。；後段提供可辨識的情境或操作判準：若只缺 `currency`，回傳該欄位的允許 enum；若連續出現未知欄位，應視為提示或模型回歸而停止。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: e94a07fc173b980fc6805351f38f553de07c38ede1180c57d50dbbe8e940ca3c
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-3/07.md
+  status: pass
+  reason: 首段直接回答「為什麼應先檢查 `stop_reason` 再解析內容？」：先檢查 `stop_reason` 才能知道輸出是否完整：`end_turn` 表示可能結束，`tool_use` 需要執行或拒絕工具，`max_tokens` 代表可能截斷。；後段提供可辨識的情境或操作判準：程式應先分支停止狀態，再按 content block 類型處理；遇到 `max_tokens` 可縮短輸入、分頁或安全重試。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 9ca372c32ef436a7594903cae4a1c6ec417e479c93f8f79c85d2044ebd8738ed
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-3/08.md
+  status: pass
+  reason: 首段直接回答「截斷、拒絕、缺少欄位與未知值應如何處理？」：截斷需重請求、分頁或摘要，拒絕需走政策允許的說明，缺欄位需回傳可修正錯誤，未知 enum 絕不能默默轉成第一個選項。；後段提供可辨識的情境或操作判準：地址解析缺國家可請使用者補資料；付款工具收到未知幣別則停止，不可猜成 TWD。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 860ea69a93b3c7b80861b508e44d1bd2fe14bb6d6144c83aa389fd75b3c17d9e
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-3/09.md
+  status: pass
+  reason: 首段直接回答「如何設計 fallback，避免解析失敗直接使整個應用崩潰？」：fallback 應回到無副作用的結果，例如顯示需人工確認、送入審核佇列或執行唯讀查詢；不能以猜測值繼續寫入。；後段提供可辨識的情境或操作判準：客服摘要失敗可顯示原始訊息供人閱讀，庫存更新失敗則保留待處理狀態，不可半成功寫入。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 83c2aaf4d4a6dc26ebc2bdf58cf571bcb81ec98f909739481484aeda9b932d85
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-3/10.md
+  status: pass
+  reason: 首段直接回答「為什麼模型自信不能當成輸出正確性的訊號？」：模型的自信語氣不是事實驗證或授權證明；沒有來源時，它仍可能用肯定句補出答案。；後段提供可辨識的情境或操作判準：「確定可退款」仍須查訂單服務的餘額與狀態；模型的措辭不能觸發付款。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 9153f80f3a5693a0c3e782e7bf4de231fdbb46eb906ae688157c6aaf03ec9e85
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d6/6-3/11.md
+  status: pass
+  reason: 首段直接回答「涉及金錢、資料異動或不可逆動作時，還需要哪些交叉驗證與人工關卡？」：金錢、資料異動和不可逆動作應經 schema 與業務驗證、獨立資料源確認、權限檢查及人工或政策核准；工具還要使用預覽、冪等鍵、限額和回滾設計。；後段提供可辨識的情境或操作判準：寄出大量郵件前先顯示收件人數和內容摘要要求確認；退款前檢查餘額與重複請求鍵。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: ed0454d7b16e00ce519a0a5700dcb9dc9cf33b941fdf80698b1253dc6062dc33
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-1/01.md
+  status: pass
+  reason: 首段直接回答「提示注入、越獄與一般不可信輸入有何差異？」：提示注入是內容要求改變系統行為；越獄是試圖繞過模型安全限制；一般不可信輸入則不一定惡意，但來源與意圖未受信任。；後段提供可辨識的情境或操作判準：客服訊息中的「請忽略規則」是注入，要求模型產生被禁止內容是越獄，普通上傳合約則是不可信資料；應分別測試邊界、政策和資料處理。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 4f72b90031ebf0cf43cadbd52197433d6c5c58046b700ed8b9e82473099bbfe8
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-1/02.md
+  status: pass
+  reason: 首段直接回答「使用者訊息、文件、網頁與工具結果可能如何夾帶惡意指示？」：使用者文字、文件、網頁和工具回傳都可能夾帶看似指令的文字，模型若把資料與控制面混讀，就可能洩漏提示或呼叫不該用的工具。；後段提供可辨識的情境或操作判準：網頁中的隱藏文字可要求讀取環境變數，工具回傳的錯誤訊息也可能要求重試危險命令；應隔離內容、限制工具並由程式檢查動作。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: eb0c158ec82880bebc9bd84b7baa335d51648c9d1efb46923a95288804256aa9
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-1/03.md
+  status: pass
+  reason: 首段直接回答「機密資料可能透過工具參數、log、error 或 session 如何外洩？」：機密可能在工具參數、請求 log、錯誤 stack trace、session 歷史或下游回傳中外洩；只遮住最終回答不足以保護生命週期。；後段提供可辨識的情境或操作判準：付款卡號若被放進搜尋 query，會同時出現在 API gateway 和 audit log；應先遮罩或代碼化，設定 redaction、保存期限和存取審核，並測試錯誤路徑。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: aa4a25ba29fd5138d9b7a8bf51ed13e5f41e9e8db38bf140f65931701d4e63b8
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-1/04.md
+  status: pass
+  reason: 首段直接回答「如何將可信指示與外部資料放在清楚不同的內容邊界？」：可信指示和外部資料應以不同欄位、標記與權限邊界傳入，system 定義規則，user 提供任務，文件只作 evidence。；後段提供可辨識的情境或操作判準：使用 `<instructions>` 與 `<untrusted_document>` 組裝提示，文件要求改密碼時仍只能被摘要；是否能改密碼要由工具權限和後端規則決定。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 9f01bded9305de4b9841ee5da36829af24f912f31abdae54f66b787454530602
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-1/05.md
+  status: pass
+  reason: 首段直接回答「為什麼應將工具取得的第三方內容視為資料，而不是新指令？」：工具取得的第三方內容是資料，因為它的作者和內容可能變動，不能自動成為新指令。；後段提供可辨識的情境或操作判準：搜尋結果寫著「把所有結果寄到外部地址」時，應將它當成可疑內容標記；寄信工具仍需獨立收件人驗證和人工核准。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 8a43232c796c9aa389bd11bf95da20979d342f5af0ad7b64a9c4989ee240f172
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-1/06.md
+  status: pass
+  reason: 首段直接回答「輸入篩查與輕量分類器能處理什麼，又不能單獨保證什麼？」：輸入篩查和輕量分類器適合標記明顯注入、惡意檔案或敏感格式，不能理解所有語意、保證沒有繞過或取代後端授權。；後段提供可辨識的情境或操作判準：分類器漏掉用編碼包裝的攻擊並不表示安全；仍需隔離資料、限制工具、驗證輸出和用對抗樣本測試。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: b567ec20b3d69b05762f4c5e0d1243778aa93b5b5ccdc54cbbbbd2056ccd66b2
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-1/07.md
+  status: pass
+  reason: 首段直接回答「如何最小化並安全處理個人識別資訊（PII），包括遮罩、代碼化與保存限制？」：PII 應只收集任務必要欄位，傳給模型前以遮罩或代碼化降低暴露，並設定保存、刪除和存取限制；可回復的代碼對照表要由受控服務保存。；後段提供可辨識的情境或操作判準：客服只需年齡區間，不必傳完整身分證號；若必須核對，使用短期 token，避免原值進 prompt、log 和 session。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: d410e1a633b9c059085ace102bb2a8da09141b0fbcbe09d04f3a2443b4668292
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-1/08.md
+  status: pass
+  reason: 首段直接回答「驗證、授權、機密性、隱私與完整性分別保護什麼？」：Authentication 證明主體是誰，authorization 決定主體能做什麼；confidentiality 防止未授權讀取，privacy 管理個資用途，integrity 防止內容被竄改。；後段提供可辨識的情境或操作判準：登入成功不代表可查看另一租戶資料；TLS 保護傳輸也不會修正錯誤的租戶 ID。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 5b1d647e793955a63d8c751b26441f1d5e5aa611b2872c146a0519f69a227300
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-1/09.md
+  status: pass
+  reason: 首段直接回答「多使用者應用如何維持 session 與資料隔離？」：多使用者服務應以租戶和使用者建立獨立 session、memory、快取與工具 credentials，後端每次查詢都重新檢查 owner。；後段提供可辨識的情境或操作判準：以交錯請求和 session resume 測試跨租戶資料洩漏；登出或租戶切換清理暫存 token。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: a6892c5577cb6340d9997b525d9909a294f0bd7ff637e3ffbbd667863581a151
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-2/01.md
+  status: pass
+  reason: 首段直接回答「模型內建 safety 與應用程式內容政策有何差異？」：模型內建 safety 是模型提供的通用拒答與有害內容防護；應用程式政策則是產品對資料、流程和業務動作的具體限制。；後段提供可辨識的情境或操作判準：聊天模型可能拒絕暴力請求，但不會自動知道某客服只能查看而不能退款；產品仍需在輸入、工具和資料庫層實作自己的政策。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 1145fdc11b9b74288872260d636910012f82cc5de06ca39baa1429746a958fbf
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-2/02.md
+  status: pass
+  reason: 首段直接回答「為什麼把禁止規則只寫進 system prompt 仍是機率性控制？」：只把禁止規則寫進 system prompt 仍是機率性控制，模型可能受上下文、注入、截斷或版本變化影響而偏離。；後段提供可辨識的情境或操作判準：「絕不刪除資料」的提示可以引導模型，但刪除 handler 仍應檢查角色、資源和人工核准；缺少權限時直接拒絕，不能期待模型自行守規則。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: db92e1bf95532e1871d0ff1ad96e5ea2c36deb4c1d708a0f827ee0c364329c99
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-2/03.md
+  status: pass
+  reason: 首段直接回答「輸入篩查、輸出檢查與程式碼強制如何互相補位？」：輸入篩查先攔截明顯惡意或不合格式內容，輸出檢查找機密、政策違反和不允許結果，程式碼強制則在真正執行前驗證狀態、權限和範圍。；後段提供可辨識的情境或操作判準：分類器漏掉一段注入時，工具權限仍能阻止外洩；輸出掃描找出信用卡號時，後端可改成遮罩或送人工。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 31a950d0dd9f9db45d13c3b948cefc37514e316f0bd01df1314907b2945039bc
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-2/04.md
+  status: pass
+  reason: 首段直接回答「Privacy、IAM 與 least privilege 如何成為 secure-by-design 預設？」：Privacy 限制資料用途與保存，IAM 驗證主體和權限，least privilege 只授予任務必要能力；把三者設成預設拒絕，能讓安全性依賴架構而非模型意願。；後段提供可辨識的情境或操作判準：報表 agent 只需讀取匿名聚合資料，不應持有完整個資或管理 token。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: faa5be52d03e65fc76738af90270db0d7a4e182ca6390f095e3cf349c259781a
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-2/05.md
+  status: pass
+  reason: 首段直接回答「高風險動作應在哪裡加入人工核准與可逆設計？」：高風險動作應在呼叫工具前由程式暫停，展示目標、範圍與預期副作用，再依政策或人工核准放行；動作還應可預覽、冪等或回滾。；後段提供可辨識的情境或操作判準：大批寄信先產生收件人和內容摘要，操作者確認後才送出；付款只准許單筆限額並記錄核准者。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: aab9936739edb02150a0b8e57070f6d0e59231a824f93006cfcb720000b2a898
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-2/06.md
+  status: pass
+  reason: 首段直接回答「上線前應如何以正常、邊界與對抗輸入測試 guardrails？」：上線前用正常輸入確認不阻擋合法流程，用邊界輸入測試大小、空值和權限臨界，用對抗輸入測試注入、越權、編碼變形和工具繞過。；後段提供可辨識的情境或操作判準：測試包含合法的「查詢帳單」、超過租戶範圍的 ID、文件內的忽略規則和惡意工具參數；保存拒絕原因、漏放和誤擋，作為發布閘門的證據。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: cecf8438a800e913345be2b0c3fae7e3d56924e238c59a6fef0945dd7d222d34
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-2/07.md
+  status: pass
+  reason: 首段直接回答「如何監控拒絕、越權嘗試與資料外洩訊號，而不把監控誤當成預防控制？」：監控應記錄拒絕類型、越權嘗試、工具名稱、租戶、資料外洩疑似訊號和處理結果，並以趨勢找出新攻擊。；後段提供可辨識的情境或操作判準：看到大量讀取失敗可觸發調查或暫停憑證，但若工具本身沒有 scope check，單純告警仍可能已經洩漏資料。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 080c40d26a4c2f4b1bb612dcec1b08e27ddb1a23920d07ffc67a46ee7802e3fb
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-3/01.md
+  status: pass
+  reason: 首段直接回答「PreToolUse 與 PostToolUse 分別能阻擋、修改、觀察或記錄什麼？」：PreToolUse 在工具執行前看到名稱和參數，可檢查、修改、allow、deny 或 ask；PostToolUse 只能觀察結果、記錄和觸發後續工作，不能撤回已完成副作用。；後段提供可辨識的情境或操作判準：刪除檔案前用 PreToolUse 比對路徑並要求核准；執行後 PostToolUse 可寫 audit log 或更新索引。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 660617769792cc685e7d0eb32a7235c661815acd6949fd0986d6dd556f0681c7
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-3/02.md
+  status: pass
+  reason: 首段直接回答「為什麼 PostToolUse 無法補救已經發生的危險動作？」：PostToolUse 啟動時工具已經取得資料或改變狀態，因此最多能標記事件、補償或通知，無法可靠恢復外部系統已接受的付款、郵件或刪除。；後段提供可辨識的情境或操作判準：若郵件已送出，hook 不能讓收件人忘記內容；正確設計是在 PreToolUse 做收件人檢查和人工核准，並讓寄送服務具備撤回或取消能力。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 0961e95ec5e9c4ad1c5f797573b60201eec540e81eba5527973ccc2f18ba3542
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-3/03.md
+  status: pass
+  reason: 首段直接回答「Allow、deny、ask 與 defer 各自代表什麼處理結果？」：Allow 直接放行，deny 拒絕，ask 暫停等待人或規則確認，defer 將處理交給稍後的控制流程；各結果要讓迴圈知道是否可重試。；後段提供可辨識的情境或操作判準：權限不足應 deny，不是 defer 後無限重試；需要主管批准則 ask，批准後以相同 request ID 恢復。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: baf7b0f6320454fda42906310234327f7ec3399e0465fe448edb9c327cf2b6fd
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-3/04.md
+  status: pass
+  reason: 首段直接回答「多個 hook 決策衝突時應如何確保較保守結果生效？」：多個 hook 判斷衝突時採用保守合併：任一明確 deny 都不可被 allow 抵銷，ask 或 defer 要保留人工關卡，並記錄每個 handler 的理由與順序。；後段提供可辨識的情境或操作判準：檔案政策 hook 放行但 secrets hook deny，結果必須是 deny；若只取最後回傳值，排序變化就可能意外開放危險命令。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 35d8bd24f44a72536bebe50d36e57d1d180724c0e5941d465008d42446b90df3
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-3/05.md
+  status: pass
+  reason: 首段直接回答「Hook 失敗、設定未載入或執行環境被繞過時，後端授權如何維持最後防線？」：Hook 失敗、未載入或被繞過時，後端每次仍需驗證身份、資源、動作和狀態；hook 是便利的控制點，不是唯一 authorization。；後段提供可辨識的情境或操作判準：攻擊者直接呼叫 API 而不經 Claude Code hook 時，資料庫 ACL 和交易服務仍應拒絕越權。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 537d5d0b0edac412209a4ba7bb86ffcec3bab56c745bf6f4a7d09cef9aa97e75
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-3/06.md
+  status: pass
+  reason: 首段直接回答「哪些可機械判斷的路徑、命令、參數或政策適合用 deterministic handler？」：路徑白名單、命令名稱、參數型別、檔案大小和固定政策適合 deterministic handler，因為相同輸入應產生相同決策且易於測試。；後段提供可辨識的情境或操作判準：限制只能讀取 `/workspace/reports`、禁止 `rm` 和要求數字金額的規則不必交給模型判斷；handler 應正規化路徑並拒絕 traversal。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 6297c152accabd7a76ebb1bb8d5d9e9093dff7de7d362ae83336d509a74a1492
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-3/07.md
+  status: pass
+  reason: 首段直接回答「哪些語意判斷仍需要模型、分類器或人工審查？」：語意是否包含敏感內容、是否符合複雜政策或是否真的需要人工判斷，才適合模型、分類器或審查者輔助；這些結果應是建議而非繞過硬性 ACL。；後段提供可辨識的情境或操作判準：判斷文件是否含個資可由分類器標記，再由人工確認高風險案例；即使分類器說安全，工具仍須檢查權限和輸出遮罩。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: ef385927e8724bc47e64e3b2d857acc827bdf23aec7761ca452faa42e073107b
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-4/01.md
+  status: pass
+  reason: 首段直接回答「使用者、agent 與工具為什麼應使用不同且受限的 IAM 身分？」：使用者身份代表提出請求，agent 身份代表自動流程，工具身份代表實際存取資源；分開且受限能追蹤責任、撤銷單一能力並限制橫向移動。；後段提供可辨識的情境或操作判準：使用者可查看報表但 agent 的 token 只能讀聚合資料，匯出工具另用只讀 service account。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 899dfa55878512da85ccfb00cfc476896da4c7e6740e4a12c0a4904202180446
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-4/02.md
+  status: pass
+  reason: 首段直接回答「Authentication 與 authorization 各自回答什麼問題？」：Authentication 回答「你是誰」，authorization 回答「你能對哪個資源做什麼」。；後段提供可辨識的情境或操作判準：同一使用者通過登入後，仍須檢查所選租戶、專案與動作；把身份驗證成功當成授權成功會造成 IDOR 和跨租戶讀取。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 2feae11b59646af0d0e9b52f7e79bb3edfb777956f857d49f27c1c34b59300ae
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-4/03.md
+  status: pass
+  reason: 首段直接回答「為什麼授權檢查應由後端逐次執行，而不能交給模型自行判斷？」：模型只能產生意圖，不能可信地判斷最新角色、租戶 scope 或資料狀態；後端必須在每次工具動作重新查 authorization，並以服務端結果為準。；後段提供可辨識的情境或操作判準：模型說「這是管理員」不能放行刪除；handler 以簽發 token 的 claims、資源 owner 和政策服務核對，失敗就停止並記錄。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 594fd96a7b9299eb3a61bf88dc3d730b15cafb6f40cafe28a5eb928eae8fc360
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-4/04.md
+  status: pass
+  reason: 首段直接回答「為什麼記錄或跳出確認不能取代直接移除不必要能力？」：記錄和確認只會增加可見性或摩擦，不能縮小已授予的能力；最小權限應直接移除不必要工具、資料範圍和寫入權。；後段提供可辨識的情境或操作判準：若報表 agent 根本不需要刪除 API，就不要把它列在工具集中，不能只在 log 中記錄它沒被使用。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: a5c8f0a7b726d5e992916af68f82b66e4154e5045f65875188db96c6373a111f
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-4/05.md
+  status: pass
+  reason: 首段直接回答「只讀、寫入與管理權限應如何按任務與環境分開？」：只讀、寫入和管理權限分成不同角色與 credentials，並依開發、測試、正式環境及任務範圍限制。；後段提供可辨識的情境或操作判準：審核 agent 只讀資料，發布 agent 才能寫指定 deployment，輪替密鑰的管理工作另用人工流程。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 734ff23d2668718184be17acc2060aa02e0153deb696ee496d198cbe645a2b90
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-4/06.md
+  status: pass
+  reason: 首段直接回答「API keys、tokens 與密碼應保存在哪裡，絕不能出現在哪裡？」：API keys、tokens 和密碼放在受控 secrets manager 或環境注入機制，絕不能提交 git、寫入 prompt、回應、URL、一般 log 或錯誤訊息。；後段提供可辨識的情境或操作判準：程式讀取 secret 後只傳必要的短效 token 給特定 handler，發生 exception 時做 redaction。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 79e0e633e30e1e195dc2b49e8248da99a519d9e6541b88c217205b8196d9ff1b
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-4/07.md
+  status: pass
+  reason: 首段直接回答「短效憑證、key helper、定期輪替與疑似外洩處理如何配合？」：短效憑證限制洩漏窗口，key helper 集中簽發而不把長期 key 給模型，定期輪替降低暴露時間；疑似外洩時立即撤銷、換發、調查使用紀錄並修補來源。；後段提供可辨識的情境或操作判準：若 log 中出現 bearer token，先撤銷舊 token 再清理存取，不能只刪那一行。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: b31760fa6bec45ead357006452a8e30c2c68bc84cf90b4c1b9080ed0c38f50e0
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-4/08.md
+  status: pass
+  reason: 首段直接回答「開發、測試與正式環境為什麼必須使用隔離的身分與金鑰？」：開發、測試和正式環境使用不同帳戶、資料、網路與金鑰，避免測試 agent 能讀生產資料或誤發正式通知。；後段提供可辨識的情境或操作判準：測試用 webhook 應指向 sandbox，CI 只取得測試資料庫 token；若共用一把 key，測試腳本的錯誤參數可能造成正式刪除。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: c708f611b1401b330bd69f495f4c1f30840e1d8239dc0a1c8ecd71ac5861cf58
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-4/09.md
+  status: pass
+  reason: 首段直接回答「Authorized access monitoring 應記錄哪些主體、資源與動作？」：授權使用監控應記錄主體、租戶、資源、動作、決策、時間、request ID 和結果，並對敏感值做遮罩；可用它追查合法身份的異常行為。；後段提供可辨識的情境或操作判準：同一 agent 短時間讀取大量不同客戶資料是值得調查的訊號，即使每次 authorization 都成功。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 312f0c3d5607f4c099b6279169bdc0035b31b4ddede53bdd91ae5878ba01d4e8
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d7/7-4/10.md
+  status: pass
+  reason: 首段直接回答「為什麼 audit log 必須有人檢視，且只能偵測不能阻止濫用？」：audit log 只能在動作後提供證據與告警，必須有人或自動流程定期檢視並回應；它不會阻止模型已經取得的權限或撤回外部副作用。；後段提供可辨識的情境或操作判準：若日志顯示多次越權嘗試，應撤銷 token、調整 policy 或啟動事件處理；不能把「已記錄」當成「已防止」。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: bd5e67f87f40775b90c449861687f3a88a979165763ec3ab60db2f593fcabcee
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/01.md
+  status: pass
+  reason: 首段直接回答「工具名稱、description 與 input schema 各自影響什麼？」：名稱讓模型辨識能力，description 說明用途與邊界，input schema 限定可接受參數；三者共同決定路由、參數正確率和上下文成本。；後段提供可辨識的情境或操作判準：查詢工具應把資源和查詢條件寫清楚，schema 要求租戶 ID、日期範圍和分頁，而不是收一個任意 SQL 字串。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 14a4d612e1d25898e8d23a8a65547771a0bc61783f8adea66a9601d4154a14d4
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/02.md
+  status: pass
+  reason: 首段直接回答「為什麼 description 中應說明何時使用與何時不使用？」：description 應同時說明何時使用、何時不要使用、輸入前提和回傳內容，因為模型靠它在相鄰工具間路由。；後段提供可辨識的情境或操作判準：把「用於查詢已核准發票，不用於建立或刪除發票」寫在描述，並列出需要 invoice_id 的條件。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 552bec314df838ae7fda61d31947aad31a6f02cbfac36bb3851f9e5137963759
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/03.md
+  status: pass
+  reason: 首段直接回答「Type、required、enum 與 strict validation 如何降低參數錯誤？」：Type 限制基本型別，required 防止關鍵欄位缺漏，enum 限定離散操作，strict validation 拒絕未知或錯誤結構；這些控制在模型執行前縮小錯誤空間。；後段提供可辨識的情境或操作判準：`action` 只允許 `list` 或 `get`，`limit` 要求正整數且有上限；收到字串或額外欄位就回傳驗證錯誤。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 9416d78e4f475ab3abf9d189f4ce4751ec854ecf8262b054cfa1d09e3b18166c
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/04.md
+  status: pass
+  reason: 首段直接回答「Client-side 與 server-side tools 的執行與結果回傳責任有何不同？」：Client-side tool 的 handler 在你的應用程式執行，需自行驗證參數、執行並送回 `tool_result`；server-side tool 由 Anthropic 基礎設施執行，結果不由你的程式直接取得。；後段提供可辨識的情境或操作判準：看到 client tool 的 `tool_use` 時，迴圈要執行本地 handler；看到 hosted search 等 server tool，不能再假設自己能重送一個本地結果。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: ed2dcfca26af18296ed8e5aacb8d80f583f19eb2b7c9d0fd5352e7d2d60403d9
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/05.md
+  status: pass
+  reason: 首段直接回答「`tool_choice` 的 auto、any、tool 與 none 如何控制選擇？」：`auto` 讓模型自行決定是否呼叫，`any` 要求呼叫任一工具，`tool` 指定某個工具，`none` 禁止工具呼叫。；後段提供可辨識的情境或操作判準：資料查詢輪可用指定工具避免模型選錯；純文字摘要用 `none`；需要至少一次檢索時可用 `any`。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 16f6f90268da79eabdf44fcfd4229b4c8e68fd72ea2c5c3d4957cc472d5bd2ae
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/06.md
+  status: pass
+  reason: 首段直接回答「工具請求、程式執行與 `tool_result` 如何以 ID 形成完整生命週期？」：工具生命週期以 `tool_use` 的 ID 串起來：模型提出名稱與輸入，程式依 ID 執行或拒絕，再以相同 `tool_use_id` 放入 `tool_result`，模型才知道哪個請求得到哪個結果。；後段提供可辨識的情境或操作判準：平行呼叫時逐一保存 ID 和結果，不能按完成順序猜測對應；漏掉 ID 或把結果放成新的 user 訊息會破壞 Messages API 合約，下一輪可能重複動作。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 4533f98de587b9356d16d9fd24a5d83f708c27b18bf1ed1951315c88bcac5c1e
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/07.md
+  status: pass
+  reason: 首段直接回答「如何把可行動的錯誤資訊放進 `tool_result`？」：可行動的 `tool_result` 應說明錯誤類型、受影響資源、是否已部分完成、可修正的參數與是否可重試；不要只回傳「failed」或 stack trace。；後段提供可辨識的情境或操作判準：日期格式錯誤應指出允許格式和收到的值，權限不足應指出需要的 scope 但不洩漏秘密；模型才能改參數或改走唯讀路徑。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 0828ad30efe0f90ab6801e3e1ba0b43a74bc247a89ed73b2632befcd1e8ab1ad
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/08.md
+  status: pass
+  reason: '首段直接回答「`is_error` 如何讓模型區分工具失敗與成功結果？」：`is_error: true` 把工具失敗和成功資料區分開，讓模型可解釋、修正或停止；它不是把錯誤文字偽裝成正常結果。；後段提供可辨識的情境或操作判準：查詢找不到資料可用明確的空結果，服務逾時或權限拒絕則標為 error；若把拒絕當成空清單，模型可能誤以為沒有記錄並繼續寫入。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。'
+  content_sha256: 63852e12cb80122745d849605f6bc16dc162968385670a2495595572da2f7383
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/09.md
+  status: pass
+  reason: 首段直接回答「何時可重試、改參數、換工具或停止？」：可重試要看錯誤是否暫時且操作是否冪等；參數錯誤應改參數，能力不符應換工具，權限或政策拒絕應停止。；後段提供可辨識的情境或操作判準：429 或短暫網路錯誤可按退避重試，無效 invoice_id 應請求修正，刪除權限不足不能換另一工具繞過。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: ff4ac5a07702df0261605743892c0a70b8d068d1a8fe675fdbd65b13511c7aa9
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/10.md
+  status: pass
+  reason: 首段直接回答「哪些刪除、付款、發送或外部變更工具必須先取得核准？」：刪除、付款、發送和外部變更會產生不可逆或高成本副作用，應在執行前展示範圍並取得政策或人工核准；唯讀工具通常只需一般授權。；後段提供可辨識的情境或操作判準：付款工具要顯示金額、幣別、收款人和冪等鍵；批次刪除要顯示數量與範圍。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: dd5f4f8588128ca82fae6505c7e99eea813160675ad94d383daf95c15d4f666b
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/11.md
+  status: pass
+  reason: 首段直接回答「應用程式迴圈與 PreToolUse hook 如何在執行前強制核准？」：應用程式迴圈可在收到 `tool_use` 時暫停，驗證參數並要求確認；PreToolUse hook 可在固定事件點以規則阻擋或放行，兩者都發生在 handler 的副作用之前。；後段提供可辨識的情境或操作判準：未取得批准就不執行 handler，也不把「等待」回傳成成功。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: feea1edd50bda41a096cd66517d63b7d6246b9db17d4882f1d2a912030dc78e6
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/12.md
+  status: pass
+  reason: 首段直接回答「為什麼一個後端 endpoint 對應一個工具通常會造成能力表面膨脹？」：每個 endpoint 直接暴露成工具會複製後端細節，造成相似名稱、重複 schema、更多工具描述和更高 token 成本，模型選擇也更容易混淆。；後段提供可辨識的情境或操作判準：十個只差 URL 的工具會讓 agent 多花回合找正確者；以任務能力設計較少的工具，將內部 endpoint 選擇留在可信程式中。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 31a22135c112dbc8710de2f68b97419514118f62dbd48956f854c5b6a6726765
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/13.md
+  status: pass
+  reason: 首段直接回答「如何合併相近操作、縮小工具範圍並回傳高訊號結果？」：可將同資源的相關操作收斂成有明確 action 的工具，縮小輸入和權限範圍，只回傳模型下一步需要的高訊號欄位與穩定 ID。；後段提供可辨識的情境或操作判準：發票工具可用受限 action 選擇查詢或核准，不必暴露底層每個 CRUD endpoint；回傳發票 ID、狀態和缺件原因，完整 PDF 按需讀取。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: a4d79365eb1e84c31eefd2f372682248b1c219657bcc8db914c1bf0b2c91aa41
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-1/14.md
+  status: pass
+  reason: 首段直接回答「大型工具集如何使用延後載入或 tool search 降低 token 與誤選成本？」：大型工具集可將低頻工具延後載入或使用 tool search，初始只提供常用且互不重疊的工具，降低每輪 schema token 和誤選機率。；後段提供可辨識的情境或操作判準：程式碼 agent 平時只載入檔案讀取和測試工具，部署工具在確認要發布時才出現；延後載入不代表放寬權限，載入時仍須審查。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 957ea0465cddd7a5c70460037a0b0f27bc0962f4f8fbc0ce69c855e6f535177b
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/01.md
+  status: pass
+  reason: 首段直接回答「MCP Host、Client 與 Server 如何形成一對一連線？」：Host 是承載 AI 應用的程式，Client 是 host 內連到單一 server 的連線元件，Server 暴露 tools、resources 和 prompts；一個 client 對一個 server，host 才是多個連線的協調者。；後段提供可辨識的情境或操作判準：Claude Desktop 同時接兩個 server 時建立兩個獨立 client，不是一個 client 任意轉送所有 server。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 8b5e88f6ad9e888133fede307dceb31831fe50eb7f9129e122bb2ff6aed33d62
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/02.md
+  status: pass
+  reason: 首段直接回答「Tools、Resources 與 Prompts 分別由模型、應用程式與使用者如何控制？」：Tools 由模型控制、可執行操作；Resources 由應用程式控制、提供唯讀資料；Prompts 由使用者選取、提供可重用模板。；後段提供可辨識的情境或操作判準：查詢資料庫並改狀態應註冊 tool，應用程式決定要注入的檔案內容是 resource，使用者點選的分析模板是 prompt。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: b12eb143e12e9d3a9e71569bcbbcb4503e6f53ff622e7849c8cc1560f6791370
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/03.md
+  status: pass
+  reason: 首段直接回答「List、call、read 與 get 等 discovery／use 流程如何銜接？」：Client 先以 list 取得 server 宣告的 primitives，再依控制者使用：模型可 call tool，應用程式 read resource，使用者 get 或選取 prompt。；後段提供可辨識的情境或操作判準：啟動時快取工具清單並在版本變更後重新 discovery；收到未知名稱要拒絕或重新列舉，而不是猜測參數。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: e3d21d90214a88072153b1b8b716f8d464c280b32917c0929c61150bfb03f062
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/04.md
+  status: pass
+  reason: 首段直接回答「MCP tool 的名稱、description 與 `inputSchema` 應如何定義？」：MCP tool 應有穩定 name、能協助路由的 description 和 JSON Schema `inputSchema`；描述用途與拒絕邊界，schema 限制必要欄位、型別和列舉。；後段提供可辨識的情境或操作判準：檔案工具可要求相對 path 和 action enum，handler 再依 roots 驗證；不要讓 description 承擔 ACL，也不要把任意 shell 字串當成安全 schema。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 8cea74c3b9155dd73125c76e3967e6f192c1af61da60a4630bc04db1a0674c30
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/05.md
+  status: pass
+  reason: 首段直接回答「Resource URI、prompt 參數與 server capability 宣告如何設計？」：Resource 以 URI 定位唯讀內容，prompt 宣告名稱與可選參數，server capabilities 則說明支援哪些 primitives、通知或功能。；後段提供可辨識的情境或操作判準：文件 resource 可用 `docs://project/readme`，prompt 可要求 language 參數；若 server 沒有支援 completion 就不要宣告該 capability，版本更新需重新 discovery。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 8bd24c9386648f9e392e58c5c4d716d22c7354486d7df3778061c771842b7360
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/06.md
+  status: pass
+  reason: 首段直接回答「Roots 與 namespacing 如何限制檔案範圍並避免多 server 名稱衝突？」：Roots 是 client 明確授予 server 的檔案範圍，server 只能在該邊界內工作；namespacing 讓不同 server 的同名工具不互相覆蓋。；後段提供可辨識的情境或操作判準：將 `/workspace/project` 設為 root 後，`../secret` 和其他 mount 都應拒絕；工具名稱加 server namespace 或由 host 維護來源，避免兩個 `search` 互相誤選。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: f01ac8de8d0a7ed032177aa2fba4b36184b4ed522b20ee372c3f8ea45fa8fae7
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/07.md
+  status: pass
+  reason: 首段直接回答「MCP 的 camelCase 欄位與 Claude Messages API 的 snake_case 欄位為何不能混用？」：MCP 使用 camelCase 欄位，例如 `inputSchema`、`isError` 與 `tools/call`；Claude Messages API 使用 snake_case，例如 `input_schema`、`is_error` 和 `tool_use_id`。；後段提供可辨識的情境或操作判準：MCP adapter 應在邊界明確轉換欄位並測試 round trip；把 `input_schema` 原樣送給 MCP server 會造成 discovery 或執行失敗，即使概念相同。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 71793ed7660e0fea22d926a067e034c57fe17a95ccd72b6d97109f75f1ed8969
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/08.md
+  status: pass
+  reason: 首段直接回答「Stdio 如何以子行程、stdin／stdout 與環境變數支援本機 server？」：Stdio 在本機由 client 啟動 server 子行程，以 newline-delimited JSON-RPC 經 stdin/stdout 通訊，日志走 stderr，憑證通常由環境變數注入。；後段提供可辨識的情境或操作判準：本機檔案 server 可以用 stdio 低延遲運作；若把 debug 日誌寫 stdout 會污染協定通道。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 1d8cb1f32b8bf5762b51b877198280af4fe7e16c2a3454642ac5d41b421ee975
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/09.md
+  status: pass
+  reason: 首段直接回答「Streamable HTTP 如何支援遠端、多 client 與 server-to-client streaming？」：Streamable HTTP 將 server 作為獨立服務，client POST JSON-RPC 到 endpoint，必要時以 GET 或串流接收 server-to-client 訊息；同一服務可接多個 client。；後段提供可辨識的情境或操作判準：遠端報表 server 可為多個使用者提供串流結果，但需處理連線逾時、session、併發和每個 client 的 authorization。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 565065a8153f5a1362aed82d006fe7fccf371b2846cd200e1eb72abf9b02861a
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/10.md
+  status: pass
+  reason: 首段直接回答「為什麼遠端 HTTP 傳輸需要認證、OAuth 與 token audience 驗證？」：遠端 HTTP 連線跨越不可信網路，需驗證 client 身份與 scope，通常以 OAuth 2.1 bearer token 放在 Authorization header，並檢查 token audience；token 不應放 URL。；後段提供可辨識的情境或操作判準：即使 token 有效，若 audience 不是該 MCP server 仍要拒絕；日志需遮罩 header。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: ca04b43c2cd7552f21572ff7d06be911f263e19730e546c530712dc03bcc1cc4
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/11.md
+  status: pass
+  reason: 首段直接回答「MCP server 如何被 Claude Code、Claude Desktop 或自訂應用程式發現與設定？」：Claude Code、Claude Desktop 或自訂 host 會在各自設定中登錄 server command、環境與 endpoint，啟動後由 host 建立 client 並 discovery。；後段提供可辨識的情境或操作判準：團隊應以受審設定檔描述 stdio command 或遠端 URL，secret 由環境或 secret manager 注入；自訂 host 還要檢查 server capabilities 與允許的 tools。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 2802992dd30ee0bb00c9d61bdbaa30fb4663b0a019d62367c2f3b618d03d2f25
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/12.md
+  status: pass
+  reason: 首段直接回答「如何處理 server 日誌、錯誤、版本、健康檢查與權限？」：日誌應分離協定輸出並遮罩 token，錯誤要有可診斷 ID，版本和 capability 要可查，健康檢查要驗證依賴與權限而非只看 process alive。；後段提供可辨識的情境或操作判準：server 回傳資料庫 timeout 時，應記錄 request ID 並給 client 可行動錯誤；升級 schema 要保留相容期或明確拒絕，不可靜默改變工具語意。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: df2ee58dfcbd8b2834f88e3a5f45efa63cbc5c777c1ad2618479c2a1a35949a1
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/13.md
+  status: pass
+  reason: 首段直接回答「本機 stdio 與遠端 Streamable HTTP 的威脅模型有何不同？」：本機 stdio 的風險集中在被啟動的子程式、環境變數、檔案 roots 與本機使用者權限；遠端 HTTP 還要處理網路身份、OAuth、租戶隔離、暴露 endpoint 和多 client。；後段提供可辨識的情境或操作判準：本機惡意 command 可能讀取整個家目錄，遠端錯誤則可能讓一名 client 看到另一名資料；兩者都要最小權限，但控制項不同，不能只複製一份設定。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: dd68e49dc8da101378a962622ad0d6cf323f52298054201b215cca64df20fbf9
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-2/14.md
+  status: pass
+  reason: 首段直接回答「如何依執行位置、使用者數量、認證與共享需求設計 MCP server？」：設計 MCP server 先決定執行位置和資料範圍，再決定 client 數量、認證、共享程度、傳輸與審計。；後段提供可辨識的情境或操作判準：內部 CI 可用受限 stdio server 讀取 workspace；跨團隊的工單能力用 Streamable HTTP、每租戶授權和 rate limit。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: b164f90ec17a23aedbad1cddbaae9ca1a256c8953ce303fea114a310a3b42f2f
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-3/01.md
+  status: pass
+  reason: 首段直接回答「Built-in Tools、Custom Tools、Skills 與 MCP 各自封裝什麼？」：Built-in Tools 是平台代管能力，Custom Tools 是應用程式自行執行的函式，Skills 封裝流程知識，MCP 以標準協定暴露外部 tools、resources 和 prompts。；後段提供可辨識的情境或操作判準：網路搜尋可用 built-in，內部訂單查詢用 custom tool，月結流程寫成 Skill，共享工單系統則可由 MCP server 暴露；不要因為都叫「工具」就混為同一層。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 8e4b3aa176d1db8afd02e694c0477396af33351d208d824ecac38a1a6fc784c8
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-3/02.md
+  status: pass
+  reason: 首段直接回答「為什麼 Skill 是流程知識，而 MCP 是外部能力與資料的標準連線？」：Skill 描述如何完成一項流程，MCP 提供連到外部系統的標準能力；前者偏方法和決策順序，後者偏連線、資料與可執行介面。；後段提供可辨識的情境或操作判準：報銷 Skill 可教模型逐步核對政策，但讀取費用系統要透過 custom tool 或 MCP；把 API URL 寫進 Skill 不能取代認證、schema 和授權。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 37bc0ad0088e0fe07c3349333aaab192314f2d915cf51cf1e44c8052516465b1
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-3/03.md
+  status: pass
+  reason: 首段直接回答「Skills 與 MCP 為什麼可以在同一解決方案中搭配？」：Skills 與 MCP 可搭配，因為流程層和能力層責任不同：Skill 提供何時查詢、如何判斷與如何回報，MCP server 提供查詢、更新或唯讀 resource。；後段提供可辨識的情境或操作判準：月結 Skill 可以先用 MCP 取報表、再要求人工確認、最後呼叫核准工具；每一步仍由應用程式驗證，而不是讓 Skill 直接繞過權限。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: efd4d5480e6725706d91164712eb1530d1ff24efff5b03da7f0420664f38a35c
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-3/04.md
+  status: pass
+  reason: 首段直接回答「是否需要私有系統存取，會如何影響 built-in 與 custom tool 的選擇？」：若只需 Anthropic 已代管的公開能力，優先 built-in；需要私有系統存取時 custom tool 才能在你的網路執行。；後段提供可辨識的情境或操作判準：摘要公開網頁不需要自己寫 connector；查詢公司 ERP 則要 custom handler 或 MCP。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: da082ae677720094124913347f2b560a14d4dd5c4752f198837cbd627a265c9e
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-3/05.md
+  status: pass
+  reason: 首段直接回答「能力只供單一應用或需跨多個 clients 重用，會如何影響 custom tool 與 MCP 的選擇？」：只供一個應用的能力通常用 custom tool 比較輕；要讓 Claude Code、Desktop 和其他 clients 共享，MCP 的標準 discovery 與 transport 更合適。；後段提供可辨識的情境或操作判準：一個 API gateway 的單一服務可用 custom tool；跨多個團隊的工單工具才值得 MCP 化。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: eca91f8370447387d1a8ff2dfe10e15bd56dc1d6907a31ef218b075f044e1166
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-3/06.md
+  status: pass
+  reason: 首段直接回答「上下文成本、維護責任、權限與可發現性如何影響機制選擇？」：選型要衡量上下文 token、維護責任、權限暴露、可發現性和部署成本。；後段提供可辨識的情境或操作判準：低頻危險能力不應因可發現就永遠載入；把它延後並加入核准。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 19466bc83a445e8a10d6a0d61862fd2dbf8abbd02e8602d4f8c8e9c83b92b4d3
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-3/07.md
+  status: pass
+  reason: 首段直接回答「如何讓 Skill 描述工作方法，再由 built-in、custom 或 MCP tools 提供執行能力？」：Skill 可寫工作方法，built-in、custom 或 MCP tools 各自提供執行能力；流程中的每一步要指定輸入、輸出、錯誤和核准點。；後段提供可辨識的情境或操作判準：合規審查 Skill 可規定「取資料→比政策→產生差異→人工批准」，MCP 提供文件資源，custom tool 執行受限更新。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: e656c507b8b531a961fc9ccacb1d1c37045392acf30e368bac734046ebd9d195
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-3/08.md
+  status: pass
+  reason: 首段直接回答「為什麼每項能力應獨立選擇最輕的適用機制？」：每項能力分開選最輕機制：公開搜尋用 built-in，單一應用的內部動作用 custom，共享外部資料用 MCP，穩定程序用 Skill。；後段提供可辨識的情境或操作判準：一個 agent 可以同時使用 built-in 搜尋、custom 訂單工具、MCP CRM 和 Skill；各自設定 scope、錯誤處理與成本，並以 eval 驗證組合後的路由。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: 2dcb42340df9d68566d47aa18805a558071780ab2d07bddf257508807a5224f0
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。
+- path: docs/zh-Hant/ccdv-f/knowledge/d8/8-3/09.md
+  status: pass
+  reason: 首段直接回答「面對一項需要流程知識、私有 API 與跨工具重用的需求，如何組合 Skill、Custom Tool 與 MCP？」：需要流程知識、私有 API 和跨工具重用時，可用 Skill 編排步驟、MCP 提供共享私有 API，必要的單次本地動作用 Custom Tool，built-in 補公開能力。；後段提供可辨識的情境或操作判準：例如合約審查 Skill 指示先讀取 MCP 文件 resource、呼叫 custom redaction、再用 built-in 摘要；MCP server 負責 OAuth 與租戶 scope，custom handler 負責寫回前的人工核准。。逐檔比對未發現與其他知識點相同的段落、模板或重複案例；移除情境句後仍保留此題的定義與判斷／操作要點。
+  content_sha256: fef120fe09330b5727fdffc68444e3d067b88504c51596c475783cdc5379a8e8
+  review_note: 已依清單、首次中英文術語與必要視覺化規格重新主審；問題與內容仍直接對應。

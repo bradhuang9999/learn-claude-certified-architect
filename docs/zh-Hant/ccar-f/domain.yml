@@ -2,8 +2,8 @@ schema_version: 1
 id: ccar-f
 locale: zh-Hant
 status: published
-title: CCAR-F
-description: 從可運作的代理迴圈，走向可控制、可驗證的代理系統。這是依公開考綱與文件重建的繁體中文教材，不是官方課程翻譯或通過保證。
+title: Claude Certified Architect – Foundations
+description: 從可運作的代理迴圈，走向可控制、可驗證的代理系統。這是依考綱與文件重建的繁體中文教材，不是官方課程翻譯或通過保證。
 guide:
   title: Claude Certified Architect – Foundations Exam Guide
   version: v1.0
@@ -74,6 +74,7 @@ tree:
       - id: ccar-f-1-1-12
         question: 如何判斷一項任務應使用固定工作流程還是代理迴圈？
         path: knowledge/d1/1-1/12.md
+    intro: 模型如何從一次內容生成，變成能持續與外部環境互動的代理？
   - id: ccar-f-1-6
     kind: objective
     title: 為複雜工作流程設計任務拆解
@@ -131,6 +132,7 @@ tree:
       - id: ccar-f-1-6-12
         question: 如何避免目標漂移與無限分解？
         path: knowledge/d1/1-6/12.md
+    intro: 單一迴圈面對大型任務時，必須先把工作拆成可理解、可驗證又不偏離目標的單位。
   - id: ccar-f-1-2
     kind: objective
     title: 以協調代理–子代理模式編排多代理
@@ -182,6 +184,7 @@ tree:
       - id: ccar-f-1-2-10
         question: 協調代理如何根據缺口重新委派工作？
         path: knowledge/d1/1-2/10.md
+    intro: 任務已能合理拆解後，再判斷是否值得用多代理平行探索並由單一協調者收斂結果。
   - id: ccar-f-1-3
     kind: objective
     title: 設定子代理呼叫、上下文傳遞與建立方式
@@ -230,6 +233,7 @@ tree:
       - id: ccar-f-1-3-09
         question: 子代理何時應依序建立，何時可在同一回合平行建立？
         path: knowledge/d1/1-3/09.md
+    intro: 知道誰要做什麼之後，還要把角色、工具、目標、輸入與回傳格式變成清楚的委派契約。
   - id: ccar-f-1-4
     kind: objective
     title: 以強制執行與交接實作多步驟工作流程
@@ -266,6 +270,7 @@ tree:
       - id: ccar-f-1-4-05
         question: 高風險多步驟流程如何組合提示、程式閘門與執行後驗證？
         path: knowledge/d1/1-4/05.md
+    intro: 模型知道規則不代表規則必然被遵守；高風險流程需要程式關卡與可自足的人工交接。
   - id: ccar-f-1-5
     kind: objective
     title: 使用 Hooks 攔截工具與正規化資料
@@ -298,6 +303,7 @@ tree:
       - id: ccar-f-1-5-05
         question: Hook、提示詞與工具後端各應承擔哪些規則？
         path: knowledge/d1/1-5/05.md
+    intro: 當控制需求落在工具生命週期的明確事件點，就能用 Hook 在執行前阻擋，或在結果進入上下文前整理資料。
   - id: ccar-f-1-7
     kind: objective
     title: 管理工作階段狀態、恢復與分支
@@ -352,6 +358,7 @@ tree:
       - id: ccar-f-1-7-11
         question: 狀態不完整時如何優雅降級，而不是完全失敗？
         path: knowledge/d1/1-7/11.md
+    intro: 長任務會中斷，恢復時不能假設舊工具結果、檔案與外部世界仍維持原狀。
 - id: ccar-f-d2
   kind: exam_domain
   title: 工具設計與 MCP 整合
@@ -394,6 +401,7 @@ tree:
       - id: ccar-f-2-1-07
         question: 工具設計有哪些常見失敗模式？
         path: knowledge/d2/2-1/07.md
+    intro: 模型只能依名稱、說明與結構描述理解工具，因此介面本身就是行為設計。
   - id: ccar-f-2-2
     kind: objective
     title: 為 MCP 工具實作結構化錯誤
@@ -422,6 +430,7 @@ tree:
       - id: ccar-f-2-2-05
         question: 如何區分可重試、不可重試與部分成功的工具結果？
         path: knowledge/d2/2-2/05.md
+    intro: 工具失敗必須以機器與模型都能理解的結構回傳，才能決定修正輸入、重試或停止。
   - id: ccar-f-2-3
     kind: objective
     title: 合理分配工具並設定工具選擇
@@ -444,6 +453,7 @@ tree:
       - id: ccar-f-2-3-03
         question: 大型工具集如何採用漸進式能力探索？
         path: knowledge/d2/2-3/03.md
+    intro: 工具不是越多越好；應只暴露任務需要的能力，並視情境決定是否限制模型的選擇。
   - id: ccar-f-2-4
     kind: objective
     title: 將 MCP 伺服器整合進 Claude Code 與代理工作流程
@@ -498,6 +508,7 @@ tree:
       - id: ccar-f-2-4-11
         question: 如何控制 MCP 工具輸出的上下文成本？
         path: knowledge/d2/2-4/11.md
+    intro: 先理解 MCP 為何需要標準化模型與外部能力的連接，再依部署與信任邊界完成整合。
   - id: ccar-f-2-5
     kind: objective
     title: 有效選擇 Claude Code 內建工具
@@ -533,6 +544,7 @@ tree:
       - id: ccar-f-2-5-06
         question: 何時使用內建工具，何時建立自訂工具或 MCP Server？
         path: knowledge/d2/2-5/06.md
+    intro: 先理解 Claude Code 如何以代理方式使用工具，再用最直接、最容易驗證的能力完成工作。
 - id: ccar-f-d3
   kind: exam_domain
   title: Claude Code 設定與工作流程
@@ -568,6 +580,7 @@ tree:
       - id: ccar-f-3-1-06
         question: 如何診斷 `CLAUDE.md` 的載入問題？
         path: knowledge/d3/3-1/06.md
+    intro: 先理解指示從哪裡載入、如何覆蓋，再避免把文字指示誤當成安全控制。
   - id: ccar-f-3-2
     kind: objective
     title: 建立可重用的 Skills 與命令
@@ -606,6 +619,7 @@ tree:
       - id: ccar-f-3-2-07
         question: CLI 與 Agent SDK 的適用情境有何差異？
         path: knowledge/d3/3-2/07.md
+    intro: 把反覆使用的工作知識封裝成可發現、可治理且有明確上下文邊界的能力。
   - id: ccar-f-3-3
     kind: objective
     title: 使用路徑限定規則條件式載入慣例
@@ -631,6 +645,7 @@ tree:
       - id: ccar-f-3-3-04
         question: 為何路徑規則不是安全邊界？
         path: knowledge/d3/3-3/04.md
+    intro: 只有在相關檔案範圍內載入規則，才能減少衝突與無關上下文。
   - id: ccar-f-3-4
     kind: objective
     title: 決定規劃模式或直接執行
@@ -653,6 +668,7 @@ tree:
       - id: ccar-f-3-4-03
         question: 為何規劃模式完成後仍要驗證？
         path: knowledge/d3/3-4/03.md
+    intro: 依任務的不確定性與變更風險，選擇先規劃再核准，或直接進行可逆的小修改。
   - id: ccar-f-3-5
     kind: objective
     title: 以反覆改進漸進改善
@@ -672,6 +688,7 @@ tree:
       - id: ccar-f-3-5-02
         question: 如何在迭代時保留已通過的行為？
         path: knowledge/d3/3-5/02.md
+    intro: 每次迭代都應由失敗證據驅動，並保護已通過的行為不被新修改破壞。
   - id: ccar-f-3-6
     kind: objective
     title: 將 Claude Code 整合進 CI/CD
@@ -697,6 +714,7 @@ tree:
       - id: ccar-f-3-6-04
         question: CI/CD 中的失敗處理政策應包含什麼？
         path: knowledge/d3/3-6/04.md
+    intro: 把互動式協作轉成非互動自動化時，必須先收緊權限、資料與失敗政策。
 - id: ccar-f-d4
   kind: exam_domain
   title: 提示工程與結構化輸出
@@ -745,6 +763,7 @@ tree:
       - id: ccar-f-4-1-09
         question: 如何量測提示詞分類品質？
         path: knowledge/d4/4-1/09.md
+    intro: 提示詞最佳化必須從可量測的成功定義開始，而不是從措辭微調開始。
   - id: ccar-f-4-2
     kind: objective
     title: 使用少樣本提升一致性與品質
@@ -777,6 +796,7 @@ tree:
       - id: ccar-f-4-2-05
         question: 為什麼不能把已棄用的預填或不可調整的取樣參數當成目前控制手段？
         path: knowledge/d4/4-2/05.md
+    intro: 當單靠指示無法穩定表達格式或判準時，以具代表性的範例示範期望行為。
   - id: ccar-f-4-3
     kind: objective
     title: 用 JSON Schema 強制結構化輸出
@@ -805,6 +825,7 @@ tree:
       - id: ccar-f-4-3-05
         question: 結構化輸出有哪些重要限制？
         path: knowledge/d4/4-3/05.md
+    intro: 結構描述能約束資料形狀，但不能替代事實驗證與來源追蹤。
   - id: ccar-f-4-4
     kind: objective
     title: 實作驗證、重試與回饋迴圈
@@ -834,6 +855,7 @@ tree:
       - id: ccar-f-4-4-04
         question: 如何避免驗證器與生成器共同失效？
         path: knowledge/d4/4-4/04.md
+    intro: 結構化輸出產生後，依不同失敗層級決定接受、回饋修正、重試或轉人工。
   - id: ccar-f-4-5
     kind: objective
     title: 設計高效率批次處理
@@ -859,6 +881,7 @@ tree:
       - id: ccar-f-4-5-04
         question: 如何確認 Message Batches 的平台可用性？
         path: knowledge/d4/4-5/04.md
+    intro: 非即時且可獨立的工作可以進入批次流程，但必須保留請求關聯、結果期限與平台邊界。
   - id: ccar-f-4-6
     kind: objective
     title: 設計多實例與多輪審查
@@ -881,6 +904,7 @@ tree:
       - id: ccar-f-4-6-03
         question: 如何設定人工審查門檻？
         path: knowledge/d4/4-6/03.md
+    intro: 高風險結果不能只依賴一次生成；可用獨立實例、多輪角色與人工門檻增加檢查深度。
 - id: ccar-f-d5
   kind: exam_domain
   title: 上下文管理與可靠性
@@ -932,6 +956,7 @@ tree:
       - id: ccar-f-5-1-10
         question: 如何修剪大型工具輸出而不遺失必要證據？
         path: knowledge/d5/5-1/10.md
+    intro: 上下文是有限的工作記憶，因此需要分層保存、壓縮與重用，而不是無限累積訊息。
   - id: ccar-f-5-2
     kind: objective
     title: 設計升級處理與歧義處理
@@ -963,6 +988,7 @@ tree:
       - id: ccar-f-5-2-06
         question: 如何避免交接或錯誤被吞掉而形成靜默失敗？
         path: knowledge/d5/5-2/06.md
+    intro: 代理先判斷能否安全自行前進；如果資訊不足或風險超界，就提出可行動問題或完整交接。
   - id: ccar-f-5-3
     kind: objective
     title: 在多代理系統中傳遞錯誤
@@ -994,6 +1020,7 @@ tree:
       - id: ccar-f-5-3-06
         question: 如何避免重試風暴？
         path: knowledge/d5/5-3/06.md
+    intro: 錯誤不是附註，而是協調代理決定局部復原、全域停止或接受部分成功的輸入。
   - id: ccar-f-5-4
     kind: objective
     title: 在大型程式碼庫探索中管理上下文
@@ -1022,6 +1049,7 @@ tree:
       - id: ccar-f-5-4-05
         question: 何時需要讓程式碼分析結果失效？
         path: knowledge/d5/5-4/05.md
+    intro: 先建立結構全貌與調查地圖，再讓局部分析與跨檔案結論保持可追蹤且可失效。
   - id: ccar-f-5-5
     kind: objective
     title: 設計人工審查與信心校準
@@ -1050,6 +1078,7 @@ tree:
       - id: ccar-f-5-5-05
         question: 如何把人類審查容量納入門檻設計？
         path: knowledge/d5/5-5/05.md
+    intro: 模型自報信心不能直接代表正確率；審查路由必須用實際結果校準並考慮人力容量。
   - id: ccar-f-5-6
     kind: objective
     title: 保存來源可追溯性並處理多來源不確定性
@@ -1072,3 +1101,4 @@ tree:
       - id: ccar-f-5-6-03
         question: 如何區分已知、推論、衝突與未知？
         path: knowledge/d5/5-6/03.md
+    intro: 每項重要主張都應能回到來源；來源衝突時應明確保留不確定性，而不是強行合成單一答案。
