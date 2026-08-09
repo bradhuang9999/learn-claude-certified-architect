@@ -202,6 +202,12 @@
 
 ## 已知限制與下一步
 
+## 工作階段 026：上層概念與模組的掌握標示
+
+- 知識樹的每個概念群與模組現在會彙總所有後代知識點：尚未全數完成時顯示「已掌握 x / y」，全部完成後顯示「✓ 已掌握」並使用青綠重點色。
+- 仍只以使用者手動標記的知識點為完成依據；上層標示是彙總結果，沒有把教材覆蓋率或閱讀行為誤稱為 exam readiness。
+- `node --check assets/app.js`、`validate_site.py`、`./init.sh`、`git diff --check` 通過；本機 HTTP 的 Playwright smoke test 覆蓋桌面、390px 行動版與鍵盤開啟知識點。
+
 ## 工作階段 025：CCAO-F 呈現品質重審
 
 - 兩位 Luna 在隔離目錄依主審規格重寫 CCAO-F 全部 178 點；主審後才以 H1 不變的 promotion script 合併。

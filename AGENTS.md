@@ -9,10 +9,9 @@
 - `docs/zh-Hant/curriculum.yml` 是語系 manifest；每個 `<domain>/domain.yml` 是獨立的
   樹狀目錄，指向 `knowledge/` 中以問題為 H1 的 Markdown。
 - `scripts/build_curriculum.py` 驗證資料契約並產生 `docs/zh-Hant/curriculum.json`。
-- `assets/app.js` 讀取 JSON，提供樹狀問答、全文搜尋、深連結與逐點掌握進度。
+- `assets/app.js` 讀取 JSON，提供樹狀問答、全文搜尋、深連結與逐點／上層概念掌握進度。
 - `CCAR-F` 保持 5 個 exam domains／30 objectives；`CCAR-P` 保持 7 個 exam domains／37 objectives。
-- 現在只發布 `zh-Hant` 的 Claude Basic、CCAR-F、CCAR-P。CCAO-F、CCDV-F 是 planned domain，
-  在沒有公開指南與教材前不可見。其他語系必須完整完成一個 domain 才可發布。
+- 現在發布 `zh-Hant` 的 CCAO-F、CCDV-F、CCAR-F、CCAR-P；其他語系必須完整完成一個 domain 才可發布。
 - 教材依公開考綱與官方文件重建，不是登入後 Partner Academy lesson 的逐頁翻譯。
 - EPUB 已依使用者要求移除；不得重新建立 EPUB 工作流。
 

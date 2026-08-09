@@ -168,12 +168,12 @@
       "priority": 2,
       "area": "curriculum-architecture",
       "title": "重構為多語系、多 domain 的樹狀知識點教材",
-      "user_visible_behavior": "使用者可在全新網站中按 Claude Basic、CCAR-F、CCAR-P 的樹狀目錄展開問題與答案，並手動標記已掌握；資料模型可在未來加入完整的 zh-Hans 與 en domain。",
+      "user_visible_behavior": "使用者可在全新網站中按已發布 domain 的樹狀目錄展開問題與答案，並手動標記已掌握；概念與模組會彙總所有後代知識點的掌握狀態；資料模型可在未來加入完整的 zh-Hans 與 en domain。",
       "status": "passing",
       "verification": [
         "每個 top-level domain 有獨立 domain.yml；Markdown 第一個 H1 與目錄問題一致。",
         "Basic、CCAR-F、CCAR-P 已從長篇文章拆成原子知識點；CCAR-F 30 objectives、CCAR-P 37 objectives 由編譯器驗證。",
-        "全新網站支援樹狀手風琴、問題深連結、全文搜尋、手動掌握與聚合進度。",
+        "全新網站支援樹狀手風琴、問題深連結、全文搜尋、手動掌握與聚合進度；概念與模組在所有後代知識點完成時顯示已掌握。",
         "CCAO-F、CCDV-F 維持 planned 且不顯示；EPUB 與舊長篇出版流程已移除。",
         "curriculum compiler、靜態網站、瀏覽器 smoke test、發布包與新版 init.sh 均通過。"
       ],
@@ -182,7 +182,8 @@
         "2026-08-08：CCAO-F、CCDV-F 以 planned YAML 存在，但 compiler 不把它們放入 browser curriculum，因此首頁、搜尋與進度分母只顯示 Basic、CCAR-F、CCAR-P。",
         "2026-08-08：完全重寫靜態網站為可鍵盤操作的樹狀手風琴，提供問題深連結、答案 lazy loading、全文搜尋及逐點手動已掌握進度；瀏覽器 smoke test 通過 3 domain、深連結、搜尋與 localStorage 重載。",
         "2026-08-08：移除舊長篇教材、BOOK.md、COVERAGE.md、舊網站 reader、EPUB 產物與 build script；新 README、AUTHORING、AGENTS、CLAUDE、init 與 validate_site 均只使用知識點資料模型。",
-        "2026-08-08：python3 scripts/build_curriculum.py、--check、python3 scripts/validate_site.py、node --check assets/app.js、./init.sh、package_site.py、validate_site.py --dist dist、git diff --check 全部通過。"
+        "2026-08-08：python3 scripts/build_curriculum.py、--check、python3 scripts/validate_site.py、node --check assets/app.js、./init.sh、package_site.py、validate_site.py --dist dist、git diff --check 全部通過。",
+        "2026-08-09：概念群與模組現在顯示「已掌握 x / y」，其所有後代知識點都標記後改為「✓ 已掌握」；以桌面、390px 行動版與鍵盤開啟知識點完成 smoke test。"
       ],
       "notes": "每個知識點只保存問題與內容，不建立逐點 source-id，也不宣稱是未公開 Partner Academy lesson 的對照。教材的公開 Exam Guide 範圍仍在 domain.yml 的 guide 與 objective 樹中保留。"
     },

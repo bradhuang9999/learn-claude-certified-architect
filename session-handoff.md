@@ -10,7 +10,9 @@
   `curriculum.json` 為可重現的瀏覽器索引。
 - Claude Basic 尚未重建；CCAO-F、CCDV-F 已完成故事樹 review 並已加入 manifest、網站、搜尋與進度。
 - 網站已完全重製為手風琴問答、搜尋、深連結與手動掌握進度；localStorage key 為
-  `knowledgeDomainCurriculumV1`，並會讀取舊 Claude key 的既有進度。
+  `knowledgeDomainCurriculumV1`，並會讀取舊 Claude key 的既有進度。概念群與模組會彙總其所有後代
+  知識點：未全數完成時顯示「已掌握 x / y」，全數完成時顯示「✓ 已掌握」。這仍是手動掌握的彙總，
+  不代表 exam readiness。
 - EPUB、舊長篇教材、BOOK.md、COVERAGE.md 與 EPUB build script 已移除。
 - compiler 會阻擋未稽核、少於 100 字的答案、遺留導航題、完全重複題／答案與明顯 H1 格式錯誤。
   技術內容只採公開官方文件；MCP 目前穩定基準為 2025-11-25，2026-07-28 為 RC。

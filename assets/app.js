@@ -85,6 +85,11 @@
     const count = points.filter((point) => app.state.mastered.includes(point.id)).length;
     return { count, total: points.length, percent: points.length ? Math.round(count / points.length * 100) : 0 };
   }
+  function nodeProgress(node) {
+    const points = collect(node.children || [], (child) => Boolean(child.path));
+    const count = points.filter((point) => app.state.mastered.includes(point.id)).length;
+    return { count, total: points.length, mastered: points.length > 0 && count === points.length };
+  }
   function learningDescription(domain) { return domain.description.replace(CURRICULUM_DISCLAIMER, "").trim(); }
 
   function renderHome() {
@@ -122,7 +127,9 @@
       const label = node.title || (node.objective ? `學習目標 ${node.objective}` : node.id);
       const indexedLabel = index ? `<span class="tree-index" aria-hidden="true">${index}</span><span class="tree-label">${esc(label)}</span>` : `<span class="tree-label">${esc(label)}</span>`;
       const intro = node.intro ? `<p class="tree-intro">${esc(node.intro)}</p>` : "";
-      return `<details class="tree-group depth-${depth}" ${depth === 0 && position === 0 ? "open" : ""}><summary><span class="tree-group-label">${indexedLabel}</span><span class="group-count">${collect(node.children || [], (child) => Boolean(child.path)).length} 題</span></summary>${intro}<div class="tree-children">${renderNodes(node.children || [], activePoint, depth + 1, index || parentIndex)}</div></details>`;
+      const value = nodeProgress(node);
+      const status = value.mastered ? `<span class="group-mastered" aria-label="已掌握">✓ 已掌握</span>` : `<span class="group-count">已掌握 ${value.count} / ${value.total}</span>`;
+      return `<details class="tree-group depth-${depth} ${value.mastered ? "mastered" : ""}" ${depth === 0 && position === 0 ? "open" : ""}><summary><span class="tree-group-label">${indexedLabel}</span>${status}</summary>${intro}<div class="tree-children">${renderNodes(node.children || [], activePoint, depth + 1, index || parentIndex)}</div></details>`;
     }).join("");
   }
 
